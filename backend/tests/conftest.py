@@ -15,6 +15,7 @@ os.environ.update({
     "TEA_RATE_LIMIT_DEFAULT": "1000/minute",
     "TEA_RATE_LIMIT_UPLOAD": "1000/minute",
     "TEA_BENCHMARKS_DIR": str(_TMP / "benchmarks"),
+    "TEA_TRAINING_RUNS_DIR": str(_TMP / "runs"),
     "TEA_JOB_MAX_RETRIES": "1",
 })  # fmt: skip
 

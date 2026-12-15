@@ -71,3 +71,23 @@ def benchmarks():
             except (OSError, json.JSONDecodeError):
                 log.warning("unreadable benchmark file", extra={"path": str(p)})
     return runs
+
+
+@router.get("/training/runs", summary="Logged fine-tuning runs (metrics.jsonl written by ml/training)")
+def training_runs():
+    """Returns per-epoch metrics of real runs only; [] when nothing has been trained."""
+    d = get_settings().training_runs_dir
+    out = []
+    if d.exists():
+        for run in sorted(p for p in d.iterdir() if p.is_dir()):
+            f = run / "metrics.jsonl"
+            if not f.exists():
+                continue
+            try:
+                rows = [json.loads(line) for line in f.read_text(encoding="utf-8").splitlines() if line.strip()]
+                meta = json.loads((run / "meta.json").read_text(encoding="utf-8")) if (run / "meta.json").exists() else {}
+            except (OSError, json.JSONDecodeError):
+                log.warning("unreadable training run", extra={"path": str(run)})
+                continue
+            out.append({"id": run.name, "task": meta.get("task", "unknown"), "metrics": [r for r in rows if "epoch" in r]})
+    return out

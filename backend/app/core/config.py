@@ -49,6 +49,7 @@ class Settings(BaseSettings):
     detection_threshold: float = 0.7
     structure_threshold: float = 0.6
     benchmarks_dir: Path = Path("../benchmarks/results")
+    training_runs_dir: Path = Path("../runs")
 
     @field_validator("cors_origins", "default_languages", mode="before")
     @classmethod

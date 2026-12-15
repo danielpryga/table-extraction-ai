@@ -38,35 +38,4 @@ def make_table(
     )
 
 
-class GTDetector:
-    """Returns the ground-truth table boxes: isolates everything *except* detection."""
-
-    def __init__(self, doc):
-        self.boxes = [BBox.from_any(t.bbox) for t in doc.tables]
-
-    def detect(self, image):
-        from ml.types import Detection
-
-        return [Detection(b, 0.99) for b in self.boxes]
-
-
-class GTRecognizer:
-    """Returns ground-truth rows/columns/spans/headers as if a perfect structure model predicted them."""
-
-    def __init__(self, doc):
-        self.gt = doc.tables
-
-    def recognize(self, image, table_bbox):
-        from ml.types import StructureElement
-
-        t = next(t for t in self.gt if BBox.from_any(t.bbox).iou(table_bbox) > 0.9)
-        els = [StructureElement("table row", BBox.from_any(b), 0.99) for b in t.row_boxes]
-        els += [StructureElement("table column", BBox.from_any(b), 0.99) for b in t.col_boxes]
-        els += [
-            StructureElement("table spanning cell", BBox.from_any(c.bbox), 0.99)
-            for c in t.cells
-            if c.row_span > 1 or c.col_span > 1
-        ]
-        hdr = [t.bbox[0], t.row_boxes[0][1], t.bbox[2], t.row_boxes[t.header_rows - 1][3]]
-        els.append(StructureElement("table column header", BBox.from_any(hdr), 0.99))
-        return els
+from ml.evaluation.oracle import GTDetector, GTRecognizer  # noqa: E402, F401  (re-exported for tests)

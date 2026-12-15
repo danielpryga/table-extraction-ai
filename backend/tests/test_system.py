@@ -81,3 +81,19 @@ def test_alembic_migrations_match_models(tmp_path, monkeypatch):
     check = run("check")
     assert check.returncode == 0, check.stderr
     assert run("downgrade", "base").returncode == 0
+
+
+def test_training_runs_empty_then_reads_real_logs(client):
+    from app.core.config import get_settings
+
+    d = get_settings().training_runs_dir
+    assert client.get(f"{API}/training/runs").json() == []
+    (d / "r1").mkdir(parents=True)
+    (d / "r1" / "meta.json").write_text(json.dumps({"task": "structure"}))
+    (d / "r1" / "metrics.jsonl").write_text('{"epoch": 1, "train_loss": 1.0, "val_loss": 1.1}\n\n{"note": "no epoch"}\n')
+    (d / "bad").mkdir()
+    (d / "bad" / "metrics.jsonl").write_text("{broken")
+    (d / "empty").mkdir()
+    runs = client.get(f"{API}/training/runs").json()
+    assert [r["id"] for r in runs] == ["r1"]
+    assert runs[0]["task"] == "structure" and runs[0]["metrics"] == [{"epoch": 1, "train_loss": 1.0, "val_loss": 1.1}]
