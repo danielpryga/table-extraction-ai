@@ -1,6 +1,7 @@
 name: Docker
 
 on:
+  workflow_dispatch:
   push:
     branches: [main]
     paths: ["docker/**", "docker-compose*.yml", "nginx/**", "backend/**", "frontend/**", "ml/**"]
@@ -31,7 +32,7 @@ jobs:
       - if: always()
         run: docker compose down -v
       - name: Trivy image scan (backend)
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: table-extraction-ai-backend
           trivyignores: .trivyignore

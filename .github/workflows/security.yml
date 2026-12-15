@@ -1,6 +1,7 @@
 name: Security
 
 on:
+  workflow_dispatch:
   push:
     branches: [main]
   pull_request:
@@ -19,7 +20,7 @@ jobs:
         with: { python-version: "3.12" }
       - run: pip install bandit pip-audit
       - name: Bandit (static analysis)
-        run: bandit -r backend/app ml scripts benchmarks -c backend/pyproject.toml -ll
+        run: bandit -r backend/app ml scripts benchmarks -c backend/pyproject.toml -ll -x ml/tests,backend/tests
       - name: pip-audit (known vulnerabilities in the installed dependency set)
         run: |
           pip install -e backend --extra-index-url https://download.pytorch.org/whl/cpu
@@ -37,7 +38,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Trivy filesystem scan (dependencies, secrets, misconfiguration)
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           scan-type: fs
           trivyignores: .trivyignore
