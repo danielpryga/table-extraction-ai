@@ -11,8 +11,8 @@ import {
   ErrorState,
   Select,
   Skeleton,
-  statusTone,
 } from "@/components/ui/primitives";
+import { statusTone } from "@/lib/status";
 import { api, download } from "@/lib/api";
 import type { ExportFormat } from "@/lib/types";
 import { bytes, pct } from "@/lib/utils";

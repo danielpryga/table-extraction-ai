@@ -15,7 +15,8 @@ import {
   Undo2,
 } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Badge, Button, confidenceVar } from "@/components/ui/primitives";
+import { Badge, Button } from "@/components/ui/primitives";
+import { confidenceVar } from "@/lib/status";
 import { ApiError, api } from "@/lib/api";
 import {
   changedCount,

@@ -18,8 +18,8 @@ import {
   Panel,
   Select,
   Skeleton,
-  statusTone,
 } from "@/components/ui/primitives";
+import { statusTone } from "@/lib/status";
 import { api } from "@/lib/api";
 import type { Job } from "@/lib/types";
 import { bytes, secs, when } from "@/lib/utils";
@@ -145,6 +145,8 @@ export default function History() {
   );
 
   const rows = query.data?.items ?? [];
+  // TanStack Table v8 returns unmemoizable functions; the React Compiler skips this component, which is intended.
+  // eslint-disable-next-line react-hooks/incompatible-library
   const table = useReactTable({
     data: rows,
     columns,

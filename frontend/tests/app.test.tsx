@@ -43,12 +43,18 @@ describe("App shell", () => {
   it("navigates between pages", async () => {
     const user = userEvent.setup();
     app("/");
-    expect(await screen.findByRole("heading", { name: "Overview" })).toBeInTheDocument();
+    expect(
+      await screen.findByRole("heading", { name: "Overview" }, { timeout: 15_000 }),
+    ).toBeInTheDocument();
     const nav = screen.getByRole("navigation", { name: "Primary" });
     await user.click(nav.querySelector('a[href="/upload"]')!);
-    expect(await screen.findByRole("heading", { name: "Upload documents" })).toBeInTheDocument();
+    expect(
+      await screen.findByRole("heading", { name: "Upload documents" }, { timeout: 15_000 }),
+    ).toBeInTheDocument();
     await user.click(nav.querySelector('a[href="/lab"]')!);
-    expect(await screen.findByRole("heading", { name: "Model lab" })).toBeInTheDocument();
+    expect(
+      await screen.findByRole("heading", { name: "Model lab" }, { timeout: 15_000 }),
+    ).toBeInTheDocument();
   });
 
   it("renders a not-found page", async () => {

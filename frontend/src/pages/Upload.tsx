@@ -11,22 +11,12 @@ import {
   Panel,
   Progress,
   Select,
-  statusTone,
 } from "@/components/ui/primitives";
+import { statusTone } from "@/lib/status";
 import { ApiError, api } from "@/lib/api";
 import type { Job, ProcessingOptions } from "@/lib/types";
+import { MAX_MB, validateFile } from "@/lib/files";
 import { bytes } from "@/lib/utils";
-
-export const MAX_MB = 50;
-const ACCEPT = ["application/pdf", "image/png", "image/jpeg", "image/tiff"];
-
-export function validateFile(f: File): string | null {
-  if (!ACCEPT.includes(f.type) && !/\.(pdf|png|jpe?g|tiff?)$/i.test(f.name))
-    return "Unsupported type. Use PDF, PNG, JPEG or TIFF.";
-  if (f.size > MAX_MB * 1024 * 1024) return `Larger than ${MAX_MB} MB.`;
-  if (f.size === 0) return "File is empty.";
-  return null;
-}
 
 interface Item {
   file: File;

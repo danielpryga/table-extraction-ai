@@ -1,15 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import {
-  Badge,
-  Button,
-  EmptyState,
-  ErrorState,
-  Panel,
-  Skeleton,
-  statusTone,
-} from "@/components/ui/primitives";
+import { Badge, Button, EmptyState, ErrorState, Panel, Skeleton } from "@/components/ui/primitives";
+import { statusTone } from "@/lib/status";
 import { api } from "@/lib/api";
 import { pct, secs, when } from "@/lib/utils";
 

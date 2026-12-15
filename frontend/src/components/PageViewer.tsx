@@ -1,7 +1,8 @@
 import { Minus, Plus, ScanText } from "lucide-react";
-import { useMemo, useState } from "react";
-import { PdfPage } from "@/components/PdfPage";
-import { Button, confidenceVar } from "@/components/ui/primitives";
+import { Suspense, lazy, useMemo, useState } from "react";
+const PdfPage = lazy(() => import("@/components/PdfPage").then((m) => ({ default: m.PdfPage })));
+import { Button } from "@/components/ui/primitives";
+import { confidenceVar } from "@/lib/status";
 import { api } from "@/lib/api";
 import type { BBox, PageInfo, Word } from "@/lib/types";
 import { cn } from "@/lib/utils";
@@ -123,7 +124,15 @@ export function PageViewer(p: Props) {
           style={{ width: `${zoom * 100}%`, maxWidth: "none", aspectRatio: `${width} / ${height}` }}
         >
           {source === "pdf" && canPdf ? (
-            <PdfPage url={api.originalUrl(p.docId)} pageIndex={p.page.page_index} />
+            <Suspense
+              fallback={
+                <div role="status" className="p-4 text-[13px] text-muted-foreground">
+                  Loading PDF viewer…
+                </div>
+              }
+            >
+              <PdfPage url={api.originalUrl(p.docId)} pageIndex={p.page.page_index} />
+            </Suspense>
           ) : (
             <img
               src={api.pageImageUrl(p.docId, p.page.page_index, p.jobId)}
