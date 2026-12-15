@@ -30,7 +30,7 @@ Behind TLS-intercepting proxies set `PIP_USE_FEATURE=truststore`.
 
 ## Rules
 
-- Never fabricate results. Every number in docs comes from `benchmarks/results/*.json`; synthetic and real
+- Never fabricate results. Every number in docs comes from `benchmarks/results/*.json` and `benchmarks/reports/*.json`; synthetic and real
   data are reported separately. Pretrained TATR was trained on PubTables-1M, so PubTables-1M results are not
   independent generalisation.
 - Do not weaken coverage floors, tests, or lint rules to get a green build; do not suppress a scanner

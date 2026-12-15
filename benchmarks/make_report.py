@@ -420,7 +420,7 @@ def render_real(d: dict, synthetic: dict | None) -> str:
                 rows,
             ),
             "",
-            "Dataset words (the structure-stage text source) are the ground truth by construction, so a native-text row would be 1.000 and is omitted.",
+            "Dataset words (the structure-stage text source) are the ground truth by construction, so a native-text row would be 1.000 and is omitted. The images are small low-resolution crops, which hurts Tesseract most; upscaling before OCR was not tested.",
             "",
         ]
     if synthetic and "structure" in d:
@@ -455,7 +455,7 @@ def render_real(d: dict, synthetic: dict | None) -> str:
         for x in d["error_analysis"]:
             L += [
                 f"- `{x['id']}` ({x['style']}): TEDS {f(x['teds'])}, GT {x['gt_shape'][0]}x{x['gt_shape'][1]}, predicted {x['pred_shape'][0]}x{x['pred_shape'][1]}",
-                f"  ![{x['id']}](results/real-error-analysis/{x['file']})",
+                f"  ![{x['id']}](reports/real-error-analysis/{x['file']})",
             ]
         L.append("")
     return "\n".join(L)
@@ -509,16 +509,16 @@ if __name__ == "__main__":
     ap.add_argument("--output", type=Path, default=root / "RESULTS.md")
     a = ap.parse_args()
     text = render(json.loads(a.input.read_text(encoding="utf-8")))
-    ocr = root / "results" / "ocr-comparison.json"
+    ocr = root / "reports" / "ocr-comparison.json"
     if ocr.exists():
         text += "\n" + render_ocr_comparison(json.loads(ocr.read_text(encoding="utf-8")))
-    real = root / "results" / "real-pubtables1m.json"
+    real = root / "reports" / "real-pubtables1m.json"
     if real.exists():
         text += "\n" + render_real(
             json.loads(real.read_text(encoding="utf-8")),
             json.loads(a.input.read_text(encoding="utf-8")),
         )
-    exp = root / "results" / "structure-experiments.json"
+    exp = root / "reports" / "structure-experiments.json"
     if exp.exists():
         text += "\n" + render_experiments(json.loads(exp.read_text(encoding="utf-8")))
     a.output.write_text(text, encoding="utf-8")

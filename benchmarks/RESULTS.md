@@ -157,7 +157,7 @@ Images are table crops (one table each): an easy setting, not page-level detecti
 | tesseract | 0.493 | 0.767 | 0.206 | 0.743 / 0.453 | 0.287 | 0.48 |
 | paddleocr | 0.048 | 0.110 | 0.887 | 0.995 / 0.924 | 0.083 | 22.77 |
 
-Dataset words (the structure-stage text source) are the ground truth by construction, so a native-text row would be 1.000 and is omitted.
+Dataset words (the structure-stage text source) are the ground truth by construction, so a native-text row would be 1.000 and is omitted. The images are small low-resolution crops, which hurts Tesseract most; upscaling before OCR was not tested.
 
 ### Synthetic vs real (structure model, oracle detection, perfect text)
 
@@ -175,21 +175,21 @@ The pretrained model never saw the synthetic generator, but it was trained on th
 ### Error analysis (ground truth in green, prediction in red)
 
 - `PMC6073814_table_0` (horizontal rules): TEDS 0.411, GT 4x3, predicted 7x3
-  ![PMC6073814_table_0](results/real-error-analysis/worst-PMC6073814_table_0.jpg)
+  ![PMC6073814_table_0](reports/real-error-analysis/worst-PMC6073814_table_0.jpg)
 - `PMC6017008_table_1` (horizontal rules): TEDS 0.562, GT 3x6, predicted 3x6
-  ![PMC6017008_table_1](results/real-error-analysis/worst-PMC6017008_table_1.jpg)
+  ![PMC6017008_table_1](reports/real-error-analysis/worst-PMC6017008_table_1.jpg)
 - `PMC3040158_table_0` (horizontal rules): TEDS 0.680, GT 3x2, predicted 4x2
-  ![PMC3040158_table_0](results/real-error-analysis/worst-PMC3040158_table_0.jpg)
+  ![PMC3040158_table_0](reports/real-error-analysis/worst-PMC3040158_table_0.jpg)
 - `PMC5823578_table_0` (horizontal rules): TEDS 0.690, GT 30x7, predicted 24x7
-  ![PMC5823578_table_0](results/real-error-analysis/worst-PMC5823578_table_0.jpg)
+  ![PMC5823578_table_0](reports/real-error-analysis/worst-PMC5823578_table_0.jpg)
 - `PMC3113279_table_0` (horizontal rules): TEDS 0.692, GT 11x5, predicted 13x5
-  ![PMC3113279_table_0](results/real-error-analysis/worst-PMC3113279_table_0.jpg)
+  ![PMC3113279_table_0](reports/real-error-analysis/worst-PMC3113279_table_0.jpg)
 - `PMC5962890_table_1` (full grid): TEDS 0.693, GT 13x4, predicted 13x4
-  ![PMC5962890_table_1](results/real-error-analysis/worst-PMC5962890_table_1.jpg)
+  ![PMC5962890_table_1](reports/real-error-analysis/worst-PMC5962890_table_1.jpg)
 - `PMC6213273_table_0` (horizontal rules): TEDS 1.000, GT 13x11, predicted 13x11
-  ![PMC6213273_table_0](results/real-error-analysis/best-PMC6213273_table_0.jpg)
+  ![PMC6213273_table_0](reports/real-error-analysis/best-PMC6213273_table_0.jpg)
 - `PMC6235208_table_1` (horizontal rules): TEDS 1.000, GT 18x11, predicted 18x11
-  ![PMC6235208_table_1](results/real-error-analysis/best-PMC6235208_table_1.jpg)
+  ![PMC6235208_table_1](reports/real-error-analysis/best-PMC6235208_table_1.jpg)
 
 ## Structure experiments against the preserved baseline (real tables)
 

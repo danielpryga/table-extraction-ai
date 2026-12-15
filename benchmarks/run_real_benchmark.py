@@ -2,7 +2,7 @@
 
 Prepare the data first:  python scripts/prepare_pubtables_subset.py --n 300
 
-Stages (each writes/merges into benchmarks/results/real-pubtables1m.json):
+Stages (each writes/merges into benchmarks/reports/real-pubtables1m.json):
   structure  Table Transformer structure model on table crops, native (dataset) words as text,
              with a score-threshold sweep; per-slice scores (merged cells, multi-level header,
              ruling style, size); latency and memory; visual error analysis images.
@@ -44,8 +44,8 @@ from ml.reconstruction import assign_words, build_grid  # noqa: E402
 from ml.types import Detection, StructureElement, Word  # noqa: E402
 
 DATA = ROOT / "data" / "benchmarks" / "pubtables1m-val-subset"
-OUT = ROOT / "benchmarks" / "results" / "real-pubtables1m.json"
-ERR_DIR = ROOT / "benchmarks" / "results" / "real-error-analysis"
+OUT = ROOT / "benchmarks" / "reports" / "real-pubtables1m.json"
+ERR_DIR = ROOT / "benchmarks" / "reports" / "real-error-analysis"
 THRESHOLDS = (0.3, 0.5, 0.6, 0.7, 0.8, 0.9)
 DEFAULT_T = 0.6
 STRUCT_LABELS = {

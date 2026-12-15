@@ -6,7 +6,7 @@ per-table TEDS. Tunable choices are selected on half A of the tables and judged 
 (random split with a fixed seed), so a variant cannot win by overfitting the evaluation tables.
 
     python benchmarks/run_structure_experiments.py                # about 10-20 min on CPU
-Writes benchmarks/results/structure-experiments.json. Predictions are cached in data/benchmarks/cache/.
+Writes benchmarks/reports/structure-experiments.json. Predictions are cached in data/benchmarks/cache/.
 """
 
 from __future__ import annotations
@@ -35,7 +35,7 @@ from ml.geometry import BBox  # noqa: E402
 from ml.reconstruction import assign_words, build_grid  # noqa: E402
 from ml.types import StructureElement  # noqa: E402
 
-OUT = ROOT / "benchmarks" / "results" / "structure-experiments.json"
+OUT = ROOT / "benchmarks" / "reports" / "structure-experiments.json"
 CACHE = ROOT / "data" / "benchmarks" / "cache"
 MODELS = {
     "v1.1-all (baseline)": ("microsoft/table-transformer-structure-recognition-v1.1-all", "7587a7ef111d9dcbf8ac695f1376ab7014340a0c"),

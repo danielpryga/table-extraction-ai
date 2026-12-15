@@ -1,4 +1,4 @@
-.PHONY: help install lint test test-models test-backend test-frontend e2e up down benchmark report examples screenshots
+.PHONY: help install lint test test-models test-backend test-frontend e2e e2e-xlsx demo up down benchmark report examples screenshots
 PY ?= backend/.venv/bin/python
 ifeq ($(OS),Windows_NT)
 PY = backend/.venv/Scripts/python.exe
@@ -30,6 +30,13 @@ test: test-backend test-frontend
 
 e2e:             ## Playwright against locally started servers
 	cd frontend && npm run e2e
+
+e2e-xlsx:        ## validate the XLSX saved by the e2e run
+	$(PY) scripts/validate_xlsx.py frontend/test-results/export.xlsx --expect E2E-EDIT
+
+demo:            ## record docs/demo from the running stack (needs ffmpeg)
+	cd frontend && E2E_BASE_URL=http://localhost:8080 npm run demo
+	sh scripts/make_demo_gif.sh
 
 up:              ## start the Docker stack on http://localhost:8080
 	test -f .env || (cp .env.example .env && echo "created .env: set POSTGRES_PASSWORD" && exit 1)

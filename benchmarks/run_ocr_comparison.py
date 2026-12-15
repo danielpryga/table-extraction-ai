@@ -5,7 +5,7 @@ Reports per language: CER, WER, cell exact match, latency, confidence calibratio
 character-level breakdown of Polish diacritic errors. Run it where the engines are installed
 (the ``table-extraction-ai-test`` image, see docs/development/TESTING.md).
 
-    python benchmarks/run_ocr_comparison.py --n 12 --out benchmarks/results/ocr-comparison.json
+    python benchmarks/run_ocr_comparison.py --n 12 --out benchmarks/reports/ocr-comparison.json
 """
 
 from __future__ import annotations
@@ -141,7 +141,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--n", type=int, default=12, help="documents per language")
     ap.add_argument(
-        "--out", type=Path, default=ROOT / "benchmarks" / "results" / "ocr-comparison.json"
+        "--out", type=Path, default=ROOT / "benchmarks" / "reports" / "ocr-comparison.json"
     )
     ap.add_argument(
         "--only", nargs="+", help="run only variants whose label starts with one of these"
