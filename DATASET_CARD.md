@@ -4,7 +4,7 @@
 
 A deterministic generator (`ml/datasets/synthetic.py`) that renders single-page PDFs with one or more tables
 and writes **exact ground truth**: table boxes, row/column boxes, every cell (text, span, bbox, header flag) and header depth.
-It is the only dataset behind the measured numbers in this repository. It contains no real or personal data.
+It is the dataset behind the synthetic measurements and contains no real or personal data. A second, real dataset subset is used for the real-data results (below).
 
 ## Variation
 
@@ -24,11 +24,14 @@ Synthetic tables are cleaner and more regular than real ones: no stamps, handwri
 layouts, multi-page tables or unusual typography. Results on this data are an upper bound for real-world behaviour, not an estimate of it.
 The scanned variants are rendered from PDFs and degraded in software, which is not the same as optical scanning.
 
-## Real datasets (not used for any reported result)
+## Real data: PubTables-1M validation subset (used for the real-data results)
 
-`scripts/download_datasets.py` can fetch PubTables-1M and FinTabNet.c from Hugging Face (CDLA-Permissive-2.0, commits pinned; use
-`--dry-run` to see sizes first). No script converts them to the training format yet; see `ROADMAP.md`. ICDAR competition data
-requires registration with the organisers and cannot be fetched automatically.
+`scripts/download_datasets.py fetch pubtables1m-structure-val` downloads the structure validation archives of `bsmock/pubtables-1m`
+(commit `35b1c09`, CDLA-Permissive-2.0, 6.5 GB, git-ignored). `scripts/prepare_pubtables_subset.py --n 300 --seed 20261215` samples 300 of 94,959 tables
+and keeps the original table ids; `benchmarks/run_real_benchmark.py` derives ground-truth cells from the Pascal VOC annotations and the word boxes
+with this project's reconstruction code (not the official canonical cell list). Tables are scientific-article tables from PubMed Central, so
+the domain is narrow. The pretrained Table Transformer was trained on PubTables-1M: no independent-generalisation claim is made.
+FinTabNet.c and the ICDAR competition data (registration required) were not used. No conversion to the fine-tuning format exists yet; see `ROADMAP.md`.
 
 ## Example documents
 
