@@ -12,8 +12,8 @@ install:         ## install backend (CPU torch) and frontend dependencies
 	cd frontend && npm ci
 
 lint:            ## ruff, mypy, eslint, prettier, tsc
-	$(PY) -m ruff check backend ml scripts benchmarks
-	$(PY) -m ruff format --check backend ml scripts benchmarks
+	cd backend && ../$(PY) -m ruff check . ../ml ../scripts ../benchmarks
+	cd backend && ../$(PY) -m ruff format --check . ../ml ../scripts ../benchmarks
 	cd backend && ../$(PY) -m mypy app ../ml
 	cd frontend && npm run typecheck && npm run lint && npm run format:check
 
