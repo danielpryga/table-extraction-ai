@@ -1,0 +1,8 @@
+# CVE-2025-47273 (setuptools 70.3.0, path traversal in setuptools.package_index.PackageIndex)
+# Reported on the backend image although setuptools is NOT installed there (verified: no setuptools
+# package, `import setuptools` fails, `pip list` shows none). Trivy reads pip's bundled CycloneDX file
+# pip/_vendor/bom.cdx.json, which lists the *vendored* pkg_resources source (setuptools 70.3.0 per
+# pip/_vendor/vendor.txt). The vendored copy contains only pkg_resources: PackageIndex and easy_install,
+# where the vulnerable code lives, are absent (grep finds neither). pip 26.3.1 is the latest release and
+# cannot be upgraded further. Documented in docs/SECURITY_SCANS.md; re-check when pip updates its vendor list.
+CVE-2025-47273
