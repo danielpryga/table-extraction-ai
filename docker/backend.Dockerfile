@@ -34,7 +34,7 @@ RUN pip install "/srv/backend${EXTRAS:+[$EXTRAS]}" \
 COPY backend/alembic.ini /srv/backend/alembic.ini
 COPY backend/alembic /srv/backend/alembic
 COPY ml /srv/ml
-COPY docker/entrypoint.sh /srv/entrypoint.sh
+COPY --chmod=0755 docker/entrypoint.sh /srv/entrypoint.sh
 
 RUN useradd --system --uid 10001 --create-home app \
     && mkdir -p /data/storage /models \
