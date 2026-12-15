@@ -1,6 +1,12 @@
-# CPU stack: PostgreSQL, Redis, API, Celery worker, nginx + SPA.   docker compose up --build
+# CPU stack (project name is fixed so Docker Desktop always shows one "table-extraction-ai" application): PostgreSQL, Redis, API, Celery worker, nginx + SPA.   docker compose up --build
 # Open http://localhost:8080 (API docs: http://localhost:8080/api/docs).
 name: table-extraction-ai
+
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "5"
 
 x-backend: &backend
   build:
@@ -27,6 +33,10 @@ x-backend: &backend
     postgres: { condition: service_healthy }
     redis: { condition: service_healthy }
   restart: unless-stopped
+  logging: *logging
+  stop_grace_period: 60s   # lets a running job finish its current step
+  mem_limit: ${TEA_BACKEND_MEM_LIMIT:-6g}
+  cpus: ${TEA_BACKEND_CPUS:-4}
 
 services:
   postgres:
@@ -36,6 +46,8 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
       POSTGRES_DB: tea
     volumes: [pgdata:/var/lib/postgresql/data]
+    logging: *logging
+    mem_limit: ${TEA_DB_MEM_LIMIT:-1g}
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U tea -d tea"]
       interval: 5s
@@ -45,7 +57,9 @@ services:
 
   redis:
     image: redis:7-alpine
-    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    command: ["redis-server", "--appendonly", "yes", "--save", "60", "1"]
+    volumes: [redisdata:/data]
+    logging: *logging
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
       interval: 5s
@@ -75,13 +89,17 @@ services:
       context: .
       dockerfile: docker/frontend.Dockerfile
     image: table-extraction-ai-frontend
+    logging: *logging
+    mem_limit: 256m
     ports:
-      - "${TEA_HTTP_PORT:-8080}:8080"
+      # Bound to localhost: the app has no authentication. Set TEA_BIND_ADDRESS=0.0.0.0 only behind your own auth proxy.
+      - "${TEA_BIND_ADDRESS:-127.0.0.1}:${TEA_HTTP_PORT:-8080}:8080"
     depends_on:
       backend: { condition: service_healthy }
     restart: unless-stopped
 
 volumes:
   pgdata:
+  redisdata:
   storage:
   models:
