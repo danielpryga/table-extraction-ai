@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import re
 import unicodedata
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 
 _SAFE = re.compile(r"[^A-Za-z0-9._ -]")
 _RESERVED = {
@@ -36,6 +36,10 @@ def safe_filename(name: str | None, default: str = "document") -> str:
 def resolve_within(root: Path, *parts: str) -> Path:
     """Join ``parts`` under ``root`` and refuse anything that escapes it (``..``, symlinks, abs)."""
     root = root.resolve()
+    for part in parts:
+        # Windows-style absolute paths or drive letters are refused on every platform.
+        if "\\" in part or PureWindowsPath(part).drive:
+            raise ValueError("Path escapes storage root")
     target = root.joinpath(*parts).resolve()
     if not target.is_relative_to(root):
         raise ValueError("Path escapes storage root")
