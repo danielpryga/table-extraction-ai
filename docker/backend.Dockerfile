@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1.7
 # Build context: repository root.   docker build -f docker/backend.Dockerfile -t tea-backend .
-FROM python:3.12-slim AS base
+FROM python:3.15-slim AS base
 
 ARG TORCH_INDEX=https://download.pytorch.org/whl/cpu
 # Extras to install, e.g. "paddle" for PaddleOCR (large; see docs/INSTALL for caveats).
