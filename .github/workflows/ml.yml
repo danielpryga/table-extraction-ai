@@ -27,5 +27,5 @@ jobs:
         run: pytest -m "model or tesseract" -q
       - name: Quick benchmark (not representative; proves the harness runs)
         run: PYTHONPATH=. python benchmarks/run_benchmarks.py --quick --experiments detection structure --out /tmp/bench-quick
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with: { name: quick-benchmark, path: /tmp/bench-quick }
