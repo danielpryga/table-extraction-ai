@@ -113,7 +113,7 @@ class TableDetector(_Base):
 
     def detect(self, image: Image.Image) -> list[Detection]:
         dets = [
-            Detection(b, s, label) for label, s, b in self._run(image) if label.startswith("table")
+            Detection(b, s, label) for label, s, b in self._run(image) if label in ("table", "table rotated")
         ]
         return sorted(dets, key=lambda d: (d.bbox.y0, d.bbox.x0))
 

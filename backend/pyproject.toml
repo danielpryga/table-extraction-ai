@@ -16,7 +16,7 @@ dependencies = [
   "pydantic>=2.9",
   "pydantic-settings>=2.6",
   "python-multipart>=0.0.12",
-  "slowapi>=0.1.9",
+  "limits>=3.13",
   # Persistence / queue
   "sqlalchemy>=2.0.36",
   "alembic>=1.14",
@@ -63,8 +63,8 @@ dev = [
 ]
 
 [tool.setuptools.packages.find]
-where = [".."]
-include = ["backend.app*", "ml*"]
+where = ["."]
+include = ["app*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests", "../ml/tests"]
