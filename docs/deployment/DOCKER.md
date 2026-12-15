@@ -148,3 +148,20 @@ is killed (`docker inspect` shows `OOMKilled`), raise `TEA_BACKEND_MEM_LIMIT`.
 
 Never run these against an installation whose data you want to keep: `docker compose down -v`,
 `docker volume prune`, `docker system prune`, `docker image prune -a`, `docker container prune`.
+
+## Verification log (2026-12-15, Docker Desktop 29.7 on Windows 11)
+
+Run against the primary stack with data in the volumes; no volume or image was removed.
+
+| Check | Result |
+|---|---|
+| `docker compose up -d --build` | all five services `healthy`; frontend published only as `127.0.0.1:8080->8080`; postgres, redis, backend, worker not published |
+| `http://localhost:8080`, `/healthz`, `/api/v1/ready` | HTTP 200 |
+| `docker compose restart` | 31 documents / 30 tables before and after |
+| `docker compose stop`, then `up -d --force-recreate --wait` | backend exited with code 0 on stop; 31 documents / 30 tables after; models still cached (`weights_cached: true` for all three) |
+| Real workflow after recreation (Playwright, 4 tests) | upload, Celery job with Table Transformer, edit, export CSV and XLSX passed; the saved XLSX was validated with openpyxl (`scripts/validate_xlsx.py`: valid workbook, edited value present, no live formulas) |
+| Restart policy, limits | `unless-stopped`; backend `Memory` 6 GiB and 4 CPUs (`docker inspect`) |
+| Backend user | uid 10001 (non-root) |
+
+Not verified: behaviour across a host reboot, and `TEA_BUILD_EXTRAS=paddle` inside the deployed image (PaddleOCR was
+tested in the separate test image).

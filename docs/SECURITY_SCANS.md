@@ -48,7 +48,7 @@ risk for a deployment exposed to untrusted users: see "Accepted limitations".
 | Containers | backend runs as uid 10001; frontend is `nginx-unprivileged`; memory and CPU limits and log rotation in Compose |
 | Network exposure | only the frontend publishes a port, on `127.0.0.1:8080`; PostgreSQL and Redis are not published (`docker ps`) |
 | Secrets | `POSTGRES_PASSWORD` must be set in an untracked `.env`; Gitleaks and Trivy found none in the repository or history |
-| Temp files | uploads and renders live under the storage volume; tests cover cleanup on delete |
+| Temp files | uploads and renders live under the storage volume; deleting a document through the API is tested; cleanup of orphaned files after a crash is not separately verified |
 
 ## Release blockers
 
