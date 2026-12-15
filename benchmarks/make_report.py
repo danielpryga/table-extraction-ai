@@ -179,11 +179,85 @@ def render(d: dict) -> str:
     return "\n".join(L)
 
 
+def render_ocr_comparison(d: dict) -> str:
+    L = [
+        "## OCR comparison: native text vs Tesseract vs PaddleOCR (synthetic, English and Polish)",
+        "",
+        f"{d['n_per_language']} documents per language; {d['conditions']}. Cells with empty ground truth are "
+        "skipped. ECE is the expected calibration error of the cell confidence (lower is better). "
+        "Diacritic accuracy is the share of Polish letters in the ground truth that survive OCR.",
+        "",
+    ]
+    for lang, name in (("en", "English"), ("pl", "Polish")):
+        res = d["results"].get(lang)
+        if not res:
+            continue
+        rows = []
+        for label, r in res.items():
+            if r.get("status") != "ok":
+                rows.append(
+                    [label, f"unavailable: {r.get('reason')}", "-", "-", "-", "-", "-", "-"]
+                )
+                continue
+            c = r.get("calibration") or {}
+            dia = r.get("diacritics") or {}
+            rows.append([
+                label, f(r["cer"]), f(r["wer"]), f(r["cell_exact_match"]),
+                f"{f(c.get('mean_confidence_correct'))} / {f(c.get('mean_confidence_incorrect'))}",
+                f(c.get("ece")), f(r["latency_per_document"]["mean_s"], 2),
+                f(dia.get("diacritic_accuracy")) if dia else "-",
+            ])  # fmt: skip
+        L += [
+            f"### {name} tables",
+            "",
+            table(
+                [
+                    "Engine[languages]",
+                    "CER",
+                    "WER",
+                    "Cell exact",
+                    "Confidence (right / wrong)",
+                    "ECE",
+                    "s/doc",
+                    "Diacritic acc.",
+                ],
+                rows,
+            ),
+            "",
+        ]
+        if lang == "pl":
+            for label, r in res.items():
+                conf = (r.get("diacritics") or {}).get("top_confusions")
+                if conf and label.startswith(
+                    ("tesseract[eng]", "paddleocr[pl]", "tesseract[eng+pol")
+                ):
+                    L.append(
+                        f"- `{label}` most frequent diacritic errors: "
+                        + ", ".join(f"{a} x{n}" for a, n in conf[:6])
+                    )
+            L.append("")
+    L += [
+        "Findings (read from the tables above):",
+        "",
+        "- Tesseract page-segmentation mode 6 returns almost nothing on ruled table crops; mode 11 (sparse text) is the engine default.",
+        "- Polish text needs the `pol` model: with `eng` the letter `ł` is read as `t`. The joined `eng+pol` model is worse than `pol` alone, so the engine uses `pol` whenever Polish is requested (it also reads English).",
+        "- The installed PaddleOCR uses one recogniser for `en` and `pl`, so those rows are identical by construction.",
+        "- Confidence is informative but not calibrated: mean confidence is higher for correct cells, yet ECE is well above 0 for Tesseract.",
+        "- Synthetic text is clean and uses one font; real scans will be harder. See the real-data section for printed scientific tables.",
+        "",
+    ]
+    return "\n".join(L)
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     root = Path(__file__).parent
     ap.add_argument("--input", type=Path, default=root / "results" / "synthetic-benchmark.json")
     ap.add_argument("--output", type=Path, default=root / "RESULTS.md")
     a = ap.parse_args()
-    a.output.write_text(render(json.loads(a.input.read_text(encoding="utf-8"))), encoding="utf-8")
+    text = render(json.loads(a.input.read_text(encoding="utf-8")))
+    ocr = root / "results" / "ocr-comparison.json"
+    if ocr.exists():
+        text += "\n" + render_ocr_comparison(json.loads(ocr.read_text(encoding="utf-8")))
+    a.output.write_text(text, encoding="utf-8")
     print(f"wrote {a.output}")

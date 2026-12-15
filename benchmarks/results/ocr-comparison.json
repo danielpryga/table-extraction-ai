@@ -1,0 +1,1445 @@
+{
+ "environment": {
+  "python": "3.12.16",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.41",
+  "cpu": "",
+  "cpu_count": 16,
+  "ram_gb": 15.5,
+  "torch": "2.15.0+cpu",
+  "transformers": "5.27.1",
+  "device": "cpu",
+  "cuda_available": false
+ },
+ "n_per_language": 12,
+ "conditions": "synthetic tables, oracle detection+structure; scanned input: 150 dpi, blur 0.5, noise std 5, JPEG q75; native: embedded text",
+ "dataset": {
+  "generator": "ml.datasets.synthetic",
+  "base_seed": 1000,
+  "seed_ranges": {
+   "train": [
+    1000,
+    1999
+   ],
+   "val": [
+    2000,
+    2199
+   ],
+   "test": [
+    2200,
+    2399
+   ]
+  },
+  "split_level": "document"
+ },
+ "results": {
+  "en": {
+   "native": {
+    "status": "ok",
+    "n_documents": 12,
+    "n_cells": 472,
+    "cer": 0.0,
+    "wer": 0.0,
+    "cell_exact_match": 1.0,
+    "latency_per_document": {
+     "n": 12,
+     "mean_s": 0.024639122749552673,
+     "median_s": 0.024470940998071455,
+     "p95_s": 0.029739644000073895,
+     "min_s": 0.02096745800008648,
+     "max_s": 0.029739644000073895
+    },
+    "calibration": {
+     "ece": 0.0,
+     "n_cells_with_confidence": 472,
+     "mean_confidence_correct": 1.0,
+     "mean_confidence_incorrect": null,
+     "reliability": [
+      {
+       "bin": [
+        0.9,
+        1.0
+       ],
+       "n": 472,
+       "mean_confidence": 1.0,
+       "accuracy": 1.0
+      }
+     ]
+    }
+   },
+   "paddleocr[en]": {
+    "status": "ok",
+    "n_documents": 12,
+    "n_cells": 472,
+    "cer": 0.0,
+    "wer": 0.0,
+    "cell_exact_match": 1.0,
+    "latency_per_document": {
+     "n": 12,
+     "mean_s": 15.371951654499753,
+     "median_s": 13.978054884997619,
+     "p95_s": 29.43241948099967,
+     "min_s": 8.589063298000838,
+     "max_s": 29.43241948099967
+    },
+    "calibration": {
+     "ece": 0.0004756993661492769,
+     "n_cells_with_confidence": 472,
+     "mean_confidence_correct": 0.9995243006338508,
+     "mean_confidence_incorrect": null,
+     "reliability": [
+      {
+       "bin": [
+        0.8,
+        0.9
+       ],
+       "n": 1,
+       "mean_confidence": 0.8930225372314453,
+       "accuracy": 1.0
+      },
+      {
+       "bin": [
+        0.9,
+        1.0
+       ],
+       "n": 471,
+       "mean_confidence": 0.9997504190274864,
+       "accuracy": 1.0
+      }
+     ]
+    }
+   },
+   "paddleocr[pl]": {
+    "status": "ok",
+    "n_documents": 12,
+    "n_cells": 472,
+    "cer": 0.0,
+    "wer": 0.0,
+    "cell_exact_match": 1.0,
+    "latency_per_document": {
+     "n": 12,
+     "mean_s": 17.22677595549976,
+     "median_s": 15.245702472999255,
+     "p95_s": 41.474545146997116,
+     "min_s": 10.245195411000168,
+     "max_s": 41.474545146997116
+    },
+    "calibration": {
+     "ece": 0.0004756993661492769,
+     "n_cells_with_confidence": 472,
+     "mean_confidence_correct": 0.9995243006338508,
+     "mean_confidence_incorrect": null,
+     "reliability": [
+      {
+       "bin": [
+        0.8,
+        0.9
+       ],
+       "n": 1,
+       "mean_confidence": 0.8930225372314453,
+       "accuracy": 1.0
+      },
+      {
+       "bin": [
+        0.9,
+        1.0
+       ],
+       "n": 471,
+       "mean_confidence": 0.9997504190274864,
+       "accuracy": 1.0
+      }
+     ]
+    }
+   },
+   "tesseract[eng]": {
+    "status": "ok",
+    "n_documents": 12,
+    "n_cells": 472,
+    "cer": 0.05028164514393328,
+    "wer": 0.4088983050847458,
+    "cell_exact_match": 0.7669491525423728,
+    "latency_per_document": {
+     "n": 12,
+     "mean_s": 0.4705529670836768,
+     "median_s": 0.41945123550067365,
+     "p95_s": 1.0533360469999025,
+     "min_s": 0.3411303120010416,
+     "max_s": 1.0533360469999025
+    },
+    "calibration": {
+     "ece": 0.17305084745762722,
+     "n_cells_with_confidence": 472,
+     "mean_confidence_correct": 0.9487845303867404,
+     "mean_confidence_incorrect": 0.898,
+     "reliability": [
+      {
+       "bin": [
+        0.2,
+        0.3
+       ],
+       "n": 1,
+       "mean_confidence": 0.28,
+       "accuracy": 1.0
+      },
+      {
+       "bin": [
+        0.4,
+        0.5
+       ],
+       "n": 1,
+       "mean_confidence": 0.475,
+       "accuracy": 0.0
+      },
+      {
+       "bin": [
+        0.5,
+        0.6
+       ],
+       "n": 4,
+       "mean_confidence": 0.56,
+       "accuracy": 0.25
+      },
+      {
+       "bin": [
+        0.6,
+        0.7
+       ],
+       "n": 4,
+       "mean_confidence": 0.66,
+       "accuracy": 0.25
+      },
+      {
+       "bin": [
+        0.7,
+        0.8
+       ],
+       "n": 7,
+       "mean_confidence": 0.7607142857142858,
+       "accuracy": 0.2857142857142857
+      },
+      {
+       "bin": [
+        0.8,
+        0.9
+       ],
+       "n": 31,
+       "mean_confidence": 0.8522580645161292,
+       "accuracy": 0.25806451612903225
+      },
+      {
+       "bin": [
+        0.9,
+        1.0
+       ],
+       "n": 424,
+       "mean_confidence": 0.9548584905660378,
+       "accuracy": 0.8231132075471698
+      }
+     ]
+    }
+   },
+   "tesseract[pol]": {
+    "status": "ok",
+    "n_documents": 12,
+    "n_cells": 472,
+    "cer": 0.04433178638687114,
+    "wer": 0.4046610169491525,
+    "cell_exact_match": 0.7817796610169492,
+    "latency_per_document": {
+     "n": 12,
+     "mean_s": 0.5342034236664404,
+     "median_s": 0.4886044729992136,
+     "p95_s": 0.8694896569977573,
+     "min_s": 0.37908017100198776,
+     "max_s": 0.8694896569977573
+    },
+    "calibration": {
+     "ece": 0.15448799435028254,
+     "n_cells_with_confidence": 472,
+     "mean_confidence_correct": 0.9365447154471546,
+     "mean_confidence_incorrect": 0.8838187702265372,
+     "reliability": [
+      {
+       "bin": [
+        0.0,
+        0.1
+       ],
+       "n": 3,
+       "mean_confidence": 0.0,
+       "accuracy": 0.6666666666666666
+      },
+      {
+       "bin": [
+        0.2,
+        0.3
+       ],
+       "n": 1,
+       "mean_confidence": 0.28,
+       "accuracy": 0.0
+      },
+      {
+       "bin": [
+        0.3,
+        0.4
+       ],
+       "n": 2,
+       "mean_confidence": 0.365,
+       "accuracy": 0.5
+      },
+      {
+       "bin": [
+        0.4,
+        0.5
+       ],
+       "n": 4,
+       "mean_confidence": 0.47875,
+       "accuracy": 0.25
+      },
+      {
+       "bin": [
+        0.5,
+        0.6
+       ],
+       "n": 1,
+       "mean_confidence": 0.5866666666666667,
+       "accuracy": 0.0
+      },
+      {
+       "bin": [
+        0.6,
+        0.7
+       ],
+       "n": 1,
+       "mean_confidence": 0.62,
+       "accuracy": 1.0
+      },
+      {
+       "bin": [
+        0.7,
+        0.8
+       ],
+       "n": 8,
+       "mean_confidence": 0.75375,
+       "accuracy": 0.375
+      },
+      {
+       "bin": [
+        0.8,
+        0.9
+       ],
+       "n": 23,
+       "mean_confidence": 0.8583333333333334,
+       "accuracy": 0.34782608695652173
+      },
+      {
+       "bin": [
+        0.9,
+        1.0
+       ],
+       "n": 429,
+       "mean_confidence": 0.9480536130536131,
+       "accuracy": 0.8228438228438228
+      }
+     ]
+    }
+   },
+   "tesseract[en,pl] (default: pol model)": {
+    "status": "ok",
+    "n_documents": 12,
+    "n_cells": 472,
+    "cer": 0.04433178638687114,
+    "wer": 0.4046610169491525,
+    "cell_exact_match": 0.7817796610169492,
+    "latency_per_document": {
+     "n": 12,
+     "mean_s": 0.442589643833647,
+     "median_s": 0.4005901509990508,
+     "p95_s": 0.5725731599995925,
+     "min_s": 0.3453716660005739,
+     "max_s": 0.5725731599995925
+    },
+    "calibration": {
+     "ece": 0.15448799435028254,
+     "n_cells_with_confidence": 472,
+     "mean_confidence_correct": 0.9365447154471546,
+     "mean_confidence_incorrect": 0.8838187702265372,
+     "reliability": [
+      {
+       "bin": [
+        0.0,
+        0.1
+       ],
+       "n": 3,
+       "mean_confidence": 0.0,
+       "accuracy": 0.6666666666666666
+      },
+      {
+       "bin": [
+        0.2,
+        0.3
+       ],
+       "n": 1,
+       "mean_confidence": 0.28,
+       "accuracy": 0.0
+      },
+      {
+       "bin": [
+        0.3,
+        0.4
+       ],
+       "n": 2,
+       "mean_confidence": 0.365,
+       "accuracy": 0.5
+      },
+      {
+       "bin": [
+        0.4,
+        0.5
+       ],
+       "n": 4,
+       "mean_confidence": 0.47875,
+       "accuracy": 0.25
+      },
+      {
+       "bin": [
+        0.5,
+        0.6
+       ],
+       "n": 1,
+       "mean_confidence": 0.5866666666666667,
+       "accuracy": 0.0
+      },
+      {
+       "bin": [
+        0.6,
+        0.7
+       ],
+       "n": 1,
+       "mean_confidence": 0.62,
+       "accuracy": 1.0
+      },
+      {
+       "bin": [
+        0.7,
+        0.8
+       ],
+       "n": 8,
+       "mean_confidence": 0.75375,
+       "accuracy": 0.375
+      },
+      {
+       "bin": [
+        0.8,
+        0.9
+       ],
+       "n": 23,
+       "mean_confidence": 0.8583333333333334,
+       "accuracy": 0.34782608695652173
+      },
+      {
+       "bin": [
+        0.9,
+        1.0
+       ],
+       "n": 429,
+       "mean_confidence": 0.9480536130536131,
+       "accuracy": 0.8228438228438228
+      }
+     ]
+    }
+   },
+   "tesseract[eng+pol joined]": {
+    "status": "ok",
+    "n_documents": 12,
+    "n_cells": 472,
+    "cer": 0.04689181463545871,
+    "wer": 0.4046610169491525,
+    "cell_exact_match": 0.7754237288135594,
+    "latency_per_document": {
+     "n": 12,
+     "mean_s": 0.6432031883335488,
+     "median_s": 0.6351994140004535,
+     "p95_s": 0.874078056000144,
+     "min_s": 0.5197228560027725,
+     "max_s": 0.874078056000144
+    },
+    "calibration": {
+     "ece": 0.1697881355932203,
+     "n_cells_with_confidence": 472,
+     "mean_confidence_correct": 0.9523497267759561,
+     "mean_confidence_incorrect": 0.920566037735849,
+     "reliability": [
+      {
+       "bin": [
+        0.5,
+        0.6
+       ],
+       "n": 1,
+       "mean_confidence": 0.555,
+       "accuracy": 0.0
+      },
+      {
+       "bin": [
+        0.6,
+        0.7
+       ],
+       "n": 3,
+       "mean_confidence": 0.65,
+       "accuracy": 0.3333333333333333
+      },
+      {
+       "bin": [
+        0.7,
+        0.8
+       ],
+       "n": 4,
+       "mean_confidence": 0.7750000000000001,
+       "accuracy": 0.25
+      },
+      {
+       "bin": [
+        0.8,
+        0.9
+       ],
+       "n": 23,
+       "mean_confidence": 0.8573913043478264,
+       "accuracy": 0.30434782608695654
+      },
+      {
+       "bin": [
+        0.9,
+        1.0
+       ],
+       "n": 441,
+       "mean_confidence": 0.9542290249433106,
+       "accuracy": 0.8095238095238095
+      }
+     ]
+    }
+   },
+   "tesseract[en,pl] psm6": {
+    "status": "ok",
+    "n_documents": 12,
+    "n_cells": 472,
+    "cer": 0.8698152071563088,
+    "wer": 1.0169491525423728,
+    "cell_exact_match": 0.05084745762711865,
+    "latency_per_document": {
+     "n": 12,
+     "mean_s": 0.3091220110003026,
+     "median_s": 0.2846788454990019,
+     "p95_s": 0.6690003450021322,
+     "min_s": 0.23126228199907928,
+     "max_s": 0.6690003450021322
+    },
+    "calibration": {
+     "ece": 0.4684523809523809,
+     "n_cells_with_confidence": 91,
+     "mean_confidence_correct": 0.93125,
+     "mean_confidence_incorrect": 0.6608830845771143,
+     "reliability": [
+      {
+       "bin": [
+        0.0,
+        0.1
+       ],
+       "n": 3,
+       "mean_confidence": 0.03,
+       "accuracy": 0.0
+      },
+      {
+       "bin": [
+        0.1,
+        0.2
+       ],
+       "n": 3,
+       "mean_confidence": 0.13833333333333334,
+       "accuracy": 0.0
+      },
+      {
+       "bin": [
+        0.2,
+        0.3
+       ],
+       "n": 4,
+       "mean_confidence": 0.25375000000000003,
+       "accuracy": 0.0
+      },
+      {
+       "bin": [
+        0.3,
+        0.4
+       ],
+       "n": 4,
+       "mean_confidence": 0.35708333333333336,
+       "accuracy": 0.0
+      },
+      {
+       "bin": [
+        0.4,
+        0.5
+       ],
+       "n": 5,
+       "mean_confidence": 0.4709999999999999,
+       "accuracy": 0.0
+      },
+      {
+       "bin": [
+        0.5,
+        0.6
+       ],
+       "n": 6,
+       "mean_confidence": 0.5688888888888889,
+       "accuracy": 0.0
+      },
+      {
+       "bin": [
+        0.6,
+        0.7
+       ],
+       "n": 9,
+       "mean_confidence": 0.6546296296296297,
+       "accuracy": 0.1111111111111111
+      },
+      {
+       "bin": [
+        0.7,
+        0.8
+       ],
+       "n": 5,
+       "mean_confidence": 0.754,
+       "accuracy": 0.0
+      },
+      {
+       "bin": [
+        0.8,
+        0.9
+       ],
+       "n": 9,
+       "mean_confidence": 0.8486111111111112,
+       "accuracy": 0.1111111111111111
+      },
+      {
+       "bin": [
+        0.9,
+        1.0
+       ],
+       "n": 43,
+       "mean_confidence": 0.9444961240310077,
+       "accuracy": 0.5116279069767442
+      }
+     ]
+    }
+   }
+  },
+  "pl": {
+   "native": {
+    "status": "ok",
+    "n_documents": 12,
+    "n_cells": 472,
+    "cer": 0.0,
+    "wer": 0.0,
+    "cell_exact_match": 1.0,
+    "latency_per_document": {
+     "n": 12,
+     "mean_s": 0.02388225683262135,
+     "median_s": 0.02438448049906583,
+     "p95_s": 0.030361572000401793,
+     "min_s": 0.018365116000495618,
+     "max_s": 0.030361572000401793
+    },
+    "calibration": {
+     "ece": 0.0,
+     "n_cells_with_confidence": 472,
+     "mean_confidence_correct": 1.0,
+     "mean_confidence_incorrect": null,
+     "reliability": [
+      {
+       "bin": [
+        0.9,
+        1.0
+       ],
+       "n": 472,
+       "mean_confidence": 1.0,
+       "accuracy": 1.0
+      }
+     ]
+    },
+    "diacritics": {
+     "diacritic_chars": 200,
+     "diacritic_errors": 0,
+     "diacritic_accuracy": 1.0,
+     "top_confusions": []
+    }
+   },
+   "paddleocr[en]": {
+    "status": "ok",
+    "n_documents": 12,
+    "n_cells": 472,
+    "cer": 0.004661016949152542,
+    "wer": 0.021892655367231634,
+    "cell_exact_match": 0.9745762711864406,
+    "latency_per_document": {
+     "n": 12,
+     "mean_s": 15.3001381007507,
+     "median_s": 16.540590798000267,
+     "p95_s": 21.010282236999046,
+     "min_s": 9.36115846300163,
+     "max_s": 21.010282236999046
+    },
+    "calibration": {
+     "ece": 0.016084178145659187,
+     "n_cells_with_confidence": 472,
+     "mean_confidence_correct": 0.992725535708925,
+     "mean_confidence_incorrect": 0.9114988048871359,
+     "reliability": [
+      {
+       "bin": [
+        0.7,
+        0.8
+       ],
+       "n": 2,
+       "mean_confidence": 0.7527790367603302,
+       "accuracy": 0.0
+      },
+      {
+       "bin": [
+        0.8,
+        0.9
+       ],
+       "n": 6,
+       "mean_confidence": 0.8672642807165781,
+       "accuracy": 0.6666666666666666
+      },
+      {
+       "bin": [
+        0.9,
+        1.0
+       ],
+       "n": 464,
+       "mean_confidence": 0.9932814403597651,
+       "accuracy": 0.9827586206896551
+      }
+     ]
+    },
+    "diacritics": {
+     "diacritic_chars": 200,
+     "diacritic_errors": 13,
+     "diacritic_accuracy": 0.935,
+     "top_confusions": [
+      [
+       "ł→k",
+       7
+      ],
+      [
+       "Ż→Ž",
+       4
+      ],
+      [
+       "ź→ć",
+       1
+      ],
+      [
+       "ł→t",
+       1
+      ]
+     ]
+    }
+   },
+   "paddleocr[pl]": {
+    "status": "ok",
+    "n_documents": 12,
+    "n_cells": 472,
+    "cer": 0.004661016949152542,
+    "wer": 0.021892655367231634,
+    "cell_exact_match": 0.9745762711864406,
+    "latency_per_document": {
+     "n": 12,
+     "mean_s": 14.716203257582492,
+     "median_s": 13.312597930997072,
+     "p95_s": 19.896146077000594,
+     "min_s": 10.501939581001352,
+     "max_s": 19.896146077000594
+    },
+    "calibration": {
+     "ece": 0.016084178145659187,
+     "n_cells_with_confidence": 472,
+     "mean_confidence_correct": 0.992725535708925,
+     "mean_confidence_incorrect": 0.9114988048871359,
+     "reliability": [
+      {
+       "bin": [
+        0.7,
+        0.8
+       ],
+       "n": 2,
+       "mean_confidence": 0.7527790367603302,
+       "accuracy": 0.0
+      },
+      {
+       "bin": [
+        0.8,
+        0.9
+       ],
+       "n": 6,
+       "mean_confidence": 0.8672642807165781,
+       "accuracy": 0.6666666666666666
+      },
+      {
+       "bin": [
+        0.9,
+        1.0
+       ],
+       "n": 464,
+       "mean_confidence": 0.9932814403597651,
+       "accuracy": 0.9827586206896551
+      }
+     ]
+    },
+    "diacritics": {
+     "diacritic_chars": 200,
+     "diacritic_errors": 13,
+     "diacritic_accuracy": 0.935,
+     "top_confusions": [
+      [
+       "ł→k",
+       7
+      ],
+      [
+       "Ż→Ž",
+       4
+      ],
+      [
+       "ź→ć",
+       1
+      ],
+      [
+       "ł→t",
+       1
+      ]
+     ]
+    }
+   },
+   "tesseract[eng]": {
+    "status": "ok",
+    "n_documents": 12,
+    "n_cells": 472,
+    "cer": 0.10209846650524616,
+    "wer": 0.6133474576271186,
+    "cell_exact_match": 0.4809322033898305,
+    "latency_per_document": {
+     "n": 12,
+     "mean_s": 0.38691861374991277,
+     "median_s": 0.3650768290008273,
+     "p95_s": 0.4867840279985103,
+     "min_s": 0.301692307999474,
+     "max_s": 0.4867840279985103
+    },
+    "calibration": {
+     "ece": 0.4203894774011299,
+     "n_cells_with_confidence": 472,
+     "mean_confidence_correct": 0.8880396475770924,
+     "mean_confidence_incorrect": 0.8699544217687075,
+     "reliability": [
+      {
+       "bin": [
+        0.0,
+        0.1
+       ],
+       "n": 5,
+       "mean_confidence": 0.002,
+       "accuracy": 0.4
+      },
+      {
+       "bin": [
+        0.1,
+        0.2
+       ],
+       "n": 2,
+       "mean_confidence": 0.15000000000000002,
+       "accuracy": 0.0
+      },
+      {
+       "bin": [
+        0.2,
+        0.3
+       ],
+       "n": 5,
+       "mean_confidence": 0.23800000000000004,
+       "accuracy": 0.4
+      },
+      {
+       "bin": [
+        0.3,
+        0.4
+       ],
+       "n": 1,
+       "mean_confidence": 0.38,
+       "accuracy": 1.0
+      },
+      {
+       "bin": [
+        0.4,
+        0.5
+       ],
+       "n": 9,
+       "mean_confidence": 0.45222222222222214,
+       "accuracy": 0.6666666666666666
+      },
+      {
+       "bin": [
+        0.5,
+        0.6
+       ],
+       "n": 7,
+       "mean_confidence": 0.5257142857142857,
+       "accuracy": 0.2857142857142857
+      },
+      {
+       "bin": [
+        0.6,
+        0.7
+       ],
+       "n": 9,
+       "mean_confidence": 0.6575925925925925,
+       "accuracy": 0.5555555555555556
+      },
+      {
+       "bin": [
+        0.7,
+        0.8
+       ],
+       "n": 24,
+       "mean_confidence": 0.7588888888888888,
+       "accuracy": 0.2916666666666667
+      },
+      {
+       "bin": [
+        0.8,
+        0.9
+       ],
+       "n": 51,
+       "mean_confidence": 0.8603366013071897,
+       "accuracy": 0.35294117647058826
+      },
+      {
+       "bin": [
+        0.9,
+        1.0
+       ],
+       "n": 359,
+       "mean_confidence": 0.9389554317548746,
+       "accuracy": 0.5125348189415042
+      }
+     ]
+    },
+    "diacritics": {
+     "diacritic_chars": 200,
+     "diacritic_errors": 200,
+     "diacritic_accuracy": 0.0,
+     "top_confusions": [
+      [
+       "ł→t",
+       122
+      ],
+      [
+       "ż→z",
+       12
+      ],
+      [
+       "ó→é",
+       10
+      ],
+      [
+       "ó→o",
+       7
+      ],
+      [
+       "ó→6",
+       7
+      ],
+      [
+       "ź→z",
+       5
+      ],
+      [
+       "Ż→Z",
+       4
+      ],
+      [
+       "ń→n",
+       4
+      ],
+      [
+       "Ś→S",
+       4
+      ],
+      [
+       "ą→a",
+       4
+      ]
+     ]
+    }
+   },
+   "tesseract[pol]": {
+    "status": "ok",
+    "n_documents": 12,
+    "n_cells": 472,
+    "cer": 0.036617231638418075,
+    "wer": 0.298728813559322,
+    "cell_exact_match": 0.8347457627118644,
+    "latency_per_document": {
+     "n": 12,
+     "mean_s": 0.5610453655829891,
+     "median_s": 0.5591563255002256,
+     "p95_s": 0.7485143049998442,
+     "min_s": 0.3830213809997076,
+     "max_s": 0.7485143049998442
+    },
+    "calibration": {
+     "ece": 0.11120762711864415,
+     "n_cells_with_confidence": 472,
+     "mean_confidence_correct": 0.9509856175972928,
+     "mean_confidence_incorrect": 0.9128418803418804,
+     "reliability": [
+      {
+       "bin": [
+        0.1,
+        0.2
+       ],
+       "n": 1,
+       "mean_confidence": 0.17,
+       "accuracy": 0.0
+      },
+      {
+       "bin": [
+        0.4,
+        0.5
+       ],
+       "n": 1,
+       "mean_confidence": 0.41,
+       "accuracy": 0.0
+      },
+      {
+       "bin": [
+        0.6,
+        0.7
+       ],
+       "n": 1,
+       "mean_confidence": 0.7,
+       "accuracy": 1.0
+      },
+      {
+       "bin": [
+        0.7,
+        0.8
+       ],
+       "n": 3,
+       "mean_confidence": 0.7200000000000001,
+       "accuracy": 0.3333333333333333
+      },
+      {
+       "bin": [
+        0.8,
+        0.9
+       ],
+       "n": 27,
+       "mean_confidence": 0.853888888888889,
+       "accuracy": 0.48148148148148145
+      },
+      {
+       "bin": [
+        0.9,
+        1.0
+       ],
+       "n": 439,
+       "mean_confidence": 0.9553416856492029,
+       "accuracy": 0.8633257403189066
+      }
+     ]
+    },
+    "diacritics": {
+     "diacritic_chars": 200,
+     "diacritic_errors": 2,
+     "diacritic_accuracy": 0.99,
+     "top_confusions": [
+      [
+       "ł→Ł",
+       1
+      ],
+      [
+       "Ż→ż",
+       1
+      ]
+     ]
+    }
+   },
+   "tesseract[en,pl] (default: pol model)": {
+    "status": "ok",
+    "n_documents": 12,
+    "n_cells": 472,
+    "cer": 0.036617231638418075,
+    "wer": 0.298728813559322,
+    "cell_exact_match": 0.8347457627118644,
+    "latency_per_document": {
+     "n": 12,
+     "mean_s": 0.4718999593330106,
+     "median_s": 0.4774110700000165,
+     "p95_s": 0.6220688049979799,
+     "min_s": 0.3169661010033451,
+     "max_s": 0.6220688049979799
+    },
+    "calibration": {
+     "ece": 0.11120762711864415,
+     "n_cells_with_confidence": 472,
+     "mean_confidence_correct": 0.9509856175972928,
+     "mean_confidence_incorrect": 0.9128418803418804,
+     "reliability": [
+      {
+       "bin": [
+        0.1,
+        0.2
+       ],
+       "n": 1,
+       "mean_confidence": 0.17,
+       "accuracy": 0.0
+      },
+      {
+       "bin": [
+        0.4,
+        0.5
+       ],
+       "n": 1,
+       "mean_confidence": 0.41,
+       "accuracy": 0.0
+      },
+      {
+       "bin": [
+        0.6,
+        0.7
+       ],
+       "n": 1,
+       "mean_confidence": 0.7,
+       "accuracy": 1.0
+      },
+      {
+       "bin": [
+        0.7,
+        0.8
+       ],
+       "n": 3,
+       "mean_confidence": 0.7200000000000001,
+       "accuracy": 0.3333333333333333
+      },
+      {
+       "bin": [
+        0.8,
+        0.9
+       ],
+       "n": 27,
+       "mean_confidence": 0.853888888888889,
+       "accuracy": 0.48148148148148145
+      },
+      {
+       "bin": [
+        0.9,
+        1.0
+       ],
+       "n": 439,
+       "mean_confidence": 0.9553416856492029,
+       "accuracy": 0.8633257403189066
+      }
+     ]
+    },
+    "diacritics": {
+     "diacritic_chars": 200,
+     "diacritic_errors": 2,
+     "diacritic_accuracy": 0.99,
+     "top_confusions": [
+      [
+       "ł→Ł",
+       1
+      ],
+      [
+       "Ż→ż",
+       1
+      ]
+     ]
+    }
+   },
+   "tesseract[eng+pol joined]": {
+    "status": "ok",
+    "n_documents": 12,
+    "n_cells": 472,
+    "cer": 0.04442342615012107,
+    "wer": 0.33721751412429374,
+    "cell_exact_match": 0.7838983050847458,
+    "latency_per_document": {
+     "n": 12,
+     "mean_s": 0.5197547668337089,
+     "median_s": 0.5252837280004314,
+     "p95_s": 0.600742053000431,
+     "min_s": 0.4288522599999851,
+     "max_s": 0.600742053000431
+    },
+    "calibration": {
+     "ece": 0.16250353107344642,
+     "n_cells_with_confidence": 472,
+     "mean_confidence_correct": 0.9501936936936937,
+     "mean_confidence_incorrect": 0.9206862745098039,
+     "reliability": [
+      {
+       "bin": [
+        0.1,
+        0.2
+       ],
+       "n": 1,
+       "mean_confidence": 0.17,
+       "accuracy": 0.0
+      },
+      {
+       "bin": [
+        0.4,
+        0.5
+       ],
+       "n": 1,
+       "mean_confidence": 0.41,
+       "accuracy": 0.0
+      },
+      {
+       "bin": [
+        0.6,
+        0.7
+       ],
+       "n": 2,
+       "mean_confidence": 0.695,
+       "accuracy": 1.0
+      },
+      {
+       "bin": [
+        0.7,
+        0.8
+       ],
+       "n": 2,
+       "mean_confidence": 0.72,
+       "accuracy": 0.0
+      },
+      {
+       "bin": [
+        0.8,
+        0.9
+       ],
+       "n": 20,
+       "mean_confidence": 0.8558333333333332,
+       "accuracy": 0.6
+      },
+      {
+       "bin": [
+        0.9,
+        1.0
+       ],
+       "n": 446,
+       "mean_confidence": 0.9528139013452915,
+       "accuracy": 0.7982062780269058
+      }
+     ]
+    },
+    "diacritics": {
+     "diacritic_chars": 200,
+     "diacritic_errors": 29,
+     "diacritic_accuracy": 0.855,
+     "top_confusions": [
+      [
+       "ł→t",
+       17
+      ],
+      [
+       "ż→z",
+       6
+      ],
+      [
+       "ó→o",
+       2
+      ],
+      [
+       "ę→e",
+       1
+      ],
+      [
+       "ś→s",
+       1
+      ],
+      [
+       "ł→Ł",
+       1
+      ],
+      [
+       "Ż→ż",
+       1
+      ]
+     ]
+    }
+   },
+   "tesseract[en,pl] psm6": {
+    "status": "ok",
+    "n_documents": 12,
+    "n_cells": 472,
+    "cer": 0.8349466976055959,
+    "wer": 0.9470338983050848,
+    "cell_exact_match": 0.057203389830508475,
+    "latency_per_document": {
+     "n": 12,
+     "mean_s": 0.2776159818331507,
+     "median_s": 0.25497318750058184,
+     "p95_s": 0.5034488469973439,
+     "min_s": 0.2064632449983037,
+     "max_s": 0.5034488469973439
+    },
+    "calibration": {
+     "ece": 0.4967367601246106,
+     "n_cells_with_confidence": 107,
+     "mean_confidence_correct": 0.9276543209876543,
+     "mean_confidence_incorrect": 0.6888020833333334,
+     "reliability": [
+      {
+       "bin": [
+        0.0,
+        0.1
+       ],
+       "n": 6,
+       "mean_confidence": 0.013333333333333334,
+       "accuracy": 0.0
+      },
+      {
+       "bin": [
+        0.1,
+        0.2
+       ],
+       "n": 2,
+       "mean_confidence": 0.1275,
+       "accuracy": 0.0
+      },
+      {
+       "bin": [
+        0.2,
+        0.3
+       ],
+       "n": 6,
+       "mean_confidence": 0.26666666666666666,
+       "accuracy": 0.0
+      },
+      {
+       "bin": [
+        0.3,
+        0.4
+       ],
+       "n": 4,
+       "mean_confidence": 0.35458333333333336,
+       "accuracy": 0.0
+      },
+      {
+       "bin": [
+        0.4,
+        0.5
+       ],
+       "n": 4,
+       "mean_confidence": 0.45,
+       "accuracy": 0.0
+      },
+      {
+       "bin": [
+        0.5,
+        0.6
+       ],
+       "n": 6,
+       "mean_confidence": 0.5516666666666667,
+       "accuracy": 0.16666666666666666
+      },
+      {
+       "bin": [
+        0.6,
+        0.7
+       ],
+       "n": 5,
+       "mean_confidence": 0.634,
+       "accuracy": 0.0
+      },
+      {
+       "bin": [
+        0.7,
+        0.8
+       ],
+       "n": 4,
+       "mean_confidence": 0.76,
+       "accuracy": 0.25
+      },
+      {
+       "bin": [
+        0.8,
+        0.9
+       ],
+       "n": 9,
+       "mean_confidence": 0.8501851851851852,
+       "accuracy": 0.1111111111111111
+      },
+      {
+       "bin": [
+        0.9,
+        1.0
+       ],
+       "n": 61,
+       "mean_confidence": 0.947964480874317,
+       "accuracy": 0.39344262295081966
+      }
+     ]
+    },
+    "diacritics": {
+     "diacritic_chars": 200,
+     "diacritic_errors": 162,
+     "diacritic_accuracy": 0.18999999999999995,
+     "top_confusions": [
+      [
+       "ł→∅",
+       97
+      ],
+      [
+       "ó→∅",
+       18
+      ],
+      [
+       "ż→∅",
+       10
+      ],
+      [
+       "Ł→∅",
+       5
+      ],
+      [
+       "ź→∅",
+       5
+      ],
+      [
+       "ń→∅",
+       4
+      ],
+      [
+       "Ś→∅",
+       4
+      ],
+      [
+       "ą→∅",
+       4
+      ],
+      [
+       "ę→∅",
+       3
+      ],
+      [
+       "ś→∅",
+       3
+      ]
+     ]
+    }
+   }
+  }
+ }
+}

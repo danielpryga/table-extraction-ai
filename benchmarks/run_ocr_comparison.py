@@ -26,6 +26,8 @@ sys.path.insert(0, str(ROOT))
 from ml.evaluation import metrics as M  # noqa: E402
 from ml.evaluation import runner as R  # noqa: E402
 from ml.evaluation.oracle import GTDetector, GTRecognizer  # noqa: E402
+from ml.ocr import get_ocr_engine  # noqa: E402
+from ml.ocr.base import OCRUnavailableError  # noqa: E402
 from ml.pipeline import PipelineConfig, TableExtractionPipeline  # noqa: E402
 from ml.preprocessing import PreprocessConfig  # noqa: E402
 
@@ -33,12 +35,14 @@ PL_CHARS = set("ąćęłńóśźżĄĆĘŁŃÓŚŹŻ")
 PRE = PreprocessConfig(detect_orientation=False, deskew=False, target_dpi=None)
 # (label, engine, languages passed to the engine, scanned input?)
 VARIANTS = [
-    ("native", "native", None, False),
-    ("tesseract[eng]", "tesseract", ["en"], True),
-    ("tesseract[pol]", "tesseract", ["pl"], True),
-    ("tesseract[eng+pol]", "tesseract", ["en", "pl"], True),
-    ("paddleocr[en]", "paddleocr", ["en"], True),
-    ("paddleocr[pl]", "paddleocr", ["pl"], True),
+    ("native", "native", None, False, {}),
+    ("tesseract[eng]", "tesseract", ["en"], True, {}),
+    ("tesseract[pol]", "tesseract", ["pl"], True, {}),
+    ("tesseract[en,pl] (default: pol model)", "tesseract", ["en", "pl"], True, {}),
+    ("tesseract[eng+pol joined]", "tesseract", ["en", "pl"], True, {"combine_languages": True}),
+    ("tesseract[en,pl] psm6", "tesseract", ["en", "pl"], True, {"psm": 6}),
+    ("paddleocr[en]", "paddleocr", ["en"], True, {}),
+    ("paddleocr[pl]", "paddleocr", ["pl"], True, {}),
 ]
 
 
@@ -77,15 +81,16 @@ def diacritic_errors(pairs: list[tuple[str, str]]) -> dict:
             "top_confusions": wrong.most_common(10)}  # fmt: skip
 
 
-def evaluate(label, engine_name, langs, scanned, language, n, log):
+def evaluate(label, engine_name, langs, scanned, language, n, log, kw):
     docs = R.make_docs(
         "test", n, scanned=scanned, dpi=150, blur=0.5 if scanned else 0.0,
         noise_std=5.0 if scanned else 0.0, jpeg_quality=75 if scanned else 95,
         border_style="full", language=language,
     )  # fmt: skip
-    engine, err = R._ocr_engine(engine_name)
-    if engine is None:
-        return {"status": "unavailable", "reason": err}
+    try:
+        engine = get_ocr_engine(engine_name, **kw)
+    except (OCRUnavailableError, ImportError) as exc:
+        return {"status": "unavailable", "reason": str(exc)}
     cers, wers, ok, lat, pairs = [], [], [], [], []
     cal_conf: list[float] = []
     cal_ok: list[float] = []
@@ -138,6 +143,10 @@ def main() -> int:
     ap.add_argument(
         "--out", type=Path, default=ROOT / "benchmarks" / "results" / "ocr-comparison.json"
     )
+    ap.add_argument(
+        "--only", nargs="+", help="run only variants whose label starts with one of these"
+    )
+    ap.add_argument("--merge", action="store_true", help="update an existing --out file in place")
     args = ap.parse_args()
     log = lambda m: print(m, flush=True)  # noqa: E731
     result: dict = {
@@ -145,10 +154,15 @@ def main() -> int:
         "conditions": "synthetic tables, oracle detection+structure; scanned input: 150 dpi, blur 0.5, noise std 5, JPEG q75; native: embedded text",
         "dataset": R.dataset_info(), "results": {},
     }  # fmt: skip
+    if args.merge and args.out.exists():
+        result = json.loads(args.out.read_text(encoding="utf-8"))
+        result["results"] = {k: dict(v) for k, v in result["results"].items()}
     for language in ("en", "pl"):
-        for label, eng, langs, scanned in VARIANTS:
+        for label, eng, langs, scanned, kw in VARIANTS:
+            if args.only and not label.startswith(tuple(args.only)):
+                continue
             log(f"== {language} / {label}")
-            r = evaluate(label, eng, langs, scanned, language, args.n, log)
+            r = evaluate(label, eng, langs, scanned, language, args.n, log, kw)
             result["results"].setdefault(language, {})[label] = r
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(result, indent=1, ensure_ascii=False), encoding="utf-8")

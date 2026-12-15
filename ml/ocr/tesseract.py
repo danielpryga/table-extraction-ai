@@ -21,16 +21,28 @@ class TesseractEngine:
     name = "tesseract"
     word_level = True
 
-    def __init__(self, psm: int = 6, min_confidence: float = 0.0) -> None:
+    def __init__(
+        self, psm: int = 11, min_confidence: float = 0.0, combine_languages: bool = False
+    ) -> None:
+        # psm 11 (sparse text): psm 6 returned no words at all on ruled table crops in our
+        # synthetic scans (see benchmarks/RESULTS.md, OCR section).
         if not is_available():
             raise OCRUnavailableError("Tesseract binary not found on PATH")
         self.psm = psm
         self.min_confidence = min_confidence
+        # Joined models ('eng+pol') are kept only as a benchmark ablation: they turned 'ł' into 't'.
+        self.combine_languages = combine_languages
 
     def recognize(self, image: Image.Image, languages: list[str]) -> list[Word]:
         import pytesseract
 
-        lang = "+".join(_LANG[lang_] for lang_ in validate_languages(languages))
+        langs = validate_languages(languages)
+        # The Polish model also reads English text and, measured on Polish tables, is much better
+        # than 'eng+pol' (diacritic accuracy 0.99 vs 0.86, benchmarks/RESULTS.md), so 'pl' wins.
+        if self.combine_languages:
+            lang = "+".join(_LANG[lang_] for lang_ in langs)
+        else:
+            lang = _LANG["pl"] if "pl" in langs else _LANG["en"]
         try:
             d = pytesseract.image_to_data(
                 image.convert("RGB"), lang=lang, config=f"--psm {self.psm}",

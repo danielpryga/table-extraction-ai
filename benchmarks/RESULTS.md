@@ -49,3 +49,45 @@ Model: `microsoft/table-transformer-structure-recognition-v1.1-all`. Median late
 | deskew | 0.739 | 0.211 | 0.750 | 16.8 |
 | deskew+median | 0.739 | 0.205 | 0.750 | 15.3 |
 | deskew+contrast | 0.739 | 0.212 | 0.750 | 15.4 |
+
+## OCR comparison: native text vs Tesseract vs PaddleOCR (synthetic, English and Polish)
+
+12 documents per language; synthetic tables, oracle detection+structure; scanned input: 150 dpi, blur 0.5, noise std 5, JPEG q75; native: embedded text. Cells with empty ground truth are skipped. ECE is the expected calibration error of the cell confidence (lower is better). Diacritic accuracy is the share of Polish letters in the ground truth that survive OCR.
+
+### English tables
+
+| Engine[languages] | CER | WER | Cell exact | Confidence (right / wrong) | ECE | s/doc | Diacritic acc. |
+|---|---|---|---|---|---|---|---|
+| native | 0.000 | 0.000 | 1.000 | 1.000 / n/a | 0.000 | 0.02 | - |
+| paddleocr[en] | 0.000 | 0.000 | 1.000 | 1.000 / n/a | 0.000 | 15.37 | - |
+| paddleocr[pl] | 0.000 | 0.000 | 1.000 | 1.000 / n/a | 0.000 | 17.23 | - |
+| tesseract[eng] | 0.050 | 0.409 | 0.767 | 0.949 / 0.898 | 0.173 | 0.47 | - |
+| tesseract[pol] | 0.044 | 0.405 | 0.782 | 0.937 / 0.884 | 0.154 | 0.53 | - |
+| tesseract[en,pl] (default: pol model) | 0.044 | 0.405 | 0.782 | 0.937 / 0.884 | 0.154 | 0.44 | - |
+| tesseract[eng+pol joined] | 0.047 | 0.405 | 0.775 | 0.952 / 0.921 | 0.170 | 0.64 | - |
+| tesseract[en,pl] psm6 | 0.870 | 1.017 | 0.051 | 0.931 / 0.661 | 0.468 | 0.31 | - |
+
+### Polish tables
+
+| Engine[languages] | CER | WER | Cell exact | Confidence (right / wrong) | ECE | s/doc | Diacritic acc. |
+|---|---|---|---|---|---|---|---|
+| native | 0.000 | 0.000 | 1.000 | 1.000 / n/a | 0.000 | 0.02 | 1.000 |
+| paddleocr[en] | 0.005 | 0.022 | 0.975 | 0.993 / 0.911 | 0.016 | 15.30 | 0.935 |
+| paddleocr[pl] | 0.005 | 0.022 | 0.975 | 0.993 / 0.911 | 0.016 | 14.72 | 0.935 |
+| tesseract[eng] | 0.102 | 0.613 | 0.481 | 0.888 / 0.870 | 0.420 | 0.39 | 0.000 |
+| tesseract[pol] | 0.037 | 0.299 | 0.835 | 0.951 / 0.913 | 0.111 | 0.56 | 0.990 |
+| tesseract[en,pl] (default: pol model) | 0.037 | 0.299 | 0.835 | 0.951 / 0.913 | 0.111 | 0.47 | 0.990 |
+| tesseract[eng+pol joined] | 0.044 | 0.337 | 0.784 | 0.950 / 0.921 | 0.163 | 0.52 | 0.855 |
+| tesseract[en,pl] psm6 | 0.835 | 0.947 | 0.057 | 0.928 / 0.689 | 0.497 | 0.28 | 0.190 |
+
+- `paddleocr[pl]` most frequent diacritic errors: ł→k x7, Ż→Ž x4, ź→ć x1, ł→t x1
+- `tesseract[eng]` most frequent diacritic errors: ł→t x122, ż→z x12, ó→é x10, ó→o x7, ó→6 x7, ź→z x5
+- `tesseract[eng+pol joined]` most frequent diacritic errors: ł→t x17, ż→z x6, ó→o x2, ę→e x1, ś→s x1, ł→Ł x1
+
+Findings (read from the tables above):
+
+- Tesseract page-segmentation mode 6 returns almost nothing on ruled table crops; mode 11 (sparse text) is the engine default.
+- Polish text needs the `pol` model: with `eng` the letter `ł` is read as `t`. The joined `eng+pol` model is worse than `pol` alone, so the engine uses `pol` whenever Polish is requested (it also reads English).
+- The installed PaddleOCR uses one recogniser for `en` and `pl`, so those rows are identical by construction.
+- Confidence is informative but not calibrated: mean confidence is higher for correct cells, yet ECE is well above 0 for Tesseract.
+- Synthetic text is clean and uses one font; real scans will be harder. See the real-data section for printed scientific tables.
