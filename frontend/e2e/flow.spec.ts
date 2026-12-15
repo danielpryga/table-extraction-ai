@@ -1,3 +1,4 @@
+import fs from "node:fs";
 import path from "node:path";
 import { expect, test } from "@playwright/test";
 
@@ -45,6 +46,18 @@ test("upload, extract, correct, persist and preview an export", async ({ page })
     page.getByRole("button", { name: /^Export$/ }).click(),
   ]);
   expect(download.suggestedFilename()).toMatch(/\.csv$/);
+
+  // XLSX export: saved to disk and validated by scripts/validate_xlsx.py (see `make e2e-xlsx`).
+  await page.getByLabel("Export format").selectOption("xlsx");
+  const [xlsx] = await Promise.all([
+    page.waitForEvent("download"),
+    page.getByRole("button", { name: /^Export$/ }).click(),
+  ]);
+  expect(xlsx.suggestedFilename()).toMatch(/\.xlsx$/);
+  const target = path.resolve(import.meta.dirname, "../test-results/export.xlsx");
+  fs.mkdirSync(path.dirname(target), { recursive: true });
+  await xlsx.saveAs(target);
+  expect(fs.statSync(target).size).toBeGreaterThan(2000);
 });
 
 test("history lists processed documents and filters by status", async ({ page }) => {

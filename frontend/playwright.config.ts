@@ -11,7 +11,7 @@ const python = process.env.E2E_PYTHON ?? "python";
 
 export default defineConfig({
   testDir: "./e2e",
-  testIgnore: /screenshots\.spec\.ts/,
+  testIgnore: /(screenshots|demo)\.spec\.ts/,
   timeout: 5 * 60_000,
   expect: { timeout: 15_000 },
   fullyParallel: false,

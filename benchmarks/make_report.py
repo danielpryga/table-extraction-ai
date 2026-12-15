@@ -249,6 +249,259 @@ def render_ocr_comparison(d: dict) -> str:
     return "\n".join(L)
 
 
+def render_real(d: dict, synthetic: dict | None) -> str:
+    ds, e = d["dataset"], d["environment"]
+    L = [
+        "## Real-world benchmark: PubTables-1M validation subset",
+        "",
+        "> **Not independent generalisation.** " + d["overlap_notice"],
+        "",
+        f"- Data: `{ds['dataset']}` @ `{ds['revision'][:10]}` ({ds['license']}), {ds['split']}; "
+        f"{ds['n_selected']} of {ds['n_available']} tables sampled with seed {ds['seed']} "
+        "(`scripts/prepare_pubtables_subset.py`). Original table ids are kept in every per-table record.",
+        f"- Models: structure `{d['models']['structure']}` (revision `{d['model_revisions'].get(d['models']['structure'], '?')[:10]}`), "
+        f"detection `{d['models']['detection']}` (revision `{d['model_revisions'].get(d['models']['detection'], '?')[:10]}`).",
+        f"- Machine: {e['cpu']}, {e['cpu_count']} logical CPUs, {e['ram_gb']} GB RAM, device `{e['device']}`.",
+        "- Ground truth: cells derived from the dataset's row/column/spanning-cell/header boxes and word boxes by "
+        "this project's reconstruction code; **not** the official canonical cell list. Text comes from the dataset's "
+        "word boxes in the structure stage, so structure is measured without OCR error.",
+        "- Ruling style is a heuristic on the image (long horizontal/vertical line counts), not an annotation.",
+        "",
+    ]
+    if "structure" in d:
+        s = d["structure"]
+        cols = [
+            "teds",
+            "grits_top",
+            "grits_con",
+            "grits_loc",
+            "cell_acc",
+            "exact",
+            "shape_ok",
+            "header_rows_ok",
+        ]
+        hdr = [
+            "Slice",
+            "n",
+            "TEDS",
+            "GriTS-Top",
+            "GriTS-Con",
+            "GriTS-Loc",
+            "Cell acc.",
+            "Exact table",
+            "Shape ok",
+            "Header rows ok",
+        ]
+        rows = [
+            [
+                "**all tables**",
+                s["default"]["overall"]["n"],
+                *[f(s["default"]["overall"][k]) for k in cols],
+            ]
+        ]
+        for name, v in s["default"]["slices"].items():
+            if v["n"]:
+                rows.append([name, v["n"], *[f(v[k]) for k in cols]])
+        L += [
+            f"### Structure recognition (threshold {s['default_threshold']}, oracle detection, dataset words)",
+            "",
+            table(hdr, rows),
+            "",
+        ]
+        lat, mem = s["latency"], s["memory"]
+        L += [
+            f"Latency per table (structure model, CPU): median {f(lat['median_s'], 2)} s, mean {f(lat['mean_s'], 2)} s, "
+            f"p95 {f(lat['p95_s'], 2)} s. Process RSS: {f(mem['rss_before_mb'], 0)} MB before, "
+            f"{f(mem['rss_peak_mb'], 0)} MB peak after the run.",
+            "",
+            "#### Score-threshold sweep (one inference pass, scores filtered afterwards; GriTS is computed at the default threshold only)",
+            "",
+            table(
+                ["Threshold", "TEDS", "Cell acc.", "Exact table", "Shape ok"],
+                [
+                    [t, f(v["teds"]), f(v["cell_acc"]), f(v["exact"]), f(v["shape_ok"])]
+                    for t, v in s["threshold_sweep"].items()
+                ],
+            ),
+            "",
+        ]
+        rules = sorted({n for v in s["sweep_by_ruling"].values() for n in v})
+        L += [
+            "TEDS by ruling style and threshold:",
+            "",
+            table(
+                ["Threshold", *rules],
+                [
+                    [
+                        t,
+                        *[
+                            f(v.get(n, {}).get("teds")) + f" (n={v.get(n, {}).get('n', 0)})"
+                            for n in rules
+                        ],
+                    ]
+                    for t, v in s["sweep_by_ruling"].items()
+                ],
+            ),
+            "",
+        ]
+    if "detection" in d:
+        det = d["detection"]
+        L += [
+            "### Detection on table crops",
+            "",
+            det["note"]
+            + " Ruling-style counts: "
+            + ", ".join(f"{k} {v}" for k, v in det["ruling_counts"].items())
+            + ".",
+            "",
+        ]
+        styles = sorted(det["ruling_counts"])
+        L += [
+            table(
+                [
+                    "Detector",
+                    "Precision",
+                    "Recall",
+                    "F1",
+                    "Mean IoU",
+                    "AP@0.5",
+                    "mAP@[.5:.95]",
+                    "median s",
+                    *[f"Recall: {x}" for x in styles],
+                ],
+                [
+                    [
+                        n,
+                        f(v["precision"]),
+                        f(v["recall"]),
+                        f(v["f1"]),
+                        f(v["mean_iou"]),
+                        f(v["ap50"]),
+                        f(v["map_50_95"]),
+                        f(v["latency"]["median_s"], 3),
+                        *[f(v["recall_by_ruling"].get(x)) for x in styles],
+                    ]
+                    for n, v in det["detectors"].items()
+                ],
+            ),
+            "",
+        ]
+    if "ocr" in d:
+        o = d["ocr"]
+        L += [f"### OCR on real table images ({o['n_tables']} tables; {o['conditions']})", ""]
+        rows = []
+        for n, v in o["engines"].items():
+            if v.get("status") != "ok":
+                rows.append([n, f"unavailable: {v.get('reason')}", "-", "-", "-", "-", "-"])
+                continue
+            c = v["calibration"]
+            rows.append(
+                [
+                    n,
+                    f(v["cer"]),
+                    f(v["wer"]),
+                    f(v["cell_exact_match"]),
+                    f"{f(c['mean_confidence_correct'])} / {f(c['mean_confidence_incorrect'])}",
+                    f(c["ece"]),
+                    f(v["latency_per_table"]["mean_s"], 2),
+                ]
+            )
+        L += [
+            table(
+                [
+                    "Engine",
+                    "CER",
+                    "WER",
+                    "Cell exact",
+                    "Confidence (right / wrong)",
+                    "ECE",
+                    "s/table",
+                ],
+                rows,
+            ),
+            "",
+            "Dataset words (the structure-stage text source) are the ground truth by construction, so a native-text row would be 1.000 and is omitted.",
+            "",
+        ]
+    if synthetic and "structure" in d:
+        so, ro = (
+            synthetic["experiments"]["structure"]["overall"],
+            d["structure"]["default"]["overall"],
+        )
+        L += [
+            "### Synthetic vs real (structure model, oracle detection, perfect text)",
+            "",
+            table(
+                ["Metric", "Synthetic (30 docs)", "PubTables-1M subset"],
+                [
+                    [m, f(so[k]), f(ro[k])]
+                    for m, k in (
+                        ("TEDS", "teds"),
+                        ("GriTS-Top", "grits_top"),
+                        ("GriTS-Con", "grits_con"),
+                        ("Cell accuracy", "cell_acc"),
+                        ("Exact table", "exact"),
+                        ("Shape ok", "shape_ok"),
+                    )
+                ],
+            ),
+            "",
+            "The pretrained model never saw the synthetic generator, but it was trained on the real corpus, "
+            "while it was trained on the real corpus. The two columns answer different questions and should not be ranked against each other.",
+            "",
+        ]
+    if d.get("error_analysis"):
+        L += ["### Error analysis (ground truth in green, prediction in red)", ""]
+        for x in d["error_analysis"]:
+            L += [
+                f"- `{x['id']}` ({x['style']}): TEDS {f(x['teds'])}, GT {x['gt_shape'][0]}x{x['gt_shape'][1]}, predicted {x['pred_shape'][0]}x{x['pred_shape'][1]}",
+                f"  ![{x['id']}](results/real-error-analysis/{x['file']})",
+            ]
+        L.append("")
+    return "\n".join(L)
+
+
+def render_experiments(d: dict) -> str:
+    def cell(v):
+        if not v:
+            return "-"
+        lo, hi = v["ci95"]
+        return f"{v['delta_teds']:+.4f} [{lo:+.4f}, {hi:+.4f}]"
+
+    rows = [
+        [s["variant"], s["family"], f(s["B:all"]["teds"], 4), cell(s["B:all"]) if s["variant"] != "baseline" else "-", cell(s.get("B:no rules")) if s["variant"] != "baseline" else "-", f(s["B:all"]["shape_ok"])]
+        for s in d["summary"]
+    ]  # fmt: skip
+    L = [
+        "## Structure experiments against the preserved baseline (real tables)",
+        "",
+        f"Baseline: {d['baseline']}. {d['n_tables']} tables, split at random (seed {d['seed']}) into a selection half A and a held-out half B; "
+        "this table is half B. Differences are paired per-table TEDS changes with a bootstrap 95% interval; an interval that includes 0 is not evidence of improvement.",
+        "",
+        table(
+            [
+                "Variant",
+                "Family",
+                "TEDS (B)",
+                "dTEDS vs baseline, all (B)",
+                "dTEDS, no-rules tables (B)",
+                "Shape ok (B)",
+            ],
+            rows,
+        ),
+        "",
+        "Best variant per family on half A (selection rule): "
+        + "; ".join(f"{k}: {v}" for k, v in d["best_by_family"].items())
+        + ".",
+        "",
+        "Verdict: the baseline was **not replaced**. The only variant whose interval excludes zero on the held-out half overall is snapping row edges to gaps in the word boxes (about +0.001 TEDS, far below table-to-table noise); "
+        "model and threshold changes are within noise overall. Alternative models look better on the no-rules slice, but the slice is small, the data is in-distribution for all three checkpoints, and no synthetic or cross-dataset check was run, so no model swap is justified. "
+        "On these real tables borderless structure is not weaker than the other styles (see the structure table above); the weak borderless result in the synthetic benchmark did not reproduce.",
+        "",
+    ]
+    return "\n".join(L)
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     root = Path(__file__).parent
@@ -259,5 +512,14 @@ if __name__ == "__main__":
     ocr = root / "results" / "ocr-comparison.json"
     if ocr.exists():
         text += "\n" + render_ocr_comparison(json.loads(ocr.read_text(encoding="utf-8")))
+    real = root / "results" / "real-pubtables1m.json"
+    if real.exists():
+        text += "\n" + render_real(
+            json.loads(real.read_text(encoding="utf-8")),
+            json.loads(a.input.read_text(encoding="utf-8")),
+        )
+    exp = root / "results" / "structure-experiments.json"
+    if exp.exists():
+        text += "\n" + render_experiments(json.loads(exp.read_text(encoding="utf-8")))
     a.output.write_text(text, encoding="utf-8")
     print(f"wrote {a.output}")

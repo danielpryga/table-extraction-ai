@@ -29,6 +29,7 @@ export default defineConfig({
         "src/components/PdfPage.tsx",
       ],
       reporter: ["text", "json-summary", "lcov"],
+      thresholds: { statements: 80 },
     },
   },
 });

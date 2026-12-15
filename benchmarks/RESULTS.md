@@ -91,3 +91,134 @@ Findings (read from the tables above):
 - The installed PaddleOCR uses one recogniser for `en` and `pl`, so those rows are identical by construction.
 - Confidence is informative but not calibrated: mean confidence is higher for correct cells, yet ECE is well above 0 for Tesseract.
 - Synthetic text is clean and uses one font; real scans will be harder. See the real-data section for printed scientific tables.
+
+## Real-world benchmark: PubTables-1M validation subset
+
+> **Not independent generalisation.** Table Transformer was trained on PubTables-1M; this validation split comes from the same corpus and distribution. Whether any of these tables were seen in training cannot be verified here, so results are NOT independent generalisation.
+
+- Data: `bsmock/pubtables-1m` @ `35b1c09780` (CDLA-Permissive-2.0), validation (structure); 300 of 94959 tables sampled with seed 20261215 (`scripts/prepare_pubtables_subset.py`). Original table ids are kept in every per-table record.
+- Models: structure `microsoft/table-transformer-structure-recognition-v1.1-all` (revision `7587a7ef11`), detection `microsoft/table-transformer-detection` (revision `2357cbe2b5`).
+- Machine: , 16 logical CPUs, 15.5 GB RAM, device `cpu`.
+- Ground truth: cells derived from the dataset's row/column/spanning-cell/header boxes and word boxes by this project's reconstruction code; **not** the official canonical cell list. Text comes from the dataset's word boxes in the structure stage, so structure is measured without OCR error.
+- Ruling style is a heuristic on the image (long horizontal/vertical line counts), not an annotation.
+
+### Structure recognition (threshold 0.6, oracle detection, dataset words)
+
+| Slice | n | TEDS | GriTS-Top | GriTS-Con | GriTS-Loc | Cell acc. | Exact table | Shape ok | Header rows ok |
+|---|---|---|---|---|---|---|---|---|---|
+| **all tables** | 300 | 0.974 | 0.983 | 0.984 | 0.928 | 0.936 | 0.823 | 0.913 | 0.963 |
+| large (>= 80 cells) | 89 | 0.960 | 0.975 | 0.975 | 0.893 | 0.889 | 0.697 | 0.809 | 0.989 |
+| multi_level_header | 92 | 0.966 | 0.976 | 0.981 | 0.912 | 0.918 | 0.750 | 0.902 | 0.935 |
+| rules: full grid | 16 | 0.955 | 0.979 | 0.974 | 0.903 | 0.901 | 0.688 | 0.875 | 1.000 |
+| rules: horizontal rules | 194 | 0.972 | 0.981 | 0.983 | 0.928 | 0.933 | 0.820 | 0.912 | 0.954 |
+| rules: no rules | 90 | 0.981 | 0.986 | 0.987 | 0.933 | 0.949 | 0.856 | 0.922 | 0.978 |
+| single_header_row | 185 | 0.975 | 0.984 | 0.984 | 0.932 | 0.940 | 0.843 | 0.914 | 0.989 |
+| small (< 80 cells) | 211 | 0.980 | 0.986 | 0.988 | 0.943 | 0.957 | 0.877 | 0.957 | 0.953 |
+| with_merged_cells | 161 | 0.961 | 0.974 | 0.976 | 0.911 | 0.911 | 0.714 | 0.882 | 0.963 |
+| without_merged_cells | 139 | 0.989 | 0.993 | 0.993 | 0.948 | 0.966 | 0.950 | 0.950 | 0.964 |
+
+Latency per table (structure model, CPU): median 0.28 s, mean 0.31 s, p95 0.59 s. Process RSS: 235 MB before, 935 MB peak after the run.
+
+#### Score-threshold sweep (one inference pass, scores filtered afterwards; GriTS is computed at the default threshold only)
+
+| Threshold | TEDS | Cell acc. | Exact table | Shape ok |
+|---|---|---|---|---|
+| 0.3 | 0.968 | 0.934 | 0.813 | 0.917 |
+| 0.5 | 0.973 | 0.940 | 0.817 | 0.917 |
+| 0.6 | 0.974 | 0.936 | 0.823 | 0.913 |
+| 0.7 | 0.975 | 0.937 | 0.823 | 0.910 |
+| 0.8 | 0.970 | 0.934 | 0.807 | 0.907 |
+| 0.9 | 0.962 | 0.920 | 0.760 | 0.887 |
+
+TEDS by ruling style and threshold:
+
+| Threshold | rules: full grid | rules: horizontal rules | rules: no rules |
+|---|---|---|---|
+| 0.3 | 0.958 (n=16) | 0.966 (n=194) | 0.975 (n=90) |
+| 0.5 | 0.956 (n=16) | 0.972 (n=194) | 0.980 (n=90) |
+| 0.6 | 0.955 (n=16) | 0.972 (n=194) | 0.981 (n=90) |
+| 0.7 | 0.954 (n=16) | 0.972 (n=194) | 0.985 (n=90) |
+| 0.8 | 0.941 (n=16) | 0.966 (n=194) | 0.985 (n=90) |
+| 0.9 | 0.924 (n=16) | 0.957 (n=194) | 0.980 (n=90) |
+
+### Detection on table crops
+
+Images are table crops (one table each): an easy setting, not page-level detection. Ruling-style counts: full grid 16, horizontal rules 194, no rules 90.
+
+| Detector | Precision | Recall | F1 | Mean IoU | AP@0.5 | mAP@[.5:.95] | median s | Recall: full grid | Recall: horizontal rules | Recall: no rules |
+|---|---|---|---|---|---|---|---|---|---|---|
+| tatr | 0.968 | 1.000 | 0.984 | 0.976 | 1.000 | 0.981 | 0.192 | 1.000 | 1.000 | 1.000 |
+| classical | 0.269 | 0.293 | 0.281 | 0.743 | 0.082 | 0.035 | 0.002 | 1.000 | 0.242 | 0.278 |
+
+### OCR on real table images (30 tables; dataset table crops (JPEG), oracle detection and structure, English)
+
+| Engine | CER | WER | Cell exact | Confidence (right / wrong) | ECE | s/table |
+|---|---|---|---|---|---|---|
+| tesseract | 0.493 | 0.767 | 0.206 | 0.743 / 0.453 | 0.287 | 0.48 |
+| paddleocr | 0.048 | 0.110 | 0.887 | 0.995 / 0.924 | 0.083 | 22.77 |
+
+Dataset words (the structure-stage text source) are the ground truth by construction, so a native-text row would be 1.000 and is omitted.
+
+### Synthetic vs real (structure model, oracle detection, perfect text)
+
+| Metric | Synthetic (30 docs) | PubTables-1M subset |
+|---|---|---|
+| TEDS | 0.863 | 0.974 |
+| GriTS-Top | 0.917 | 0.983 |
+| GriTS-Con | 0.905 | 0.984 |
+| Cell accuracy | 0.711 | 0.936 |
+| Exact table | 0.433 | 0.823 |
+| Shape ok | 0.633 | 0.913 |
+
+The pretrained model never saw the synthetic generator, but it was trained on the real corpus, while it was trained on the real corpus. The two columns answer different questions and should not be ranked against each other.
+
+### Error analysis (ground truth in green, prediction in red)
+
+- `PMC6073814_table_0` (horizontal rules): TEDS 0.411, GT 4x3, predicted 7x3
+  ![PMC6073814_table_0](results/real-error-analysis/worst-PMC6073814_table_0.jpg)
+- `PMC6017008_table_1` (horizontal rules): TEDS 0.562, GT 3x6, predicted 3x6
+  ![PMC6017008_table_1](results/real-error-analysis/worst-PMC6017008_table_1.jpg)
+- `PMC3040158_table_0` (horizontal rules): TEDS 0.680, GT 3x2, predicted 4x2
+  ![PMC3040158_table_0](results/real-error-analysis/worst-PMC3040158_table_0.jpg)
+- `PMC5823578_table_0` (horizontal rules): TEDS 0.690, GT 30x7, predicted 24x7
+  ![PMC5823578_table_0](results/real-error-analysis/worst-PMC5823578_table_0.jpg)
+- `PMC3113279_table_0` (horizontal rules): TEDS 0.692, GT 11x5, predicted 13x5
+  ![PMC3113279_table_0](results/real-error-analysis/worst-PMC3113279_table_0.jpg)
+- `PMC5962890_table_1` (full grid): TEDS 0.693, GT 13x4, predicted 13x4
+  ![PMC5962890_table_1](results/real-error-analysis/worst-PMC5962890_table_1.jpg)
+- `PMC6213273_table_0` (horizontal rules): TEDS 1.000, GT 13x11, predicted 13x11
+  ![PMC6213273_table_0](results/real-error-analysis/best-PMC6213273_table_0.jpg)
+- `PMC6235208_table_1` (horizontal rules): TEDS 1.000, GT 18x11, predicted 18x11
+  ![PMC6235208_table_1](results/real-error-analysis/best-PMC6235208_table_1.jpg)
+
+## Structure experiments against the preserved baseline (real tables)
+
+Baseline: microsoft/table-transformer-structure-recognition-v1.1-all, threshold 0.6, build_grid defaults. 300 tables, split at random (seed 20261215) into a selection half A and a held-out half B; this table is half B. Differences are paired per-table TEDS changes with a bootstrap 95% interval; an interval that includes 0 is not evidence of improvement.
+
+| Variant | Family | TEDS (B) | dTEDS vs baseline, all (B) | dTEDS, no-rules tables (B) | Shape ok (B) |
+|---|---|---|---|---|---|
+| baseline | baseline | 0.9735 | - | - | 0.900 |
+| threshold 0.3 | global threshold | 0.9650 | -0.0085 [-0.0149, -0.0027] | -0.0088 [-0.0198, -0.0004] | 0.907 |
+| threshold 0.4 | global threshold | 0.9690 | -0.0046 [-0.0092, -0.0004] | -0.0031 [-0.0077, +0.0008] | 0.913 |
+| threshold 0.5 | global threshold | 0.9724 | -0.0012 [-0.0040, +0.0016] | -0.0017 [-0.0046, +0.0000] | 0.907 |
+| threshold 0.7 | global threshold | 0.9744 | +0.0009 [-0.0023, +0.0038] | +0.0032 [-0.0002, +0.0082] | 0.893 |
+| threshold 0.8 | global threshold | 0.9703 | -0.0033 [-0.0119, +0.0035] | +0.0065 [+0.0007, +0.0146] | 0.893 |
+| per-class cols 0.3 / spans 0.3 | per-class threshold | 0.9643 | -0.0093 [-0.0152, -0.0041] | -0.0089 [-0.0193, -0.0009] | 0.893 |
+| per-class cols 0.3 / spans 0.6 | per-class threshold | 0.9732 | -0.0003 [-0.0009, +0.0000] | +0.0000 [+0.0000, +0.0000] | 0.893 |
+| per-class cols 0.3 / spans 0.8 | per-class threshold | 0.9748 | +0.0013 [-0.0006, +0.0033] | +0.0030 [+0.0000, +0.0078] | 0.893 |
+| per-class cols 0.6 / spans 0.3 | per-class threshold | 0.9646 | -0.0089 [-0.0149, -0.0038] | -0.0089 [-0.0193, -0.0009] | 0.900 |
+| per-class cols 0.6 / spans 0.8 | per-class threshold | 0.9751 | +0.0016 [-0.0001, +0.0035] | +0.0030 [+0.0000, +0.0078] | 0.900 |
+| per-class cols 0.8 / spans 0.3 | per-class threshold | 0.9635 | -0.0100 [-0.0165, -0.0045] | -0.0089 [-0.0193, -0.0009] | 0.893 |
+| per-class cols 0.8 / spans 0.6 | per-class threshold | 0.9724 | -0.0011 [-0.0033, +0.0000] | +0.0000 [+0.0000, +0.0000] | 0.893 |
+| per-class cols 0.8 / spans 0.8 | per-class threshold | 0.9740 | +0.0005 [-0.0025, +0.0030] | +0.0030 [+0.0000, +0.0078] | 0.893 |
+| span cover 0.3 | span assignment | 0.9727 | -0.0008 [-0.0023, +0.0004] | +0.0000 [+0.0000, +0.0000] | 0.900 |
+| span cover 0.7 | span assignment | 0.9731 | -0.0004 [-0.0012, +0.0001] | -0.0001 [-0.0002, +0.0000] | 0.900 |
+| snap columns to word gaps | word-aware post-processing | 0.9735 | +0.0000 [+0.0000, +0.0000] | +0.0000 [+0.0000, +0.0000] | 0.900 |
+| snap rows to word gaps | word-aware post-processing | 0.9747 | +0.0011 [+0.0002, +0.0023] | +0.0021 [+0.0000, +0.0053] | 0.900 |
+| snap columns and rows | word-aware post-processing | 0.9747 | +0.0011 [+0.0002, +0.0023] | +0.0021 [+0.0000, +0.0053] | 0.900 |
+| model v1.1-pub | alternative model | 0.9764 | +0.0028 [-0.0039, +0.0088] | +0.0078 [+0.0004, +0.0193] | 0.893 |
+| model v1.0 | alternative model | 0.9778 | +0.0043 [-0.0062, +0.0131] | +0.0115 [+0.0019, +0.0245] | 0.947 |
+
+Best variant per family on half A (selection rule): alternative model: model v1.0; global threshold: threshold 0.7; per-class threshold: per-class cols 0.6 / spans 0.8; span assignment: span cover 0.7; word-aware post-processing: snap rows to word gaps.
+
+Verdict: the baseline was **not replaced**. The only variant whose interval excludes zero on the held-out half overall is snapping row edges to gaps in the word boxes (about +0.001 TEDS, far below table-to-table noise); model and threshold changes are within noise overall. Alternative models look better on the no-rules slice, but the slice is small, the data is in-distribution for all three checkpoints, and no synthetic or cross-dataset check was run, so no model swap is justified. On these real tables borderless structure is not weaker than the other styles (see the structure table above); the weak borderless result in the synthetic benchmark did not reproduce.
