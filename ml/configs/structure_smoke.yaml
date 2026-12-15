@@ -1,0 +1,13 @@
+# Tiny run that proves the training loop works end to end. Not a useful model.
+task: structure
+output_dir: runs/smoke-structure
+seed: 1
+n_train: 6
+n_val: 2
+n_test: 2
+epochs: 2
+batch_size: 2
+grad_accum: 1
+max_side: 640
+max_steps: 2
+patience: 5

@@ -1,0 +1,13 @@
+task: detection
+output_dir: runs/detection
+seed: 42
+n_train: 800
+n_val: 100
+n_test: 200
+epochs: 15
+batch_size: 2
+grad_accum: 4
+lr: 1.0e-5
+max_side: 800
+freeze_backbone: true
+patience: 3

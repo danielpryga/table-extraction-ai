@@ -1,0 +1,14 @@
+# Full fine-tuning run of the structure model on synthetic data. CPU: slow (hours); GPU recommended.
+task: structure
+output_dir: runs/structure
+seed: 42
+n_train: 800
+n_val: 100
+n_test: 200   # test seeds are never used for training/selection; benchmarks use them
+epochs: 20
+batch_size: 2
+grad_accum: 4
+lr: 1.0e-5
+max_side: 1000
+freeze_backbone: true
+patience: 4
