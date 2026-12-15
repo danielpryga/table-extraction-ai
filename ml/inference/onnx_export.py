@@ -23,6 +23,8 @@ def export(model_id: str, out: Path, size: int = 640, opset: int = 17) -> dict:
     import torch
     from transformers import TableTransformerForObjectDetection
 
+    from ml.models.tatr import pinned_revision
+
     class Wrapper(torch.nn.Module):
         def __init__(self, m):
             super().__init__()
@@ -32,7 +34,10 @@ def export(model_id: str, out: Path, size: int = 640, opset: int = 17) -> dict:
             o = self.m(pixel_values=pixel_values)
             return o.logits, o.pred_boxes
 
-    model = TableTransformerForObjectDetection.from_pretrained(model_id).eval()
+    model = TableTransformerForObjectDetection.from_pretrained(
+        model_id,
+        revision=pinned_revision(model_id),  # type: ignore[arg-type]
+    ).eval()
     wrapped = Wrapper(model).eval()
     x = torch.randn(1, 3, size, size)
     out.parent.mkdir(parents=True, exist_ok=True)

@@ -1,0 +1,61 @@
+# Model card: Table Extraction AI pipeline
+
+This card describes the **pipeline** and the third-party models it runs. This repository contains
+**no weights of its own**: the default configuration uses pre-trained checkpoints downloaded on first use.
+Fine-tuning scripts exist (`ml/training`) but no fine-tuned model has been trained or published here, so there are no
+fine-tuned results to report.
+
+## Components
+
+| Stage | Default | Alternatives | Licence |
+|---|---|---|---|
+| Table detection | `microsoft/table-transformer-detection` (DETR, ~29M parameters) | classical OpenCV ruling-line detector | MIT |
+| Structure recognition | `microsoft/table-transformer-structure-recognition-v1.1-all` | none | MIT |
+| Text | native PDF text layer when present | Tesseract, PaddleOCR (`pl`, `en`) | Apache-2.0 |
+| Reconstruction | own code: grid from row/column/spanning boxes, word-to-cell assignment, type inference | | MIT |
+
+Revisions are pinned in `ml/models/tatr.py`.
+
+## Intended use
+
+Extracting tables from business documents, reports and papers into editable data, **with a human
+reviewing cells that the system flags**. It is a decision-support tool, not an unattended data feed.
+
+## Measured performance (synthetic data only)
+
+All numbers below are from `benchmarks/results/synthetic-benchmark.json` (rendered in
+[`benchmarks/RESULTS.md`](benchmarks/RESULTS.md)), measured 2026-12-15 on an AMD Ryzen 7 5700G, 16 threads, CPU only,
+torch 2.15, transformers 5.27. Test documents come from seed range 2200-2399, disjoint from any training seeds.
+
+| Task | Result |
+|---|---|
+| Table detection (30 docs, IoU 0.5) | Table Transformer: P 1.00 / R 1.00, mAP@.5:.95 0.856, median 0.37 s per page. Classical OpenCV: P 1.00 / R 0.33 (finds only fully ruled tables), 0.05 s |
+| Structure (30 docs, native text) | TEDS 0.870, GriTS-Top 0.893, GriTS-Con 0.899, cell accuracy 0.711, exact-table 0.433 |
+| Structure by borders | TEDS 0.935 (full), 0.848 (horizontal), 0.825 (none); cell accuracy 0.874 / 0.756 / 0.503 |
+| OCR (8 scanned docs, oracle structure) | PaddleOCR: CER 0.010, cell exact match 0.923, ~13 s per document on CPU. Tesseract: **not measured** (binary absent on the benchmark machine) |
+| Preprocessing (8 rotated, noisy scans) | cell exact match 0.559 without preprocessing vs 0.739 with deskew; CER 0.417 vs 0.211 |
+
+TEDS and GriTS are **re-implementations** (`ml/evaluation/metrics.py`, tested against hand-computed
+values); they may differ slightly from the reference implementations, so do not compare them
+directly with published leaderboards. The sample sizes are small (8 to 30 documents): treat differences of a few points as noise.
+
+## Limitations and failure modes (observed)
+
+- **Synthetic data is easier than the real world.** Real scans, stamps, multi-page tables, merged
+  cells in the wild, and unusual layouts are not represented in the measurements. Detection scoring 1.0
+  here says little about real documents.
+- **Borderless tables are the weak spot**: only 40% of borderless tables had the right shape and 50% the right
+  number of header rows.
+- **Diacritics can be dropped with high confidence**: in a manual run PaddleOCR read `Wrocław` as `Wroclaw` at confidence 0.94-0.97, so
+  confidence alone cannot be trusted to find every error. In the benchmark, mean confidence of wrong cells was still 0.968.
+- Page orientation: 90-degree rotations are detected; 180-degree flips are not. Tables that are rotated
+  individually inside an upright page are not handled.
+- Tesseract output on low-quality scans contains stray characters (for example a leading quote in a header cell in `docs/screenshots/07-ocr-confidence.png`).
+- No GPU path was exercised (the developer machine has an AMD GPU without CUDA). CPU is the only tested device;
+  CUDA is supported by the code through PyTorch but untested here; ROCm/DirectML are **not** claimed.
+- PaddleOCR is slow on CPU (~13 s per small document) and its dependencies conflict with OpenCV builds, so it is an optional extra.
+
+## Ethical and privacy notes
+
+Documents are processed locally and are never sent to a third party. Extracted tables can contain personal or
+financial data: protect the storage volume and database accordingly. Model weights come from Hugging Face on first run.

@@ -16,17 +16,20 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONPATH=/srv
 
 RUN apt-get update \
+    && apt-get -y upgrade \
     && apt-get install -y --no-install-recommends libgl1 libglib2.0-0 tesseract-ocr tesseract-ocr-pol curl \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /srv
 # CPU-only torch first, so the generic `torch` requirement is already satisfied (no CUDA wheels).
-RUN pip install torch torchvision --index-url ${TORCH_INDEX}
+RUN pip install --upgrade pip setuptools && pip install torch torchvision --index-url ${TORCH_INDEX}
 
 COPY backend/README.md /srv/backend/README.md
 COPY backend/pyproject.toml /srv/backend/pyproject.toml
 COPY backend/app /srv/backend/app
-RUN pip install "/srv/backend${EXTRAS:+[$EXTRAS]}"
+RUN pip install "/srv/backend${EXTRAS:+[$EXTRAS]}" \
+    # build tooling is not needed at runtime and carries its own advisories
+    && pip uninstall -y setuptools wheel
 
 COPY backend/alembic.ini /srv/backend/alembic.ini
 COPY backend/alembic /srv/backend/alembic

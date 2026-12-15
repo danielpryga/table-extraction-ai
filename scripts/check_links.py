@@ -9,7 +9,17 @@ from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parent.parent
 LINK = re.compile(r"!?\[[^\]]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
-SKIP_DIRS = {".git", "node_modules", ".venv", "dist", "coverage", "playwright-report", "test-results", "data", "runs"}
+SKIP_DIRS = {
+    ".git",
+    "node_modules",
+    ".venv",
+    "dist",
+    "coverage",
+    "playwright-report",
+    "test-results",
+    "data",
+    "runs",
+}
 
 
 def main() -> int:

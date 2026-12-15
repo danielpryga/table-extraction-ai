@@ -33,7 +33,7 @@ STRUCTURE_LABELS = {
 
 def sample_config(seed: int, language_mix: tuple[str, ...] = ("en", "pl")) -> SynthConfig:
     """Seed-determined, varied document settings (borders, fonts, header depth, mild degradation)."""
-    r = random.Random(seed * 7919 + 13)
+    r = random.Random(seed * 7919 + 13)  # nosec B311 - deterministic sampling
     scanned = r.random() < 0.3
     return SynthConfig(
         language=r.choice(language_mix),

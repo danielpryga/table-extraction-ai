@@ -25,6 +25,7 @@ import torch
 import yaml
 
 from ml.datasets.splits import assert_no_leakage, synthetic_seed_splits
+from ml.models.tatr import pinned_revision
 from ml.training.data import STRUCTURE_LABELS, SyntheticTATRDataset, collate
 
 log = logging.getLogger("train")
@@ -137,7 +138,10 @@ def train(cfg: TrainConfig) -> dict:
     splits = synthetic_seed_splits(cfg.n_train, cfg.n_val, cfg.n_test, cfg.split_base_seed)
     assert_no_leakage(dict(splits))
 
-    model = TableTransformerForObjectDetection.from_pretrained(cfg.base_model)
+    model = TableTransformerForObjectDetection.from_pretrained(  # nosec B615 - revision pinned via pinned_revision
+        cfg.base_model,
+        revision=pinned_revision(str(cfg.base_model)),  # type: ignore[arg-type]
+    )
     model.to(cfg.device)  # type: ignore[arg-type]  # transformers wraps .to() with a mistyped decorator
     label2id = resolve_label2id(model.config, cfg.task)
     ds = {

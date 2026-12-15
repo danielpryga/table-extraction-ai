@@ -42,6 +42,7 @@ dependencies = [
   "filetype>=1.2",
   "pyyaml>=6.0",
   "psutil>=6.0",
+  "filelock>=4.3.0",  # transitive (torch, huggingface-hub); earlier releases have published advisories
 ]
 
 [project.optional-dependencies]
@@ -82,11 +83,12 @@ asyncio_default_fixture_loop_scope = "function"
 
 [tool.coverage.run]
 source = ["app", "../ml"]
-omit = ["*/tests/*", "../ml/training/*", "app/workers/celery_app.py"]
+omit = ["*/tests/*", "app/workers/celery_app.py"]
 branch = true
 
 [tool.coverage.report]
 show_missing = true
+fail_under = 85
 exclude_lines = ["pragma: no cover", "if TYPE_CHECKING:", "raise NotImplementedError", "\\.\\.\\."]
 
 [tool.ruff]

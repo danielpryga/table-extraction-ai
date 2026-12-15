@@ -18,24 +18,28 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_DIR = ROOT / "data" / "datasets"
 
+# Dataset commits the presets were checked against (2026-12-15); pinned so downloads are reproducible.
+PUBTABLES_REV = "35b1c097807e0b07ec5313879b85956b7b3890db"
+FINTABNET_REV = "e5673a90b98d02c4832f9e836d72762f0e8933a0"
+
 PRESETS: dict[str, dict] = {
     "pubtables1m-detection-val": {
-        "repo": "bsmock/pubtables-1m", "license": "CDLA-Permissive-2.0",
+        "repo": "bsmock/pubtables-1m", "rev": PUBTABLES_REV, "license": "CDLA-Permissive-2.0",
         "files": ["PubTables-1M-Detection_Annotations_Val.tar.gz", "PubTables-1M-Detection_Images_Val.tar.gz"],
         "note": "Page images + table boxes (validation split of PubTables-1M).",
     },
     "pubtables1m-structure-val": {
-        "repo": "bsmock/pubtables-1m", "license": "CDLA-Permissive-2.0",
+        "repo": "bsmock/pubtables-1m", "rev": PUBTABLES_REV, "license": "CDLA-Permissive-2.0",
         "files": ["PubTables-1M-Structure_Annotations_Val.tar.gz", "PubTables-1M-Structure_Images_Val.tar.gz",
                   "PubTables-1M-Structure_Table_Words.tar.gz"],
         "note": "Table crops + row/column/spanning-cell boxes and words (validation split; the words archive covers all splits).",
     },
     "pubtables1m-all": {
-        "repo": "bsmock/pubtables-1m", "license": "CDLA-Permissive-2.0", "files": None,
+        "repo": "bsmock/pubtables-1m", "rev": PUBTABLES_REV, "license": "CDLA-Permissive-2.0", "files": None,
         "note": "Entire repository: many tens of GB. Use --dry-run first.",
     },
     "fintabnet-c": {
-        "repo": "bsmock/FinTabNet.c", "license": "CDLA-Permissive-2.0", "files": None,
+        "repo": "bsmock/FinTabNet.c", "rev": FINTABNET_REV, "license": "CDLA-Permissive-2.0", "files": None,
         "note": "FinTabNet.c (canonicalised FinTabNet) structure annotations; PDFs come from the original FinTabNet.",
     },
 }  # fmt: skip
@@ -52,7 +56,7 @@ def cmd_fetch(a: argparse.Namespace) -> int:
 
     p = PRESETS[a.preset]
     api = HfApi()
-    info = api.dataset_info(p["repo"], files_metadata=True)
+    info = api.dataset_info(p["repo"], revision=p["rev"], files_metadata=True)
     sizes = {s.rfilename: (s.size or 0) for s in info.siblings or []}
     wanted = p["files"] or sorted(sizes)
     missing = [f for f in wanted if f not in sizes]
@@ -68,7 +72,11 @@ def cmd_fetch(a: argparse.Namespace) -> int:
     target = a.out / a.preset
     target.mkdir(parents=True, exist_ok=True)
     snapshot_download(
-        repo_id=p["repo"], repo_type="dataset", allow_patterns=wanted, local_dir=target
+        repo_id=p["repo"],
+        repo_type="dataset",
+        revision=p["rev"],
+        allow_patterns=wanted,
+        local_dir=target,
     )
     print(f"downloaded to {target}\nLicence: {p['license']}. Do not commit this directory.")
     return 0

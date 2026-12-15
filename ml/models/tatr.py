@@ -19,6 +19,19 @@ from ml.types import Detection, StructureElement
 DETECTION_MODEL_ID = "microsoft/table-transformer-detection"
 STRUCTURE_MODEL_ID = "microsoft/table-transformer-structure-recognition-v1.1-all"
 
+#: Hugging Face commit hashes the code was verified against (2026-12-15). Pinning means a changed or
+#: compromised upstream repo cannot silently alter behaviour. Pass ``revision=`` to override.
+PINNED_REVISIONS: dict[str, str] = {
+    "microsoft/table-transformer-detection": "2357cbe2b5a5d1c03e54f32764f06058933b65ab",
+    STRUCTURE_MODEL_ID: "7587a7ef111d9dcbf8ac695f1376ab7014340a0c",
+}
+
+
+def pinned_revision(model_id: str) -> str | None:
+    """Pinned commit for a known hub id; ``None`` for local paths and unknown ids."""
+    return PINNED_REVISIONS.get(model_id)
+
+
 _CACHE: dict[tuple[str, str | None, str], tuple[Any, Any]] = {}
 _LOCK = threading.Lock()
 
@@ -35,6 +48,7 @@ def resolve_device(requested: str = "cpu") -> str:
 
 
 def _load(model_id: str, revision: str | None, device: str) -> tuple[Any, Any]:
+    revision = revision or pinned_revision(model_id)
     key = (model_id, revision, device)
     with _LOCK:
         if key not in _CACHE:
@@ -42,9 +56,7 @@ def _load(model_id: str, revision: str | None, device: str) -> tuple[Any, Any]:
             from transformers import AutoImageProcessor, TableTransformerForObjectDetection
 
             processor = AutoImageProcessor.from_pretrained(model_id, revision=revision)
-            model = TableTransformerForObjectDetection.from_pretrained(
-                model_id, revision=revision or "main"
-            )
+            model = TableTransformerForObjectDetection.from_pretrained(model_id, revision=revision)  # type: ignore[arg-type]  # stub says str; None is valid
             model.eval().to(device)
             torch.set_grad_enabled(False)
             _CACHE[key] = (processor, model)

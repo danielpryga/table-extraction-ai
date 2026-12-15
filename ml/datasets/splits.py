@@ -21,7 +21,7 @@ def split_ids(ids: Sequence[str], ratios=(0.8, 0.1, 0.1), seed: int = 0) -> dict
     if len(set(ids)) != len(ids):
         raise ValueError("document ids must be unique")
     order = sorted(ids)  # sort first: the result must not depend on input order
-    random.Random(seed).shuffle(order)
+    random.Random(seed).shuffle(order)  # nosec B311 - seeded, reproducible shuffle
     n_train = round(len(order) * ratios[0])
     n_val = round(len(order) * ratios[1])
     return {

@@ -309,7 +309,7 @@ def _degrade(img: Image.Image, cfg: SynthConfig, rng: random.Random, np_rng: np.
 
 
 def generate_document(cfg: SynthConfig, seed: int) -> SyntheticDocument:
-    rng = random.Random(seed)
+    rng = random.Random(seed)  # nosec B311 - deterministic synthetic data, not security
     np_rng = np.random.default_rng(seed)
     style = cfg.font_style if cfg.font_style != "random" else rng.choice(["sans", "serif", "mono"])
     font = register_font(style)

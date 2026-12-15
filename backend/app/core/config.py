@@ -42,7 +42,10 @@ class Settings(BaseSettings):
     )
 
     # NoDecode: accept comma-separated env values (TEA_CORS_ORIGINS=a,b) instead of requiring JSON.
-    cors_origins: Annotated[list[str], NoDecode] = ["http://localhost:5173", "http://localhost:8080"]
+    cors_origins: Annotated[list[str], NoDecode] = [
+        "http://localhost:5173",
+        "http://localhost:8080",
+    ]
 
     # ML defaults
     inference_device: str = "cpu"  # cpu | cuda | auto
