@@ -7,7 +7,12 @@ import { defineConfig } from "vite";
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   resolve: { alias: { "@": path.resolve(__dirname, "./src") } },
-  server: { port: 5173, proxy: { "/api": { target: process.env.VITE_API_PROXY ?? "http://localhost:8000", changeOrigin: true } } },
+  server: {
+    port: 5173,
+    proxy: {
+      "/api": { target: process.env.VITE_API_PROXY ?? "http://localhost:8000", changeOrigin: true },
+    },
+  },
   test: {
     environment: "jsdom",
     globals: true,
@@ -17,7 +22,12 @@ export default defineConfig({
     coverage: {
       provider: "v8",
       include: ["src/**/*.{ts,tsx}"],
-      exclude: ["src/main.tsx", "src/vite-env.d.ts", "src/components/ui/**", "src/components/PdfPage.tsx"],
+      exclude: [
+        "src/main.tsx",
+        "src/vite-env.d.ts",
+        "src/components/ui/**",
+        "src/components/PdfPage.tsx",
+      ],
       reporter: ["text", "json-summary", "lcov"],
     },
   },
