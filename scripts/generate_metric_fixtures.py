@@ -15,6 +15,7 @@ Usage:  python scripts/generate_metric_fixtures.py [--grits-ref FILE] [--teds-re
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import random
 import sys
@@ -50,14 +51,25 @@ class Rect:
         return Rect(min(self.x0, o.x0), min(self.y0, o.y0), max(self.x1, o.x1), max(self.y1, o.y1))
 
 
+SHA256 = {  # of the reference files at the pinned commits; the code is executed only if it matches
+    "ref_grits": "75c13031657252c251f5d0b483aca2601e229a06d46e60d0aa3c739418f543d7",
+    "ref_teds": "a9aedd313678b42e55b06c4b0a365d658ef495aaf3abb7fd6012a6e9f334f9f9",
+}
+
+
 def _load(url: str, local: str | None, name: str):
-    src = (
-        Path(local).read_text(encoding="utf-8")
-        if local
-        else urllib.request.urlopen(url).read().decode()  # noqa: S310  (pinned https URL)
-    )
+    if local:
+        raw = Path(local).read_bytes()
+    else:
+        if not url.startswith("https://raw.githubusercontent.com/"):
+            raise ValueError(f"refusing to download from {url}")
+        raw = urllib.request.urlopen(url).read()  # noqa: S310  # nosec B310 - fixed https URL, hash-checked below
+    digest = hashlib.sha256(raw).hexdigest()
+    if digest != SHA256[name]:
+        raise RuntimeError(f"{name}: unexpected SHA-256 {digest}; refusing to execute it")
     mod = types.ModuleType(name)
-    exec(compile(src, name, "exec"), mod.__dict__)  # noqa: S102  (pinned reference code)
+    # Hash-verified reference code from pinned commits; this script is a dev-only tool.
+    exec(compile(raw.decode("utf-8"), name, "exec"), mod.__dict__)  # noqa: S102  # nosec B102
     return mod
 
 
