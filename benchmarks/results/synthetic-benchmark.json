@@ -1,867 +1,874 @@
 {
-  "name": "synthetic-benchmark",
-  "created": "2026-12-15T10:01:56+00:00",
-  "quick": false,
-  "environment": {
-    "python": "3.12.0",
-    "platform": "Windows-11-10.0.26300-SP0",
-    "cpu": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
-    "cpu_count": 16,
-    "ram_gb": 31.8,
-    "torch": "2.15.0+cpu",
-    "transformers": "5.27.1",
-    "device": "cpu",
-    "cuda_available": false
+ "name": "synthetic-benchmark",
+ "created": "2026-12-15T10:01:56+00:00",
+ "quick": false,
+ "environment": {
+  "python": "3.12.0",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "cpu": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+  "cpu_count": 16,
+  "ram_gb": 31.8,
+  "torch": "2.15.0+cpu",
+  "transformers": "5.27.1",
+  "device": "cpu",
+  "cuda_available": false
+ },
+ "dataset": {
+  "generator": "ml.datasets.synthetic",
+  "base_seed": 1000,
+  "seed_ranges": {
+   "train": [
+    1000,
+    1999
+   ],
+   "val": [
+    2000,
+    2199
+   ],
+   "test": [
+    2200,
+    2399
+   ]
   },
-  "dataset": {
-    "generator": "ml.datasets.synthetic",
-    "base_seed": 1000,
-    "seed_ranges": {
-      "train": [
-        1000,
-        1999
+  "split_level": "document"
+ },
+ "experiments": {
+  "detection": {
+   "n_documents": 30,
+   "iou_threshold": 0.5,
+   "methods": {
+    "classical_opencv": {
+     "precision": 1.0,
+     "recall": 0.3333333333333333,
+     "f1": 0.5,
+     "tp": 10,
+     "fp": 0,
+     "fn": 20,
+     "mean_iou": 0.9285798627033479,
+     "ap50": 0.3333333333333333,
+     "map_50_95": 0.3,
+     "latency": {
+      "n": 30,
+      "mean_s": 0.05604076999989047,
+      "median_s": 0.0542744499980472,
+      "p95_s": 0.07718749999912689,
+      "min_s": 0.045736399999441346,
+      "max_s": 0.07812280000143801
+     },
+     "score_histogram": {
+      "edges": [
+       0.0,
+       0.1,
+       0.2,
+       0.3,
+       0.4,
+       0.5,
+       0.6,
+       0.7,
+       0.8,
+       0.9,
+       1.0
       ],
-      "val": [
-        2000,
-        2199
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       10
+      ]
+     },
+     "by_border_style": {
+      "full": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0,
+       "tp": 10,
+       "fp": 0,
+       "fn": 0,
+       "mean_iou": 0.9285798627033479
+      },
+      "horizontal": {
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "tp": 0,
+       "fp": 0,
+       "fn": 10,
+       "mean_iou": 0.0
+      },
+      "none": {
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "tp": 0,
+       "fp": 0,
+       "fn": 10,
+       "mean_iou": 0.0
+      }
+     }
+    },
+    "table_transformer": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "tp": 30,
+     "fp": 0,
+     "fn": 0,
+     "mean_iou": 0.9073003902776549,
+     "ap50": 1.0,
+     "map_50_95": 0.8560349312523226,
+     "latency": {
+      "n": 30,
+      "mean_s": 0.3740704399999231,
+      "median_s": 0.36913634999837086,
+      "p95_s": 0.506157700001495,
+      "min_s": 0.2953051000004052,
+      "max_s": 0.565828099999635
+     },
+     "score_histogram": {
+      "edges": [
+       0.0,
+       0.1,
+       0.2,
+       0.3,
+       0.4,
+       0.5,
+       0.6,
+       0.7,
+       0.8,
+       0.9,
+       1.0
       ],
-      "test": [
-        2200,
-        2399
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       30
       ]
-    },
-    "split_level": "document"
-  },
-  "experiments": {
-    "detection": {
-      "n_documents": 30,
-      "iou_threshold": 0.5,
-      "methods": {
-        "classical_opencv": {
-          "precision": 1.0,
-          "recall": 0.3333333333333333,
-          "f1": 0.5,
-          "tp": 10,
-          "fp": 0,
-          "fn": 20,
-          "mean_iou": 0.9285798627033479,
-          "ap50": 0.3333333333333333,
-          "map_50_95": 0.3,
-          "latency": {
-            "n": 30,
-            "mean_s": 0.05604076999989047,
-            "median_s": 0.0542744499980472,
-            "p95_s": 0.07718749999912689,
-            "min_s": 0.045736399999441346,
-            "max_s": 0.07812280000143801
-          },
-          "score_histogram": {
-            "edges": [
-              0.0,
-              0.1,
-              0.2,
-              0.3,
-              0.4,
-              0.5,
-              0.6,
-              0.7,
-              0.8,
-              0.9,
-              1.0
-            ],
-            "counts": [
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              10
-            ]
-          },
-          "by_border_style": {
-            "full": {
-              "precision": 1.0,
-              "recall": 1.0,
-              "f1": 1.0,
-              "tp": 10,
-              "fp": 0,
-              "fn": 0,
-              "mean_iou": 0.9285798627033479
-            },
-            "horizontal": {
-              "precision": 0.0,
-              "recall": 0.0,
-              "f1": 0.0,
-              "tp": 0,
-              "fp": 0,
-              "fn": 10,
-              "mean_iou": 0.0
-            },
-            "none": {
-              "precision": 0.0,
-              "recall": 0.0,
-              "f1": 0.0,
-              "tp": 0,
-              "fp": 0,
-              "fn": 10,
-              "mean_iou": 0.0
-            }
-          }
-        },
-        "table_transformer": {
-          "precision": 1.0,
-          "recall": 1.0,
-          "f1": 1.0,
-          "tp": 30,
-          "fp": 0,
-          "fn": 0,
-          "mean_iou": 0.9073003902776549,
-          "ap50": 1.0,
-          "map_50_95": 0.8560349312523226,
-          "latency": {
-            "n": 30,
-            "mean_s": 0.3740704399999231,
-            "median_s": 0.36913634999837086,
-            "p95_s": 0.506157700001495,
-            "min_s": 0.2953051000004052,
-            "max_s": 0.565828099999635
-          },
-          "score_histogram": {
-            "edges": [
-              0.0,
-              0.1,
-              0.2,
-              0.3,
-              0.4,
-              0.5,
-              0.6,
-              0.7,
-              0.8,
-              0.9,
-              1.0
-            ],
-            "counts": [
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              30
-            ]
-          },
-          "by_border_style": {
-            "full": {
-              "precision": 1.0,
-              "recall": 1.0,
-              "f1": 1.0,
-              "tp": 10,
-              "fp": 0,
-              "fn": 0,
-              "mean_iou": 0.9165067919120423
-            },
-            "horizontal": {
-              "precision": 1.0,
-              "recall": 1.0,
-              "f1": 1.0,
-              "tp": 10,
-              "fp": 0,
-              "fn": 0,
-              "mean_iou": 0.91345250686602
-            },
-            "none": {
-              "precision": 1.0,
-              "recall": 1.0,
-              "f1": 1.0,
-              "tp": 10,
-              "fp": 0,
-              "fn": 0,
-              "mean_iou": 0.8919418720549022
-            }
-          }
-        }
+     },
+     "by_border_style": {
+      "full": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0,
+       "tp": 10,
+       "fp": 0,
+       "fn": 0,
+       "mean_iou": 0.9165067919120423
+      },
+      "horizontal": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0,
+       "tp": 10,
+       "fp": 0,
+       "fn": 0,
+       "mean_iou": 0.91345250686602
+      },
+      "none": {
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0,
+       "tp": 10,
+       "fp": 0,
+       "fn": 0,
+       "mean_iou": 0.8919418720549022
       }
-    },
-    "structure": {
-      "n_documents": 30,
-      "model": "microsoft/table-transformer-structure-recognition-v1.1-all",
-      "text_source": "native PDF text (isolates structure from OCR)",
-      "overall": {
-        "n": 30,
-        "teds": 0.8695433404923821,
-        "grits_top": 0.893429890771996,
-        "grits_con": 0.8990459716285472,
-        "grits_loc": 0.7381862529489899,
-        "cell_acc": 0.7111011935800755,
-        "cell_acc_no_span": 0.7192674948286413,
-        "exact": 0.43333333333333335,
-        "shape_ok": 0.6333333333333333,
-        "header_rows_ok": 0.8
-      },
-      "by_border_style": {
-        "full": {
-          "n": 10,
-          "teds": 0.9354408959096459,
-          "grits_top": 0.9578921078921079,
-          "grits_con": 0.9476979081524535,
-          "grits_loc": 0.8043259678968191,
-          "cell_acc": 0.8743356643356643,
-          "cell_acc_no_span": 0.8743356643356643,
-          "exact": 0.7,
-          "shape_ok": 0.8,
-          "header_rows_ok": 1.0
-        },
-        "horizontal": {
-          "n": 10,
-          "teds": 0.8481348474373496,
-          "grits_top": 0.849253486279802,
-          "grits_con": 0.8761405436668592,
-          "grits_loc": 0.7178276436893587,
-          "cell_acc": 0.7563112301994888,
-          "cell_acc_no_span": 0.7701667450759907,
-          "exact": 0.4,
-          "shape_ok": 0.7,
-          "header_rows_ok": 0.9
-        },
-        "none": {
-          "n": 10,
-          "teds": 0.8250542781301504,
-          "grits_top": 0.8731440781440781,
-          "grits_con": 0.8732994630663281,
-          "grits_loc": 0.6924051472607916,
-          "cell_acc": 0.5026566862050733,
-          "cell_acc_no_span": 0.5133000750742686,
-          "exact": 0.2,
-          "shape_ok": 0.4,
-          "header_rows_ok": 0.5
-        }
-      },
-      "by_merged_cells": {
-        "with_spans": {
-          "n": 18,
-          "teds": 0.878735701892489,
-          "grits_top": 0.8779972902341324,
-          "grits_con": 0.9090204321462735,
-          "grits_loc": 0.7398276921376143,
-          "cell_acc": 0.7056819903690158,
-          "cell_acc_no_span": 0.7192924924499586,
-          "exact": 0.3888888888888889,
-          "shape_ok": 0.7222222222222222,
-          "header_rows_ok": 0.7222222222222222
-        },
-        "without_spans": {
-          "n": 12,
-          "teds": 0.8557547983922215,
-          "grits_top": 0.9165787915787917,
-          "grits_con": 0.8840842808519577,
-          "grits_loc": 0.735724094166053,
-          "cell_acc": 0.7192299983966649,
-          "cell_acc_no_span": 0.7192299983966649,
-          "exact": 0.5,
-          "shape_ok": 0.5,
-          "header_rows_ok": 0.9166666666666666
-        }
-      },
-      "latency": {
-        "n": 30,
-        "mean_s": 0.6397915333334823,
-        "median_s": 0.6243838999998843,
-        "p95_s": 0.9187385000004724,
-        "min_s": 0.3136460000023362,
-        "max_s": 1.274854300001607
-      },
-      "per_document": [
-        {
-          "seed": 2200,
-          "border": "full",
-          "merged": true,
-          "latency_s": 0.6561365999987174,
-          "teds": 1.0,
-          "grits_top": 1.0,
-          "grits_con": 1.0,
-          "grits_loc": 0.8614376182357533,
-          "cell_acc": 1.0,
-          "cell_acc_no_span": 1.0,
-          "exact": true,
-          "shape_ok": true,
-          "header_rows_ok": true
-        },
-        {
-          "seed": 2201,
-          "border": "horizontal",
-          "merged": false,
-          "latency_s": 0.5064300000012736,
-          "teds": 1.0,
-          "grits_top": 1.0,
-          "grits_con": 1.0,
-          "grits_loc": 0.8157605468702245,
-          "cell_acc": 1.0,
-          "cell_acc_no_span": 1.0,
-          "exact": true,
-          "shape_ok": true,
-          "header_rows_ok": true
-        },
-        {
-          "seed": 2202,
-          "border": "none",
-          "merged": true,
-          "latency_s": 0.6529754000002868,
-          "teds": 0.7765851719340091,
-          "grits_top": 0.9,
-          "grits_con": 0.8464387464387464,
-          "grits_loc": 0.5607141770380246,
-          "cell_acc": 0.0,
-          "cell_acc_no_span": 0.03225806451612903,
-          "exact": false,
-          "shape_ok": false,
-          "header_rows_ok": false
-        },
-        {
-          "seed": 2203,
-          "border": "full",
-          "merged": false,
-          "latency_s": 0.5073475999997754,
-          "teds": 0.8301282051282051,
-          "grits_top": 0.9090909090909091,
-          "grits_con": 0.871900826446281,
-          "grits_loc": 0.7181259992899369,
-          "cell_acc": 0.6,
-          "cell_acc_no_span": 0.6,
-          "exact": false,
-          "shape_ok": false,
-          "header_rows_ok": true
-        },
-        {
-          "seed": 2204,
-          "border": "horizontal",
-          "merged": true,
-          "latency_s": 0.513867300000129,
-          "teds": 1.0,
-          "grits_top": 1.0,
-          "grits_con": 1.0,
-          "grits_loc": 0.8194885170996302,
-          "cell_acc": 1.0,
-          "cell_acc_no_span": 1.0,
-          "exact": true,
-          "shape_ok": true,
-          "header_rows_ok": true
-        },
-        {
-          "seed": 2205,
-          "border": "none",
-          "merged": true,
-          "latency_s": 0.3136460000023362,
-          "teds": 0.9,
-          "grits_top": 0.8285714285714286,
-          "grits_con": 0.9428571428571428,
-          "grits_loc": 0.7759151658161316,
-          "cell_acc": 0.9354838709677419,
-          "cell_acc_no_span": 0.9354838709677419,
-          "exact": false,
-          "shape_ok": true,
-          "header_rows_ok": true
-        },
-        {
-          "seed": 2206,
-          "border": "full",
-          "merged": true,
-          "latency_s": 0.6624895000022661,
-          "teds": 1.0,
-          "grits_top": 1.0,
-          "grits_con": 1.0,
-          "grits_loc": 0.8795611967947703,
-          "cell_acc": 1.0,
-          "cell_acc_no_span": 1.0,
-          "exact": true,
-          "shape_ok": true,
-          "header_rows_ok": true
-        },
-        {
-          "seed": 2207,
-          "border": "horizontal",
-          "merged": false,
-          "latency_s": 0.48929929999940214,
-          "teds": 0.6081481481481481,
-          "grits_top": 0.7692307692307693,
-          "grits_con": 0.6882051282051282,
-          "grits_loc": 0.5744873273389929,
-          "cell_acc": 0.2,
-          "cell_acc_no_span": 0.2,
-          "exact": false,
-          "shape_ok": false,
-          "header_rows_ok": true
-        },
-        {
-          "seed": 2208,
-          "border": "none",
-          "merged": true,
-          "latency_s": 0.42947660000209,
-          "teds": 0.8380018674136321,
-          "grits_top": 0.8846153846153846,
-          "grits_con": 0.9035409035409037,
-          "grits_loc": 0.7287433750164644,
-          "cell_acc": 0.038461538461538464,
-          "cell_acc_no_span": 0.07692307692307693,
-          "exact": false,
-          "shape_ok": false,
-          "header_rows_ok": false
-        },
-        {
-          "seed": 2209,
-          "border": "full",
-          "merged": false,
-          "latency_s": 0.36390510000273935,
-          "teds": 1.0,
-          "grits_top": 1.0,
-          "grits_con": 1.0,
-          "grits_loc": 0.8422544784627964,
-          "cell_acc": 1.0,
-          "cell_acc_no_span": 1.0,
-          "exact": true,
-          "shape_ok": true,
-          "header_rows_ok": true
-        },
-        {
-          "seed": 2210,
-          "border": "horizontal",
-          "merged": true,
-          "latency_s": 0.5840439000021433,
-          "teds": 0.9074074074074074,
-          "grits_top": 0.86,
-          "grits_con": 0.9644444444444444,
-          "grits_loc": 0.6680337218290336,
-          "cell_acc": 0.9302325581395349,
-          "cell_acc_no_span": 0.9534883720930233,
-          "exact": false,
-          "shape_ok": true,
-          "header_rows_ok": true
-        },
-        {
-          "seed": 2211,
-          "border": "none",
-          "merged": false,
-          "latency_s": 0.41914149999865913,
-          "teds": 0.6726190476190476,
-          "grits_top": 0.8333333333333334,
-          "grits_con": 0.753968253968254,
-          "grits_loc": 0.6478219841069338,
-          "cell_acc": 0.7428571428571429,
-          "cell_acc_no_span": 0.7428571428571429,
-          "exact": false,
-          "shape_ok": false,
-          "header_rows_ok": true
-        },
-        {
-          "seed": 2212,
-          "border": "full",
-          "merged": true,
-          "latency_s": 0.5930747999991581,
-          "teds": 1.0,
-          "grits_top": 1.0,
-          "grits_con": 1.0,
-          "grits_loc": 0.8715576191601178,
-          "cell_acc": 1.0,
-          "cell_acc_no_span": 1.0,
-          "exact": true,
-          "shape_ok": true,
-          "header_rows_ok": true
-        },
-        {
-          "seed": 2213,
-          "border": "horizontal",
-          "merged": false,
-          "latency_s": 0.3637514000001829,
-          "teds": 1.0,
-          "grits_top": 1.0,
-          "grits_con": 1.0,
-          "grits_loc": 0.8930883133525129,
-          "cell_acc": 1.0,
-          "cell_acc_no_span": 1.0,
-          "exact": true,
-          "shape_ok": true,
-          "header_rows_ok": true
-        },
-        {
-          "seed": 2214,
-          "border": "none",
-          "merged": true,
-          "latency_s": 0.8023021999979392,
-          "teds": 0.7122507122507122,
-          "grits_top": 0.7777777777777778,
-          "grits_con": 0.7884437725707566,
-          "grits_loc": 0.5952798758331831,
-          "cell_acc": 0.0,
-          "cell_acc_no_span": 0.03571428571428571,
-          "exact": false,
-          "shape_ok": false,
-          "header_rows_ok": false
-        },
-        {
-          "seed": 2215,
-          "border": "full",
-          "merged": true,
-          "latency_s": 0.6624377000007371,
-          "teds": 1.0,
-          "grits_top": 1.0,
-          "grits_con": 1.0,
-          "grits_loc": 0.8529721871747191,
-          "cell_acc": 1.0,
-          "cell_acc_no_span": 1.0,
-          "exact": true,
-          "shape_ok": true,
-          "header_rows_ok": true
-        },
-        {
-          "seed": 2216,
-          "border": "horizontal",
-          "merged": true,
-          "latency_s": 0.5516023999989557,
-          "teds": 0.9019607843137255,
-          "grits_top": 0.875,
-          "grits_con": 0.925,
-          "grits_loc": 0.8143657223024483,
-          "cell_acc": 0.9459459459459459,
-          "cell_acc_no_span": 0.9459459459459459,
-          "exact": false,
-          "shape_ok": true,
-          "header_rows_ok": true
-        },
-        {
-          "seed": 2217,
-          "border": "none",
-          "merged": false,
-          "latency_s": 0.7951665000000503,
-          "teds": 1.0,
-          "grits_top": 1.0,
-          "grits_con": 1.0,
-          "grits_loc": 0.8465850471305546,
-          "cell_acc": 1.0,
-          "cell_acc_no_span": 1.0,
-          "exact": true,
-          "shape_ok": true,
-          "header_rows_ok": true
-        },
-        {
-          "seed": 2218,
-          "border": "full",
-          "merged": true,
-          "latency_s": 0.5957923999994819,
-          "teds": 1.0,
-          "grits_top": 1.0,
-          "grits_con": 1.0,
-          "grits_loc": 0.8362118979971691,
-          "cell_acc": 1.0,
-          "cell_acc_no_span": 1.0,
-          "exact": true,
-          "shape_ok": true,
-          "header_rows_ok": true
-        },
-        {
-          "seed": 2219,
-          "border": "horizontal",
-          "merged": false,
-          "latency_s": 0.7614923000000999,
-          "teds": 0.8081395348837209,
-          "grits_top": 0.8888888888888888,
-          "grits_con": 0.8492063492063492,
-          "grits_loc": 0.6660577711814807,
-          "cell_acc": 0.5357142857142857,
-          "cell_acc_no_span": 0.5357142857142857,
-          "exact": false,
-          "shape_ok": false,
-          "header_rows_ok": true
-        },
-        {
-          "seed": 2220,
-          "border": "none",
-          "merged": true,
-          "latency_s": 0.5599463999969885,
-          "teds": 0.9069767441860466,
-          "grits_top": 0.85,
-          "grits_con": 0.953125,
-          "grits_loc": 0.7898508354141636,
-          "cell_acc": 0.9393939393939394,
-          "cell_acc_no_span": 0.9393939393939394,
-          "exact": false,
-          "shape_ok": true,
-          "header_rows_ok": true
-        },
-        {
-          "seed": 2221,
-          "border": "full",
-          "merged": false,
-          "latency_s": 1.274854300001607,
-          "teds": 1.0,
-          "grits_top": 1.0,
-          "grits_con": 1.0,
-          "grits_loc": 0.8329468310176242,
-          "cell_acc": 1.0,
-          "cell_acc_no_span": 1.0,
-          "exact": true,
-          "shape_ok": true,
-          "header_rows_ok": true
-        },
-        {
-          "seed": 2222,
-          "border": "horizontal",
-          "merged": true,
-          "latency_s": 0.8250137999966682,
-          "teds": 0.3145161290322581,
-          "grits_top": 0.21052631578947367,
-          "grits_con": 0.3539939592571172,
-          "grits_loc": 0.28961432628458256,
-          "cell_acc": 0.0,
-          "cell_acc_no_span": 0.09090909090909091,
-          "exact": false,
-          "shape_ok": false,
-          "header_rows_ok": false
-        },
-        {
-          "seed": 2223,
-          "border": "none",
-          "merged": false,
-          "latency_s": 0.6921060999993642,
-          "teds": 0.7685990338164251,
-          "grits_top": 0.8571428571428571,
-          "grits_con": 0.8049382716049382,
-          "grits_loc": 0.6166404469157586,
-          "cell_acc": 0.37037037037037035,
-          "cell_acc_no_span": 0.37037037037037035,
-          "exact": false,
-          "shape_ok": false,
-          "header_rows_ok": false
-        },
-        {
-          "seed": 2224,
-          "border": "full",
-          "merged": true,
-          "latency_s": 0.5229245000009541,
-          "teds": 0.9428571428571428,
-          "grits_top": 0.9285714285714286,
-          "grits_con": 0.9642857142857143,
-          "grits_loc": 0.8144481044678591,
-          "cell_acc": 0.9615384615384616,
-          "cell_acc_no_span": 0.9615384615384616,
-          "exact": false,
-          "shape_ok": true,
-          "header_rows_ok": true
-        },
-        {
-          "seed": 2225,
-          "border": "horizontal",
-          "merged": true,
-          "latency_s": 0.6965636999993876,
-          "teds": 0.9411764705882353,
-          "grits_top": 0.8888888888888888,
-          "grits_con": 0.9805555555555555,
-          "grits_loc": 0.7941672562770353,
-          "cell_acc": 0.9512195121951219,
-          "cell_acc_no_span": 0.975609756097561,
-          "exact": false,
-          "shape_ok": true,
-          "header_rows_ok": true
-        },
-        {
-          "seed": 2226,
-          "border": "none",
-          "merged": true,
-          "latency_s": 0.883318700001837,
-          "teds": 0.6755102040816326,
-          "grits_top": 0.8,
-          "grits_con": 0.7396825396825396,
-          "grits_loc": 0.5213239273783272,
-          "cell_acc": 0.0,
-          "cell_acc_no_span": 0.0,
-          "exact": false,
-          "shape_ok": false,
-          "header_rows_ok": false
-        },
-        {
-          "seed": 2227,
-          "border": "full",
-          "merged": false,
-          "latency_s": 0.7593789999991714,
-          "teds": 0.5814236111111111,
-          "grits_top": 0.7412587412587412,
-          "grits_con": 0.6407925407925408,
-          "grits_loc": 0.5337437463674441,
-          "cell_acc": 0.18181818181818182,
-          "cell_acc_no_span": 0.18181818181818182,
-          "exact": false,
-          "shape_ok": false,
-          "header_rows_ok": true
-        },
-        {
-          "seed": 2228,
-          "border": "horizontal",
-          "merged": true,
-          "latency_s": 0.9187385000004724,
-          "teds": 1.0,
-          "grits_top": 1.0,
-          "grits_con": 1.0,
-          "grits_loc": 0.8432129343576461,
-          "cell_acc": 1.0,
-          "cell_acc_no_span": 1.0,
-          "exact": true,
-          "shape_ok": true,
-          "header_rows_ok": true
-        },
-        {
-          "seed": 2229,
-          "border": "none",
-          "merged": false,
-          "latency_s": 0.8365225000015926,
-          "teds": 1.0,
-          "grits_top": 1.0,
-          "grits_con": 1.0,
-          "grits_loc": 0.8411766379583754,
-          "cell_acc": 1.0,
-          "cell_acc_no_span": 1.0,
-          "exact": true,
-          "shape_ok": true,
-          "header_rows_ok": true
-        }
-      ]
-    },
-    "ocr": {
-      "n_documents": 8,
-      "conditions": "scanned, 150 dpi, blur 0.5, noise std 5, JPEG q75, oracle detection+structure",
-      "engines": {
-        "paddleocr": {
-          "status": "ok",
-          "n_cells": 326,
-          "cer": 0.009847599571525952,
-          "wer": 0.03987730061349693,
-          "cell_exact_match": 0.9233128834355828,
-          "mean_confidence_correct": 0.9983456316976452,
-          "mean_confidence_incorrect": 0.9682261872291565,
-          "n_incorrect": 25,
-          "latency_per_document": {
-            "n": 8,
-            "mean_s": 18.022888812499787,
-            "median_s": 12.970632000000478,
-            "p95_s": 36.09154779999881,
-            "min_s": 10.456993100000545,
-            "max_s": 36.09154779999881
-          }
-        },
-        "tesseract": {
-          "status": "unavailable",
-          "reason": "Tesseract binary not found on PATH"
-        }
-      }
-    },
-    "preprocessing": {
-      "n_documents": 8,
-      "engine": "paddleocr",
-      "conditions": "scanned 150 dpi, rotation 2.5 deg, blur 0.6, noise std 10, JPEG q60; real detector + structure",
-      "variants": {
-        "none": {
-          "cell_exact_match": 0.5592705167173252,
-          "cer": 0.4173915665557003,
-          "table_shape_correct": 0.75,
-          "latency_per_document": {
-            "n": 8,
-            "mean_s": 30.419300062498678,
-            "median_s": 25.907822549997945,
-            "p95_s": 51.323299299998325,
-            "min_s": 15.299246499998844,
-            "max_s": 51.323299299998325
-          },
-          "config": {
-            "detect_orientation": false,
-            "deskew": false,
-            "max_skew_deg": 10.0,
-            "perspective": false,
-            "target_dpi": null,
-            "denoise": "none",
-            "contrast": false,
-            "adaptive_threshold": false,
-            "morphology": "none"
-          }
-        },
-        "deskew": {
-          "cell_exact_match": 0.7386018237082067,
-          "cer": 0.21122690210836106,
-          "table_shape_correct": 0.75,
-          "latency_per_document": {
-            "n": 8,
-            "mean_s": 20.709852350000347,
-            "median_s": 16.819962350000424,
-            "p95_s": 34.74690550000014,
-            "min_s": 11.763090000000375,
-            "max_s": 34.74690550000014
-          },
-          "config": {
-            "detect_orientation": false,
-            "deskew": true,
-            "max_skew_deg": 10.0,
-            "perspective": false,
-            "target_dpi": null,
-            "denoise": "none",
-            "contrast": false,
-            "adaptive_threshold": false,
-            "morphology": "none"
-          }
-        },
-        "deskew+median": {
-          "cell_exact_match": 0.7386018237082067,
-          "cer": 0.20540961065277177,
-          "table_shape_correct": 0.75,
-          "latency_per_document": {
-            "n": 8,
-            "mean_s": 21.337260362499364,
-            "median_s": 15.337032999999792,
-            "p95_s": 38.115488899999036,
-            "min_s": 11.935169899999892,
-            "max_s": 38.115488899999036
-          },
-          "config": {
-            "detect_orientation": false,
-            "deskew": true,
-            "max_skew_deg": 10.0,
-            "perspective": false,
-            "target_dpi": null,
-            "denoise": "median",
-            "contrast": false,
-            "adaptive_threshold": false,
-            "morphology": "none"
-          }
-        },
-        "deskew+contrast": {
-          "cell_exact_match": 0.7386018237082067,
-          "cer": 0.2122907318955951,
-          "table_shape_correct": 0.75,
-          "latency_per_document": {
-            "n": 8,
-            "mean_s": 21.80859916249983,
-            "median_s": 15.40015775000029,
-            "p95_s": 44.45345340000131,
-            "min_s": 14.021592000000965,
-            "max_s": 44.45345340000131
-          },
-          "config": {
-            "detect_orientation": false,
-            "deskew": true,
-            "max_skew_deg": 10.0,
-            "perspective": false,
-            "target_dpi": null,
-            "denoise": "none",
-            "contrast": true,
-            "adaptive_threshold": false,
-            "morphology": "none"
-          }
-        }
-      }
+     }
     }
+   }
   },
-  "notes": "Synthetic data only: results describe behaviour on this generator's distribution, not real-world documents.",
-  "wall_time_s": 962.5
+  "structure": {
+   "n_documents": 30,
+   "model": "microsoft/table-transformer-structure-recognition-v1.1-all",
+   "text_source": "native PDF text (isolates structure from OCR)",
+   "overall": {
+    "n": 30,
+    "teds": 0.8628430820938234,
+    "grits_top": 0.9166767506048209,
+    "grits_con": 0.9051403011312772,
+    "grits_loc": 0.735384534769003,
+    "cell_acc": 0.7111011935800755,
+    "cell_acc_no_span": 0.7192674948286413,
+    "exact": 0.43333333333333335,
+    "shape_ok": 0.6333333333333333,
+    "header_rows_ok": 0.8
+   },
+   "by_border_style": {
+    "full": {
+     "n": 10,
+     "teds": 0.9303623497245788,
+     "grits_top": 0.9623959373959374,
+     "grits_con": 0.9493270783789087,
+     "grits_loc": 0.8028254245097598,
+     "cell_acc": 0.8743356643356643,
+     "cell_acc_no_span": 0.8743356643356643,
+     "exact": 0.7,
+     "shape_ok": 0.8,
+     "header_rows_ok": 1.0
+    },
+    "horizontal": {
+     "n": 10,
+     "teds": 0.8409626280369338,
+     "grits_top": 0.8935063127905234,
+     "grits_con": 0.8843433539444568,
+     "grits_loc": 0.7146822536445971,
+     "cell_acc": 0.7563112301994888,
+     "cell_acc_no_span": 0.7701667450759907,
+     "exact": 0.4,
+     "shape_ok": 0.7,
+     "header_rows_ok": 0.9
+    },
+    "none": {
+     "n": 10,
+     "teds": 0.8172042685199574,
+     "grits_top": 0.8941280016280014,
+     "grits_con": 0.8817504710704658,
+     "grits_loc": 0.6886459261526522,
+     "cell_acc": 0.5026566862050733,
+     "cell_acc_no_span": 0.5133000750742686,
+     "exact": 0.2,
+     "shape_ok": 0.4,
+     "header_rows_ok": 0.5
+    }
+   },
+   "by_merged_cells": {
+    "with_spans": {
+     "n": 18,
+     "teds": 0.8743952051625508,
+     "grits_top": 0.916224056104173,
+     "grits_con": 0.9156781119452755,
+     "grits_loc": 0.7363807015122362,
+     "cell_acc": 0.7056819903690158,
+     "cell_acc_no_span": 0.7192924924499586,
+     "exact": 0.3888888888888889,
+     "shape_ok": 0.7222222222222222,
+     "header_rows_ok": 0.7222222222222222
+    },
+    "without_spans": {
+     "n": 12,
+     "teds": 0.845514897490732,
+     "grits_top": 0.9173557923557926,
+     "grits_con": 0.8893335849102799,
+     "grits_loc": 0.7338902846541533,
+     "cell_acc": 0.7192299983966649,
+     "cell_acc_no_span": 0.7192299983966649,
+     "exact": 0.5,
+     "shape_ok": 0.5,
+     "header_rows_ok": 0.9166666666666666
+    }
+   },
+   "latency": {
+    "n": 30,
+    "mean_s": 0.6289709666663839,
+    "median_s": 0.5698289499996463,
+    "p95_s": 1.0669029999990016,
+    "min_s": 0.37828689999878407,
+    "max_s": 1.0896401999998488
+   },
+   "per_document": [
+    {
+     "seed": 2200,
+     "border": "full",
+     "merged": true,
+     "latency_s": 0.5883929000046919,
+     "teds": 1.0,
+     "grits_top": 1.0,
+     "grits_con": 1.0,
+     "grits_loc": 0.8602258998827577,
+     "cell_acc": 1.0,
+     "cell_acc_no_span": 1.0,
+     "exact": true,
+     "shape_ok": true,
+     "header_rows_ok": true
+    },
+    {
+     "seed": 2201,
+     "border": "horizontal",
+     "merged": false,
+     "latency_s": 0.6737967000008211,
+     "teds": 1.0,
+     "grits_top": 1.0,
+     "grits_con": 1.0,
+     "grits_loc": 0.8131440396384343,
+     "cell_acc": 1.0,
+     "cell_acc_no_span": 1.0,
+     "exact": true,
+     "shape_ok": true,
+     "header_rows_ok": true
+    },
+    {
+     "seed": 2202,
+     "border": "none",
+     "merged": true,
+     "latency_s": 0.8191055999996024,
+     "teds": 0.767233560090703,
+     "grits_top": 0.9,
+     "grits_con": 0.8613708239894198,
+     "grits_loc": 0.5511142404496546,
+     "cell_acc": 0.0,
+     "cell_acc_no_span": 0.03225806451612903,
+     "exact": false,
+     "shape_ok": false,
+     "header_rows_ok": false
+    },
+    {
+     "seed": 2203,
+     "border": "full",
+     "merged": false,
+     "latency_s": 0.5924102999997558,
+     "teds": 0.8103896103896104,
+     "grits_top": 0.9090909090909091,
+     "grits_con": 0.871900826446281,
+     "grits_loc": 0.71602290049113,
+     "cell_acc": 0.6,
+     "cell_acc_no_span": 0.6,
+     "exact": false,
+     "shape_ok": false,
+     "header_rows_ok": true
+    },
+    {
+     "seed": 2204,
+     "border": "horizontal",
+     "merged": true,
+     "latency_s": 0.7430248999953619,
+     "teds": 1.0,
+     "grits_top": 1.0,
+     "grits_con": 1.0,
+     "grits_loc": 0.8176832176042209,
+     "cell_acc": 1.0,
+     "cell_acc_no_span": 1.0,
+     "exact": true,
+     "shape_ok": true,
+     "header_rows_ok": true
+    },
+    {
+     "seed": 2205,
+     "border": "none",
+     "merged": true,
+     "latency_s": 0.5465574999980163,
+     "teds": 0.8974358974358975,
+     "grits_top": 0.9104761904761904,
+     "grits_con": 0.9469387755102042,
+     "grits_loc": 0.7741694046443328,
+     "cell_acc": 0.9354838709677419,
+     "cell_acc_no_span": 0.9354838709677419,
+     "exact": false,
+     "shape_ok": true,
+     "header_rows_ok": true
+    },
+    {
+     "seed": 2206,
+     "border": "full",
+     "merged": true,
+     "latency_s": 1.034030900002108,
+     "teds": 1.0,
+     "grits_top": 1.0,
+     "grits_con": 1.0,
+     "grits_loc": 0.8785156958372923,
+     "cell_acc": 1.0,
+     "cell_acc_no_span": 1.0,
+     "exact": true,
+     "shape_ok": true,
+     "header_rows_ok": true
+    },
+    {
+     "seed": 2207,
+     "border": "horizontal",
+     "merged": false,
+     "latency_s": 1.0669029999990016,
+     "teds": 0.588100102145046,
+     "grits_top": 0.7692307692307693,
+     "grits_con": 0.7045033397974575,
+     "grits_loc": 0.5728678451143946,
+     "cell_acc": 0.2,
+     "cell_acc_no_span": 0.2,
+     "exact": false,
+     "shape_ok": false,
+     "header_rows_ok": true
+    },
+    {
+     "seed": 2208,
+     "border": "none",
+     "merged": true,
+     "latency_s": 0.5053547999996226,
+     "teds": 0.828030303030303,
+     "grits_top": 0.9038461538461539,
+     "grits_con": 0.9074138531152106,
+     "grits_loc": 0.7257295870237013,
+     "cell_acc": 0.038461538461538464,
+     "cell_acc_no_span": 0.07692307692307693,
+     "exact": false,
+     "shape_ok": false,
+     "header_rows_ok": false
+    },
+    {
+     "seed": 2209,
+     "border": "full",
+     "merged": false,
+     "latency_s": 0.41966369999863673,
+     "teds": 1.0,
+     "grits_top": 1.0,
+     "grits_con": 1.0,
+     "grits_loc": 0.8407080937516215,
+     "cell_acc": 1.0,
+     "cell_acc_no_span": 1.0,
+     "exact": true,
+     "shape_ok": true,
+     "header_rows_ok": true
+    },
+    {
+     "seed": 2210,
+     "border": "horizontal",
+     "merged": true,
+     "latency_s": 0.555427300001611,
+     "teds": 0.9056603773584906,
+     "grits_top": 0.9256666666666666,
+     "grits_con": 0.9700392156862745,
+     "grits_loc": 0.663416468244727,
+     "cell_acc": 0.9302325581395349,
+     "cell_acc_no_span": 0.9534883720930233,
+     "exact": false,
+     "shape_ok": true,
+     "header_rows_ok": true
+    },
+    {
+     "seed": 2211,
+     "border": "none",
+     "merged": false,
+     "latency_s": 0.4104743999996572,
+     "teds": 0.6553719008264463,
+     "grits_top": 0.8333333333333333,
+     "grits_con": 0.7694013502837033,
+     "grits_loc": 0.6463305313494906,
+     "cell_acc": 0.7428571428571429,
+     "cell_acc_no_span": 0.7428571428571429,
+     "exact": false,
+     "shape_ok": false,
+     "header_rows_ok": true
+    },
+    {
+     "seed": 2212,
+     "border": "full",
+     "merged": true,
+     "latency_s": 0.7353676999991876,
+     "teds": 1.0,
+     "grits_top": 1.0,
+     "grits_con": 1.0,
+     "grits_loc": 0.8703615309354944,
+     "cell_acc": 1.0,
+     "cell_acc_no_span": 1.0,
+     "exact": true,
+     "shape_ok": true,
+     "header_rows_ok": true
+    },
+    {
+     "seed": 2213,
+     "border": "horizontal",
+     "merged": false,
+     "latency_s": 0.37828689999878407,
+     "teds": 1.0,
+     "grits_top": 1.0,
+     "grits_con": 1.0,
+     "grits_loc": 0.8926124849340964,
+     "cell_acc": 1.0,
+     "cell_acc_no_span": 1.0,
+     "exact": true,
+     "shape_ok": true,
+     "header_rows_ok": true
+    },
+    {
+     "seed": 2214,
+     "border": "none",
+     "merged": true,
+     "latency_s": 0.7673986000008881,
+     "teds": 0.7026315789473684,
+     "grits_top": 0.8148148148148148,
+     "grits_con": 0.80066744211809,
+     "grits_loc": 0.5896929669476481,
+     "cell_acc": 0.0,
+     "cell_acc_no_span": 0.03571428571428571,
+     "exact": false,
+     "shape_ok": false,
+     "header_rows_ok": false
+    },
+    {
+     "seed": 2215,
+     "border": "full",
+     "merged": true,
+     "latency_s": 0.5629097000055481,
+     "teds": 1.0,
+     "grits_top": 1.0,
+     "grits_con": 1.0,
+     "grits_loc": 0.85131632375226,
+     "cell_acc": 1.0,
+     "cell_acc_no_span": 1.0,
+     "exact": true,
+     "shape_ok": true,
+     "header_rows_ok": true
+    },
+    {
+     "seed": 2216,
+     "border": "horizontal",
+     "merged": true,
+     "latency_s": 0.5626745999979903,
+     "teds": 0.9,
+     "grits_top": 0.925,
+     "grits_con": 0.925,
+     "grits_loc": 0.8133841693703966,
+     "cell_acc": 0.9459459459459459,
+     "cell_acc_no_span": 0.9459459459459459,
+     "exact": false,
+     "shape_ok": true,
+     "header_rows_ok": true
+    },
+    {
+     "seed": 2217,
+     "border": "none",
+     "merged": false,
+     "latency_s": 1.0896401999998488,
+     "teds": 1.0,
+     "grits_top": 1.0,
+     "grits_con": 1.0,
+     "grits_loc": 0.8447337714520646,
+     "cell_acc": 1.0,
+     "cell_acc_no_span": 1.0,
+     "exact": true,
+     "shape_ok": true,
+     "header_rows_ok": true
+    },
+    {
+     "seed": 2218,
+     "border": "full",
+     "merged": true,
+     "latency_s": 0.49681750000308966,
+     "teds": 1.0,
+     "grits_top": 1.0,
+     "grits_con": 1.0,
+     "grits_loc": 0.834447047217402,
+     "cell_acc": 1.0,
+     "cell_acc_no_span": 1.0,
+     "exact": true,
+     "shape_ok": true,
+     "header_rows_ok": true
+    },
+    {
+     "seed": 2219,
+     "border": "horizontal",
+     "merged": false,
+     "latency_s": 0.5008517999958713,
+     "teds": 0.7857142857142857,
+     "grits_top": 0.888888888888889,
+     "grits_con": 0.8492063492063492,
+     "grits_loc": 0.6641255053134074,
+     "cell_acc": 0.5357142857142857,
+     "cell_acc_no_span": 0.5357142857142857,
+     "exact": false,
+     "shape_ok": false,
+     "header_rows_ok": true
+    },
+    {
+     "seed": 2220,
+     "border": "none",
+     "merged": true,
+     "latency_s": 0.5827124999996158,
+     "teds": 0.9047619047619048,
+     "grits_top": 0.9216666666666666,
+     "grits_con": 0.95625,
+     "grits_loc": 0.7880632916275679,
+     "cell_acc": 0.9393939393939394,
+     "cell_acc_no_span": 0.9393939393939394,
+     "exact": false,
+     "shape_ok": true,
+     "header_rows_ok": true
+    },
+    {
+     "seed": 2221,
+     "border": "full",
+     "merged": false,
+     "latency_s": 0.8240708000012091,
+     "teds": 1.0,
+     "grits_top": 1.0,
+     "grits_con": 1.0,
+     "grits_loc": 0.8311127716717487,
+     "cell_acc": 1.0,
+     "cell_acc_no_span": 1.0,
+     "exact": true,
+     "shape_ok": true,
+     "header_rows_ok": true
+    },
+    {
+     "seed": 2222,
+     "border": "horizontal",
+     "merged": true,
+     "latency_s": 0.7397533000039402,
+     "teds": 0.29015151515151516,
+     "grits_top": 0.4736842105263159,
+     "grits_con": 0.4141290791989334,
+     "grits_loc": 0.2770973258278445,
+     "cell_acc": 0.0,
+     "cell_acc_no_span": 0.09090909090909091,
+     "exact": false,
+     "shape_ok": false,
+     "header_rows_ok": false
+    },
+    {
+     "seed": 2223,
+     "border": "none",
+     "merged": false,
+     "latency_s": 0.5496296999990591,
+     "teds": 0.7545454545454545,
+     "grits_top": 0.8571428571428571,
+     "grits_con": 0.8199069101324741,
+     "grits_loc": 0.61284872941805,
+     "cell_acc": 0.37037037037037035,
+     "cell_acc_no_span": 0.37037037037037035,
+     "exact": false,
+     "shape_ok": false,
+     "header_rows_ok": false
+    },
+    {
+     "seed": 2224,
+     "border": "full",
+     "merged": true,
+     "latency_s": 0.4275184999933117,
+     "teds": 0.9411764705882353,
+     "grits_top": 0.9642857142857143,
+     "grits_con": 0.9642857142857143,
+     "grits_loc": 0.8129941632106217,
+     "cell_acc": 0.9615384615384616,
+     "cell_acc_no_span": 0.9615384615384616,
+     "exact": false,
+     "shape_ok": true,
+     "header_rows_ok": true
+    },
+    {
+     "seed": 2225,
+     "border": "horizontal",
+     "merged": true,
+     "latency_s": 0.5135443000035593,
+     "teds": 0.94,
+     "grits_top": 0.9525925925925927,
+     "grits_con": 0.9805555555555555,
+     "grits_loc": 0.791057473787756,
+     "cell_acc": 0.9512195121951219,
+     "cell_acc_no_span": 0.975609756097561,
+     "exact": false,
+     "shape_ok": true,
+     "header_rows_ok": true
+    },
+    {
+     "seed": 2226,
+     "border": "none",
+     "merged": true,
+     "latency_s": 0.6502025000008871,
+     "teds": 0.6620320855614974,
+     "grits_top": 0.8,
+     "grits_con": 0.7555555555555556,
+     "grits_loc": 0.5141498142458804,
+     "cell_acc": 0.0,
+     "cell_acc_no_span": 0.0,
+     "exact": false,
+     "shape_ok": false,
+     "header_rows_ok": false
+    },
+    {
+     "seed": 2227,
+     "border": "full",
+     "merged": false,
+     "latency_s": 0.5376280999989831,
+     "teds": 0.5520574162679426,
+     "grits_top": 0.7505827505827506,
+     "grits_con": 0.6570842430570938,
+     "grits_loc": 0.5325498183472702,
+     "cell_acc": 0.18181818181818182,
+     "cell_acc_no_span": 0.18181818181818182,
+     "exact": false,
+     "shape_ok": false,
+     "header_rows_ok": true
+    },
+    {
+     "seed": 2228,
+     "border": "horizontal",
+     "merged": true,
+     "latency_s": 0.5767481999937445,
+     "teds": 1.0,
+     "grits_top": 1.0,
+     "grits_con": 1.0,
+     "grits_loc": 0.8414340066106931,
+     "cell_acc": 1.0,
+     "cell_acc_no_span": 1.0,
+     "exact": true,
+     "shape_ok": true,
+     "header_rows_ok": true
+    },
+    {
+     "seed": 2229,
+     "border": "none",
+     "merged": false,
+     "latency_s": 0.4182320999971125,
+     "teds": 1.0,
+     "grits_top": 1.0,
+     "grits_con": 1.0,
+     "grits_loc": 0.8396269243681314,
+     "cell_acc": 1.0,
+     "cell_acc_no_span": 1.0,
+     "exact": true,
+     "shape_ok": true,
+     "header_rows_ok": true
+    }
+   ],
+   "metric_implementation": "TEDS and GriTS verified against reference implementations (ml/tests/test_metrics_reference.py); structure experiment re-run after the port",
+   "previous_custom_metrics_overall": {
+    "teds": 0.8695433404923821,
+    "grits_top": 0.893429890771996,
+    "grits_con": 0.8990459716285472,
+    "grits_loc": 0.7381862529489899
+   }
+  },
+  "ocr": {
+   "n_documents": 8,
+   "conditions": "scanned, 150 dpi, blur 0.5, noise std 5, JPEG q75, oracle detection+structure",
+   "engines": {
+    "paddleocr": {
+     "status": "ok",
+     "n_cells": 326,
+     "cer": 0.009847599571525952,
+     "wer": 0.03987730061349693,
+     "cell_exact_match": 0.9233128834355828,
+     "mean_confidence_correct": 0.9983456316976452,
+     "mean_confidence_incorrect": 0.9682261872291565,
+     "n_incorrect": 25,
+     "latency_per_document": {
+      "n": 8,
+      "mean_s": 18.022888812499787,
+      "median_s": 12.970632000000478,
+      "p95_s": 36.09154779999881,
+      "min_s": 10.456993100000545,
+      "max_s": 36.09154779999881
+     }
+    },
+    "tesseract": {
+     "status": "unavailable",
+     "reason": "Tesseract binary not found on PATH"
+    }
+   }
+  },
+  "preprocessing": {
+   "n_documents": 8,
+   "engine": "paddleocr",
+   "conditions": "scanned 150 dpi, rotation 2.5 deg, blur 0.6, noise std 10, JPEG q60; real detector + structure",
+   "variants": {
+    "none": {
+     "cell_exact_match": 0.5592705167173252,
+     "cer": 0.4173915665557003,
+     "table_shape_correct": 0.75,
+     "latency_per_document": {
+      "n": 8,
+      "mean_s": 30.419300062498678,
+      "median_s": 25.907822549997945,
+      "p95_s": 51.323299299998325,
+      "min_s": 15.299246499998844,
+      "max_s": 51.323299299998325
+     },
+     "config": {
+      "detect_orientation": false,
+      "deskew": false,
+      "max_skew_deg": 10.0,
+      "perspective": false,
+      "target_dpi": null,
+      "denoise": "none",
+      "contrast": false,
+      "adaptive_threshold": false,
+      "morphology": "none"
+     }
+    },
+    "deskew": {
+     "cell_exact_match": 0.7386018237082067,
+     "cer": 0.21122690210836106,
+     "table_shape_correct": 0.75,
+     "latency_per_document": {
+      "n": 8,
+      "mean_s": 20.709852350000347,
+      "median_s": 16.819962350000424,
+      "p95_s": 34.74690550000014,
+      "min_s": 11.763090000000375,
+      "max_s": 34.74690550000014
+     },
+     "config": {
+      "detect_orientation": false,
+      "deskew": true,
+      "max_skew_deg": 10.0,
+      "perspective": false,
+      "target_dpi": null,
+      "denoise": "none",
+      "contrast": false,
+      "adaptive_threshold": false,
+      "morphology": "none"
+     }
+    },
+    "deskew+median": {
+     "cell_exact_match": 0.7386018237082067,
+     "cer": 0.20540961065277177,
+     "table_shape_correct": 0.75,
+     "latency_per_document": {
+      "n": 8,
+      "mean_s": 21.337260362499364,
+      "median_s": 15.337032999999792,
+      "p95_s": 38.115488899999036,
+      "min_s": 11.935169899999892,
+      "max_s": 38.115488899999036
+     },
+     "config": {
+      "detect_orientation": false,
+      "deskew": true,
+      "max_skew_deg": 10.0,
+      "perspective": false,
+      "target_dpi": null,
+      "denoise": "median",
+      "contrast": false,
+      "adaptive_threshold": false,
+      "morphology": "none"
+     }
+    },
+    "deskew+contrast": {
+     "cell_exact_match": 0.7386018237082067,
+     "cer": 0.2122907318955951,
+     "table_shape_correct": 0.75,
+     "latency_per_document": {
+      "n": 8,
+      "mean_s": 21.80859916249983,
+      "median_s": 15.40015775000029,
+      "p95_s": 44.45345340000131,
+      "min_s": 14.021592000000965,
+      "max_s": 44.45345340000131
+     },
+     "config": {
+      "detect_orientation": false,
+      "deskew": true,
+      "max_skew_deg": 10.0,
+      "perspective": false,
+      "target_dpi": null,
+      "denoise": "none",
+      "contrast": true,
+      "adaptive_threshold": false,
+      "morphology": "none"
+     }
+    }
+   }
+  }
+ },
+ "notes": "Synthetic data only: results describe behaviour on this generator's distribution, not real-world documents.",
+ "wall_time_s": 962.5
 }

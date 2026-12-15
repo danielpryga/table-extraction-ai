@@ -1,0 +1,8506 @@
+{
+ "references": {
+  "grits": "https://raw.githubusercontent.com/microsoft/table-transformer/16d124f616109746b7785f03085100f1f6247575/src/grits.py",
+  "teds": "https://raw.githubusercontent.com/ibm-aur-nlp/PubTabNet/8ffde9024bd331f5a61c3c549fdf30dd3c3e43a5/src/metric.py"
+ },
+ "seed": 20260101,
+ "cases": [
+  {
+   "name": "identical",
+   "pred": [
+    {
+     "row": 0,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "A",
+     "bbox": [
+      0,
+      0,
+      60,
+      20
+     ]
+    },
+    {
+     "row": 0,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "B",
+     "bbox": [
+      60,
+      0,
+      120,
+      20
+     ]
+    },
+    {
+     "row": 1,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "1",
+     "bbox": [
+      0,
+      20,
+      60,
+      40
+     ]
+    },
+    {
+     "row": 1,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "2",
+     "bbox": [
+      60,
+      20,
+      120,
+      40
+     ]
+    }
+   ],
+   "pred_shape": [
+    2,
+    2
+   ],
+   "gt": [
+    {
+     "row": 0,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "A",
+     "bbox": [
+      0,
+      0,
+      60,
+      20
+     ]
+    },
+    {
+     "row": 0,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "B",
+     "bbox": [
+      60,
+      0,
+      120,
+      20
+     ]
+    },
+    {
+     "row": 1,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "1",
+     "bbox": [
+      0,
+      20,
+      60,
+      40
+     ]
+    },
+    {
+     "row": 1,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "2",
+     "bbox": [
+      60,
+      20,
+      120,
+      40
+     ]
+    }
+   ],
+   "gt_shape": [
+    2,
+    2
+   ],
+   "teds": 1.0,
+   "teds_struct": 1.0,
+   "grits_top": 1.0,
+   "grits_con": 1.0,
+   "grits_loc": 1.0
+  },
+  {
+   "name": "merged_header",
+   "pred": [
+    {
+     "row": 0,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 2,
+     "text": "Head",
+     "bbox": [
+      0,
+      0,
+      120,
+      20
+     ]
+    },
+    {
+     "row": 1,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "1",
+     "bbox": [
+      0,
+      20,
+      60,
+      40
+     ]
+    },
+    {
+     "row": 1,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "2",
+     "bbox": [
+      60,
+      20,
+      120,
+      40
+     ]
+    }
+   ],
+   "pred_shape": [
+    2,
+    2
+   ],
+   "gt": [
+    {
+     "row": 0,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 2,
+     "text": "Head",
+     "bbox": [
+      0,
+      0,
+      120,
+      20
+     ]
+    },
+    {
+     "row": 1,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "1",
+     "bbox": [
+      0,
+      20,
+      60,
+      40
+     ]
+    },
+    {
+     "row": 1,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "2",
+     "bbox": [
+      60,
+      20,
+      120,
+      40
+     ]
+    }
+   ],
+   "gt_shape": [
+    2,
+    2
+   ],
+   "teds": 1.0,
+   "teds_struct": 1.0,
+   "grits_top": 1.0,
+   "grits_con": 1.0,
+   "grits_loc": 1.0
+  },
+  {
+   "name": "row_span",
+   "pred": [
+    {
+     "row": 0,
+     "col": 0,
+     "row_span": 2,
+     "col_span": 1,
+     "text": "R",
+     "bbox": [
+      0,
+      0,
+      60,
+      40
+     ]
+    },
+    {
+     "row": 0,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "x",
+     "bbox": [
+      60,
+      0,
+      120,
+      20
+     ]
+    },
+    {
+     "row": 1,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "y",
+     "bbox": [
+      60,
+      20,
+      120,
+      40
+     ]
+    }
+   ],
+   "pred_shape": [
+    2,
+    2
+   ],
+   "gt": [
+    {
+     "row": 0,
+     "col": 0,
+     "row_span": 2,
+     "col_span": 1,
+     "text": "R",
+     "bbox": [
+      0,
+      0,
+      60,
+      40
+     ]
+    },
+    {
+     "row": 0,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "x",
+     "bbox": [
+      60,
+      0,
+      120,
+      20
+     ]
+    },
+    {
+     "row": 1,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "y",
+     "bbox": [
+      60,
+      20,
+      120,
+      40
+     ]
+    }
+   ],
+   "gt_shape": [
+    2,
+    2
+   ],
+   "teds": 1.0,
+   "teds_struct": 1.0,
+   "grits_top": 1.0,
+   "grits_con": 1.0,
+   "grits_loc": 1.0
+  },
+  {
+   "name": "single_cell",
+   "pred": [
+    {
+     "row": 0,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "only",
+     "bbox": [
+      0,
+      0,
+      60,
+      20
+     ]
+    }
+   ],
+   "pred_shape": [
+    1,
+    1
+   ],
+   "gt": [
+    {
+     "row": 0,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "only",
+     "bbox": [
+      0,
+      0,
+      60,
+      20
+     ]
+    }
+   ],
+   "gt_shape": [
+    1,
+    1
+   ],
+   "teds": 1.0,
+   "teds_struct": 1.0,
+   "grits_top": 1.0,
+   "grits_con": 1.0,
+   "grits_loc": 1.0
+  },
+  {
+   "name": "merge_vs_plain",
+   "pred": [
+    {
+     "row": 0,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 2,
+     "text": "Head",
+     "bbox": [
+      0,
+      0,
+      120,
+      20
+     ]
+    },
+    {
+     "row": 1,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "1",
+     "bbox": [
+      0,
+      20,
+      60,
+      40
+     ]
+    },
+    {
+     "row": 1,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "2",
+     "bbox": [
+      60,
+      20,
+      120,
+      40
+     ]
+    }
+   ],
+   "pred_shape": [
+    2,
+    2
+   ],
+   "gt": [
+    {
+     "row": 0,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Head",
+     "bbox": [
+      0,
+      0,
+      60,
+      20
+     ]
+    },
+    {
+     "row": 0,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "",
+     "bbox": [
+      60,
+      0,
+      120,
+      20
+     ]
+    },
+    {
+     "row": 1,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "1",
+     "bbox": [
+      0,
+      20,
+      60,
+      40
+     ]
+    },
+    {
+     "row": 1,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "2",
+     "bbox": [
+      60,
+      20,
+      120,
+      40
+     ]
+    }
+   ],
+   "gt_shape": [
+    2,
+    2
+   ],
+   "teds": 0.6666666666666667,
+   "teds_struct": 0.6666666666666667,
+   "grits_top": 0.75,
+   "grits_con": 0.75,
+   "grits_loc": 0.75
+  },
+  {
+   "name": "random_00_text",
+   "pred": [
+    {
+     "row": 0,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Total",
+     "bbox": [
+      0,
+      0,
+      60,
+      20
+     ]
+    },
+    {
+     "row": 0,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "q",
+     "bbox": [
+      60,
+      0,
+      120,
+      20
+     ]
+    },
+    {
+     "row": 1,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "",
+     "bbox": [
+      0,
+      20,
+      60,
+      40
+     ]
+    },
+    {
+     "row": 1,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Revenue 2021",
+     "bbox": [
+      60,
+      20,
+      120,
+      40
+     ]
+    }
+   ],
+   "pred_shape": [
+    2,
+    2
+   ],
+   "gt": [
+    {
+     "row": 0,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Total",
+     "bbox": [
+      0,
+      0,
+      60,
+      20
+     ]
+    },
+    {
+     "row": 0,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "",
+     "bbox": [
+      60,
+      0,
+      120,
+      20
+     ]
+    },
+    {
+     "row": 1,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "",
+     "bbox": [
+      0,
+      20,
+      60,
+      40
+     ]
+    },
+    {
+     "row": 1,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Revenue 2021",
+     "bbox": [
+      60,
+      20,
+      120,
+      40
+     ]
+    }
+   ],
+   "gt_shape": [
+    2,
+    2
+   ],
+   "teds": 0.8333333333333334,
+   "teds_struct": 1.0,
+   "grits_top": 1.0,
+   "grits_con": 0.75,
+   "grits_loc": 1.0
+  },
+  {
+   "name": "random_01_drop_cell",
+   "pred": [
+    {
+     "row": 0,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "n/a",
+     "bbox": [
+      0,
+      0,
+      60,
+      20
+     ]
+    },
+    {
+     "row": 0,
+     "col": 1,
+     "row_span": 2,
+     "col_span": 2,
+     "text": "",
+     "bbox": [
+      60,
+      0,
+      180,
+      40
+     ]
+    },
+    {
+     "row": 0,
+     "col": 3,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "12.5",
+     "bbox": [
+      180,
+      0,
+      240,
+      20
+     ]
+    },
+    {
+     "row": 1,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "",
+     "bbox": [
+      0,
+      20,
+      60,
+      40
+     ]
+    },
+    {
+     "row": 1,
+     "col": 3,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "n/a",
+     "bbox": [
+      180,
+      20,
+      240,
+      40
+     ]
+    },
+    {
+     "row": 2,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "",
+     "bbox": [
+      0,
+      40,
+      60,
+      60
+     ]
+    },
+    {
+     "row": 2,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "A B",
+     "bbox": [
+      60,
+      40,
+      120,
+      60
+     ]
+    },
+    {
+     "row": 2,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "",
+     "bbox": [
+      120,
+      40,
+      180,
+      60
+     ]
+    },
+    {
+     "row": 2,
+     "col": 3,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "",
+     "bbox": [
+      180,
+      40,
+      240,
+      60
+     ]
+    },
+    {
+     "row": 3,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "n/a",
+     "bbox": [
+      0,
+      60,
+      60,
+      80
+     ]
+    },
+    {
+     "row": 3,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "12.5",
+     "bbox": [
+      60,
+      60,
+      120,
+      80
+     ]
+    },
+    {
+     "row": 3,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "n/a",
+     "bbox": [
+      120,
+      60,
+      180,
+      80
+     ]
+    },
+    {
+     "row": 3,
+     "col": 3,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Total",
+     "bbox": [
+      180,
+      60,
+      240,
+      80
+     ]
+    }
+   ],
+   "pred_shape": [
+    4,
+    4
+   ],
+   "gt": [
+    {
+     "row": 0,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "n/a",
+     "bbox": [
+      0,
+      0,
+      60,
+      20
+     ]
+    },
+    {
+     "row": 0,
+     "col": 1,
+     "row_span": 2,
+     "col_span": 2,
+     "text": "",
+     "bbox": [
+      60,
+      0,
+      180,
+      40
+     ]
+    },
+    {
+     "row": 0,
+     "col": 3,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "12.5",
+     "bbox": [
+      180,
+      0,
+      240,
+      20
+     ]
+    },
+    {
+     "row": 1,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "n/a",
+     "bbox": [
+      0,
+      20,
+      60,
+      40
+     ]
+    },
+    {
+     "row": 1,
+     "col": 3,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "n/a",
+     "bbox": [
+      180,
+      20,
+      240,
+      40
+     ]
+    },
+    {
+     "row": 2,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "",
+     "bbox": [
+      0,
+      40,
+      60,
+      60
+     ]
+    },
+    {
+     "row": 2,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "A B",
+     "bbox": [
+      60,
+      40,
+      120,
+      60
+     ]
+    },
+    {
+     "row": 2,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "",
+     "bbox": [
+      120,
+      40,
+      180,
+      60
+     ]
+    },
+    {
+     "row": 2,
+     "col": 3,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "",
+     "bbox": [
+      180,
+      40,
+      240,
+      60
+     ]
+    },
+    {
+     "row": 3,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "n/a",
+     "bbox": [
+      0,
+      60,
+      60,
+      80
+     ]
+    },
+    {
+     "row": 3,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "12.5",
+     "bbox": [
+      60,
+      60,
+      120,
+      80
+     ]
+    },
+    {
+     "row": 3,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "n/a",
+     "bbox": [
+      120,
+      60,
+      180,
+      80
+     ]
+    },
+    {
+     "row": 3,
+     "col": 3,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Total",
+     "bbox": [
+      180,
+      60,
+      240,
+      80
+     ]
+    }
+   ],
+   "gt_shape": [
+    4,
+    4
+   ],
+   "teds": 0.9411764705882353,
+   "teds_struct": 1.0,
+   "grits_top": 1.0,
+   "grits_con": 0.9375,
+   "grits_loc": 1.0
+  },
+  {
+   "name": "random_02_shift_bbox",
+   "pred": [
+    {
+     "row": 0,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Total",
+     "bbox": [
+      7,
+      3,
+      67,
+      23
+     ]
+    },
+    {
+     "row": 0,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Total",
+     "bbox": [
+      67,
+      3,
+      127,
+      23
+     ]
+    },
+    {
+     "row": 0,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "A B",
+     "bbox": [
+      127,
+      3,
+      187,
+      23
+     ]
+    },
+    {
+     "row": 0,
+     "col": 3,
+     "row_span": 1,
+     "col_span": 2,
+     "text": "",
+     "bbox": [
+      187,
+      3,
+      307,
+      23
+     ]
+    },
+    {
+     "row": 1,
+     "col": 0,
+     "row_span": 2,
+     "col_span": 3,
+     "text": "495",
+     "bbox": [
+      7,
+      23,
+      187,
+      63
+     ]
+    },
+    {
+     "row": 1,
+     "col": 3,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "201",
+     "bbox": [
+      187,
+      23,
+      247,
+      43
+     ]
+    },
+    {
+     "row": 1,
+     "col": 4,
+     "row_span": 2,
+     "col_span": 1,
+     "text": "Total",
+     "bbox": [
+      247,
+      23,
+      307,
+      63
+     ]
+    },
+    {
+     "row": 2,
+     "col": 3,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "",
+     "bbox": [
+      187,
+      43,
+      247,
+      63
+     ]
+    },
+    {
+     "row": 3,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 2,
+     "text": "n/a",
+     "bbox": [
+      7,
+      63,
+      127,
+      83
+     ]
+    },
+    {
+     "row": 3,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "A B",
+     "bbox": [
+      127,
+      63,
+      187,
+      83
+     ]
+    },
+    {
+     "row": 3,
+     "col": 3,
+     "row_span": 1,
+     "col_span": 2,
+     "text": "n/a",
+     "bbox": [
+      187,
+      63,
+      307,
+      83
+     ]
+    }
+   ],
+   "pred_shape": [
+    4,
+    5
+   ],
+   "gt": [
+    {
+     "row": 0,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Total",
+     "bbox": [
+      0,
+      0,
+      60,
+      20
+     ]
+    },
+    {
+     "row": 0,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Total",
+     "bbox": [
+      60,
+      0,
+      120,
+      20
+     ]
+    },
+    {
+     "row": 0,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "A B",
+     "bbox": [
+      120,
+      0,
+      180,
+      20
+     ]
+    },
+    {
+     "row": 0,
+     "col": 3,
+     "row_span": 1,
+     "col_span": 2,
+     "text": "",
+     "bbox": [
+      180,
+      0,
+      300,
+      20
+     ]
+    },
+    {
+     "row": 1,
+     "col": 0,
+     "row_span": 2,
+     "col_span": 3,
+     "text": "495",
+     "bbox": [
+      0,
+      20,
+      180,
+      60
+     ]
+    },
+    {
+     "row": 1,
+     "col": 3,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "201",
+     "bbox": [
+      180,
+      20,
+      240,
+      40
+     ]
+    },
+    {
+     "row": 1,
+     "col": 4,
+     "row_span": 2,
+     "col_span": 1,
+     "text": "Total",
+     "bbox": [
+      240,
+      20,
+      300,
+      60
+     ]
+    },
+    {
+     "row": 2,
+     "col": 3,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "",
+     "bbox": [
+      180,
+      40,
+      240,
+      60
+     ]
+    },
+    {
+     "row": 3,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 2,
+     "text": "n/a",
+     "bbox": [
+      0,
+      60,
+      120,
+      80
+     ]
+    },
+    {
+     "row": 3,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "A B",
+     "bbox": [
+      120,
+      60,
+      180,
+      80
+     ]
+    },
+    {
+     "row": 3,
+     "col": 3,
+     "row_span": 1,
+     "col_span": 2,
+     "text": "n/a",
+     "bbox": [
+      180,
+      60,
+      300,
+      80
+     ]
+    }
+   ],
+   "gt_shape": [
+    4,
+    5
+   ],
+   "teds": 1.0,
+   "teds_struct": 1.0,
+   "grits_top": 1.0,
+   "grits_con": 1.0,
+   "grits_loc": 0.6795812514835011
+  },
+  {
+   "name": "random_03_extra_row",
+   "pred": [
+    {
+     "row": 0,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Wroc\u0142aw",
+     "bbox": [
+      0,
+      0,
+      60,
+      20
+     ]
+    },
+    {
+     "row": 0,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Wroc\u0142aw",
+     "bbox": [
+      60,
+      0,
+      120,
+      20
+     ]
+    },
+    {
+     "row": 0,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "n/a",
+     "bbox": [
+      120,
+      0,
+      180,
+      20
+     ]
+    },
+    {
+     "row": 0,
+     "col": 3,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "A B",
+     "bbox": [
+      180,
+      0,
+      240,
+      20
+     ]
+    },
+    {
+     "row": 0,
+     "col": 4,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "A B",
+     "bbox": [
+      240,
+      0,
+      300,
+      20
+     ]
+    },
+    {
+     "row": 1,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 2,
+     "text": "",
+     "bbox": [
+      0,
+      20,
+      120,
+      40
+     ]
+    },
+    {
+     "row": 1,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "",
+     "bbox": [
+      120,
+      20,
+      180,
+      40
+     ]
+    },
+    {
+     "row": 1,
+     "col": 3,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "A B",
+     "bbox": [
+      180,
+      20,
+      240,
+      40
+     ]
+    },
+    {
+     "row": 1,
+     "col": 4,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "12.5",
+     "bbox": [
+      240,
+      20,
+      300,
+      40
+     ]
+    },
+    {
+     "row": 2,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "zz",
+     "bbox": [
+      0,
+      40,
+      60,
+      60
+     ]
+    },
+    {
+     "row": 2,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "zz",
+     "bbox": [
+      60,
+      40,
+      120,
+      60
+     ]
+    },
+    {
+     "row": 2,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "zz",
+     "bbox": [
+      120,
+      40,
+      180,
+      60
+     ]
+    },
+    {
+     "row": 2,
+     "col": 3,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "zz",
+     "bbox": [
+      180,
+      40,
+      240,
+      60
+     ]
+    },
+    {
+     "row": 2,
+     "col": 4,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "zz",
+     "bbox": [
+      240,
+      40,
+      300,
+      60
+     ]
+    }
+   ],
+   "pred_shape": [
+    3,
+    5
+   ],
+   "gt": [
+    {
+     "row": 0,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Wroc\u0142aw",
+     "bbox": [
+      0,
+      0,
+      60,
+      20
+     ]
+    },
+    {
+     "row": 0,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Wroc\u0142aw",
+     "bbox": [
+      60,
+      0,
+      120,
+      20
+     ]
+    },
+    {
+     "row": 0,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "n/a",
+     "bbox": [
+      120,
+      0,
+      180,
+      20
+     ]
+    },
+    {
+     "row": 0,
+     "col": 3,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "A B",
+     "bbox": [
+      180,
+      0,
+      240,
+      20
+     ]
+    },
+    {
+     "row": 0,
+     "col": 4,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "A B",
+     "bbox": [
+      240,
+      0,
+      300,
+      20
+     ]
+    },
+    {
+     "row": 1,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 2,
+     "text": "",
+     "bbox": [
+      0,
+      20,
+      120,
+      40
+     ]
+    },
+    {
+     "row": 1,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "",
+     "bbox": [
+      120,
+      20,
+      180,
+      40
+     ]
+    },
+    {
+     "row": 1,
+     "col": 3,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "A B",
+     "bbox": [
+      180,
+      20,
+      240,
+      40
+     ]
+    },
+    {
+     "row": 1,
+     "col": 4,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "12.5",
+     "bbox": [
+      240,
+      20,
+      300,
+      40
+     ]
+    }
+   ],
+   "gt_shape": [
+    2,
+    5
+   ],
+   "teds": 0.6470588235294117,
+   "teds_struct": 0.6470588235294117,
+   "grits_top": 0.8,
+   "grits_con": 0.8,
+   "grits_loc": 0.8
+  },
+  {
+   "name": "random_04_split_spans",
+   "pred": [
+    {
+     "row": 0,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "",
+     "bbox": [
+      0,
+      0,
+      60,
+      20
+     ]
+    },
+    {
+     "row": 0,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Revenue 2021",
+     "bbox": [
+      60,
+      0,
+      120,
+      20
+     ]
+    },
+    {
+     "row": 0,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "",
+     "bbox": [
+      120,
+      0,
+      180,
+      20
+     ]
+    },
+    {
+     "row": 0,
+     "col": 3,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Wroc\u0142aw",
+     "bbox": [
+      180,
+      0,
+      240,
+      20
+     ]
+    },
+    {
+     "row": 1,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Total",
+     "bbox": [
+      0,
+      20,
+      60,
+      40
+     ]
+    },
+    {
+     "row": 1,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "",
+     "bbox": [
+      60,
+      20,
+      120,
+      40
+     ]
+    },
+    {
+     "row": 1,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "",
+     "bbox": [
+      120,
+      20,
+      180,
+      40
+     ]
+    },
+    {
+     "row": 1,
+     "col": 3,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Revenue 2021",
+     "bbox": [
+      180,
+      20,
+      240,
+      40
+     ]
+    }
+   ],
+   "pred_shape": [
+    2,
+    4
+   ],
+   "gt": [
+    {
+     "row": 0,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "",
+     "bbox": [
+      0,
+      0,
+      60,
+      20
+     ]
+    },
+    {
+     "row": 0,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Revenue 2021",
+     "bbox": [
+      60,
+      0,
+      120,
+      20
+     ]
+    },
+    {
+     "row": 0,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "",
+     "bbox": [
+      120,
+      0,
+      180,
+      20
+     ]
+    },
+    {
+     "row": 0,
+     "col": 3,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Wroc\u0142aw",
+     "bbox": [
+      180,
+      0,
+      240,
+      20
+     ]
+    },
+    {
+     "row": 1,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Total",
+     "bbox": [
+      0,
+      20,
+      60,
+      40
+     ]
+    },
+    {
+     "row": 1,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "",
+     "bbox": [
+      60,
+      20,
+      120,
+      40
+     ]
+    },
+    {
+     "row": 1,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "",
+     "bbox": [
+      120,
+      20,
+      180,
+      40
+     ]
+    },
+    {
+     "row": 1,
+     "col": 3,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Revenue 2021",
+     "bbox": [
+      180,
+      20,
+      240,
+      40
+     ]
+    }
+   ],
+   "gt_shape": [
+    2,
+    4
+   ],
+   "teds": 1.0,
+   "teds_struct": 1.0,
+   "grits_top": 1.0,
+   "grits_con": 1.0,
+   "grits_loc": 1.0
+  },
+  {
+   "name": "random_05_text",
+   "pred": [
+    {
+     "row": 0,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "A B",
+     "bbox": [
+      0,
+      0,
+      60,
+      20
+     ]
+    },
+    {
+     "row": 0,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "569",
+     "bbox": [
+      60,
+      0,
+      120,
+      20
+     ]
+    },
+    {
+     "row": 0,
+     "col": 2,
+     "row_span": 2,
+     "col_span": 1,
+     "text": "n/a",
+     "bbox": [
+      120,
+      0,
+      180,
+      40
+     ]
+    },
+    {
+     "row": 1,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Wroc\u0142aw",
+     "bbox": [
+      0,
+      20,
+      60,
+      40
+     ]
+    },
+    {
+     "row": 1,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Revenue 2021",
+     "bbox": [
+      60,
+      20,
+      120,
+      40
+     ]
+    },
+    {
+     "row": 2,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "10x",
+     "bbox": [
+      0,
+      40,
+      60,
+      60
+     ]
+    },
+    {
+     "row": 2,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "n/a",
+     "bbox": [
+      60,
+      40,
+      120,
+      60
+     ]
+    },
+    {
+     "row": 2,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Total",
+     "bbox": [
+      120,
+      40,
+      180,
+      60
+     ]
+    },
+    {
+     "row": 3,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "n/a",
+     "bbox": [
+      0,
+      60,
+      60,
+      80
+     ]
+    },
+    {
+     "row": 3,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "q",
+     "bbox": [
+      60,
+      60,
+      120,
+      80
+     ]
+    },
+    {
+     "row": 3,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "12.x",
+     "bbox": [
+      120,
+      60,
+      180,
+      80
+     ]
+    },
+    {
+     "row": 4,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "12.5",
+     "bbox": [
+      0,
+      80,
+      60,
+      100
+     ]
+    },
+    {
+     "row": 4,
+     "col": 1,
+     "row_span": 2,
+     "col_span": 2,
+     "text": "Wroc\u0142aw",
+     "bbox": [
+      60,
+      80,
+      180,
+      120
+     ]
+    },
+    {
+     "row": 5,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "q",
+     "bbox": [
+      0,
+      100,
+      60,
+      120
+     ]
+    }
+   ],
+   "pred_shape": [
+    6,
+    3
+   ],
+   "gt": [
+    {
+     "row": 0,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "A B",
+     "bbox": [
+      0,
+      0,
+      60,
+      20
+     ]
+    },
+    {
+     "row": 0,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "569",
+     "bbox": [
+      60,
+      0,
+      120,
+      20
+     ]
+    },
+    {
+     "row": 0,
+     "col": 2,
+     "row_span": 2,
+     "col_span": 1,
+     "text": "n/a",
+     "bbox": [
+      120,
+      0,
+      180,
+      40
+     ]
+    },
+    {
+     "row": 1,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Wroc\u0142aw",
+     "bbox": [
+      0,
+      20,
+      60,
+      40
+     ]
+    },
+    {
+     "row": 1,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Revenue 2021",
+     "bbox": [
+      60,
+      20,
+      120,
+      40
+     ]
+    },
+    {
+     "row": 2,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "108",
+     "bbox": [
+      0,
+      40,
+      60,
+      60
+     ]
+    },
+    {
+     "row": 2,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "n/a",
+     "bbox": [
+      60,
+      40,
+      120,
+      60
+     ]
+    },
+    {
+     "row": 2,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Total",
+     "bbox": [
+      120,
+      40,
+      180,
+      60
+     ]
+    },
+    {
+     "row": 3,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "n/a",
+     "bbox": [
+      0,
+      60,
+      60,
+      80
+     ]
+    },
+    {
+     "row": 3,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "",
+     "bbox": [
+      60,
+      60,
+      120,
+      80
+     ]
+    },
+    {
+     "row": 3,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "12.5",
+     "bbox": [
+      120,
+      60,
+      180,
+      80
+     ]
+    },
+    {
+     "row": 4,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "12.5",
+     "bbox": [
+      0,
+      80,
+      60,
+      100
+     ]
+    },
+    {
+     "row": 4,
+     "col": 1,
+     "row_span": 2,
+     "col_span": 2,
+     "text": "Wroc\u0142aw",
+     "bbox": [
+      60,
+      80,
+      180,
+      120
+     ]
+    },
+    {
+     "row": 5,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "",
+     "bbox": [
+      0,
+      100,
+      60,
+      120
+     ]
+    }
+   ],
+   "gt_shape": [
+    6,
+    3
+   ],
+   "teds": 0.8708333333333333,
+   "teds_struct": 1.0,
+   "grits_top": 1.0,
+   "grits_con": 0.8564814814814815,
+   "grits_loc": 1.0
+  },
+  {
+   "name": "random_06_drop_cell",
+   "pred": [
+    {
+     "row": 0,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "",
+     "bbox": [
+      0,
+      0,
+      60,
+      20
+     ]
+    },
+    {
+     "row": 0,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "760",
+     "bbox": [
+      60,
+      0,
+      120,
+      20
+     ]
+    },
+    {
+     "row": 0,
+     "col": 2,
+     "row_span": 2,
+     "col_span": 2,
+     "text": "n/a",
+     "bbox": [
+      120,
+      0,
+      240,
+      40
+     ]
+    },
+    {
+     "row": 1,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "398",
+     "bbox": [
+      0,
+      20,
+      60,
+      40
+     ]
+    },
+    {
+     "row": 1,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "",
+     "bbox": [
+      60,
+      20,
+      120,
+      40
+     ]
+    }
+   ],
+   "pred_shape": [
+    2,
+    4
+   ],
+   "gt": [
+    {
+     "row": 0,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "",
+     "bbox": [
+      0,
+      0,
+      60,
+      20
+     ]
+    },
+    {
+     "row": 0,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "760",
+     "bbox": [
+      60,
+      0,
+      120,
+      20
+     ]
+    },
+    {
+     "row": 0,
+     "col": 2,
+     "row_span": 2,
+     "col_span": 2,
+     "text": "n/a",
+     "bbox": [
+      120,
+      0,
+      240,
+      40
+     ]
+    },
+    {
+     "row": 1,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "398",
+     "bbox": [
+      0,
+      20,
+      60,
+      40
+     ]
+    },
+    {
+     "row": 1,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "",
+     "bbox": [
+      60,
+      20,
+      120,
+      40
+     ]
+    }
+   ],
+   "gt_shape": [
+    2,
+    4
+   ],
+   "teds": 1.0,
+   "teds_struct": 1.0,
+   "grits_top": 1.0,
+   "grits_con": 1.0,
+   "grits_loc": 1.0
+  },
+  {
+   "name": "random_07_shift_bbox",
+   "pred": [
+    {
+     "row": 0,
+     "col": 0,
+     "row_span": 2,
+     "col_span": 1,
+     "text": "A B",
+     "bbox": [
+      7,
+      3,
+      67,
+      43
+     ]
+    },
+    {
+     "row": 0,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "A B",
+     "bbox": [
+      67,
+      3,
+      127,
+      23
+     ]
+    },
+    {
+     "row": 0,
+     "col": 2,
+     "row_span": 2,
+     "col_span": 1,
+     "text": "102",
+     "bbox": [
+      127,
+      3,
+      187,
+      43
+     ]
+    },
+    {
+     "row": 0,
+     "col": 3,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Total",
+     "bbox": [
+      187,
+      3,
+      247,
+      23
+     ]
+    },
+    {
+     "row": 1,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "A B",
+     "bbox": [
+      67,
+      23,
+      127,
+      43
+     ]
+    },
+    {
+     "row": 1,
+     "col": 3,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "A B",
+     "bbox": [
+      187,
+      23,
+      247,
+      43
+     ]
+    }
+   ],
+   "pred_shape": [
+    2,
+    4
+   ],
+   "gt": [
+    {
+     "row": 0,
+     "col": 0,
+     "row_span": 2,
+     "col_span": 1,
+     "text": "A B",
+     "bbox": [
+      0,
+      0,
+      60,
+      40
+     ]
+    },
+    {
+     "row": 0,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "A B",
+     "bbox": [
+      60,
+      0,
+      120,
+      20
+     ]
+    },
+    {
+     "row": 0,
+     "col": 2,
+     "row_span": 2,
+     "col_span": 1,
+     "text": "102",
+     "bbox": [
+      120,
+      0,
+      180,
+      40
+     ]
+    },
+    {
+     "row": 0,
+     "col": 3,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Total",
+     "bbox": [
+      180,
+      0,
+      240,
+      20
+     ]
+    },
+    {
+     "row": 1,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "A B",
+     "bbox": [
+      60,
+      20,
+      120,
+      40
+     ]
+    },
+    {
+     "row": 1,
+     "col": 3,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "A B",
+     "bbox": [
+      180,
+      20,
+      240,
+      40
+     ]
+    }
+   ],
+   "gt_shape": [
+    2,
+    4
+   ],
+   "teds": 1.0,
+   "teds_struct": 1.0,
+   "grits_top": 1.0,
+   "grits_con": 1.0,
+   "grits_loc": 0.6326758522855893
+  },
+  {
+   "name": "random_08_extra_row",
+   "pred": [
+    {
+     "row": 0,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Total",
+     "bbox": [
+      0,
+      0,
+      60,
+      20
+     ]
+    },
+    {
+     "row": 0,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "A B",
+     "bbox": [
+      60,
+      0,
+      120,
+      20
+     ]
+    },
+    {
+     "row": 0,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "",
+     "bbox": [
+      120,
+      0,
+      180,
+      20
+     ]
+    },
+    {
+     "row": 0,
+     "col": 3,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "12.5",
+     "bbox": [
+      180,
+      0,
+      240,
+      20
+     ]
+    },
+    {
+     "row": 1,
+     "col": 0,
+     "row_span": 2,
+     "col_span": 3,
+     "text": "n/a",
+     "bbox": [
+      0,
+      20,
+      180,
+      60
+     ]
+    },
+    {
+     "row": 1,
+     "col": 3,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Revenue 2021",
+     "bbox": [
+      180,
+      20,
+      240,
+      40
+     ]
+    },
+    {
+     "row": 2,
+     "col": 3,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "",
+     "bbox": [
+      180,
+      40,
+      240,
+      60
+     ]
+    },
+    {
+     "row": 3,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "12.5",
+     "bbox": [
+      0,
+      60,
+      60,
+      80
+     ]
+    },
+    {
+     "row": 3,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Total",
+     "bbox": [
+      60,
+      60,
+      120,
+      80
+     ]
+    },
+    {
+     "row": 3,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 2,
+     "text": "n/a",
+     "bbox": [
+      120,
+      60,
+      240,
+      80
+     ]
+    },
+    {
+     "row": 4,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "zz",
+     "bbox": [
+      0,
+      80,
+      60,
+      100
+     ]
+    },
+    {
+     "row": 4,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "zz",
+     "bbox": [
+      60,
+      80,
+      120,
+      100
+     ]
+    },
+    {
+     "row": 4,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "zz",
+     "bbox": [
+      120,
+      80,
+      180,
+      100
+     ]
+    },
+    {
+     "row": 4,
+     "col": 3,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "zz",
+     "bbox": [
+      180,
+      80,
+      240,
+      100
+     ]
+    }
+   ],
+   "pred_shape": [
+    5,
+    4
+   ],
+   "gt": [
+    {
+     "row": 0,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Total",
+     "bbox": [
+      0,
+      0,
+      60,
+      20
+     ]
+    },
+    {
+     "row": 0,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "A B",
+     "bbox": [
+      60,
+      0,
+      120,
+      20
+     ]
+    },
+    {
+     "row": 0,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "",
+     "bbox": [
+      120,
+      0,
+      180,
+      20
+     ]
+    },
+    {
+     "row": 0,
+     "col": 3,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "12.5",
+     "bbox": [
+      180,
+      0,
+      240,
+      20
+     ]
+    },
+    {
+     "row": 1,
+     "col": 0,
+     "row_span": 2,
+     "col_span": 3,
+     "text": "n/a",
+     "bbox": [
+      0,
+      20,
+      180,
+      60
+     ]
+    },
+    {
+     "row": 1,
+     "col": 3,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Revenue 2021",
+     "bbox": [
+      180,
+      20,
+      240,
+      40
+     ]
+    },
+    {
+     "row": 2,
+     "col": 3,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "",
+     "bbox": [
+      180,
+      40,
+      240,
+      60
+     ]
+    },
+    {
+     "row": 3,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "12.5",
+     "bbox": [
+      0,
+      60,
+      60,
+      80
+     ]
+    },
+    {
+     "row": 3,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Total",
+     "bbox": [
+      60,
+      60,
+      120,
+      80
+     ]
+    },
+    {
+     "row": 3,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 2,
+     "text": "n/a",
+     "bbox": [
+      120,
+      60,
+      240,
+      80
+     ]
+    }
+   ],
+   "gt_shape": [
+    4,
+    4
+   ],
+   "teds": 0.736842105263158,
+   "teds_struct": 0.736842105263158,
+   "grits_top": 0.888888888888889,
+   "grits_con": 0.888888888888889,
+   "grits_loc": 0.888888888888889
+  },
+  {
+   "name": "random_09_split_spans",
+   "pred": [
+    {
+     "row": 0,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "722",
+     "bbox": [
+      0,
+      0,
+      60,
+      20
+     ]
+    },
+    {
+     "row": 0,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Revenue 2021",
+     "bbox": [
+      60,
+      0,
+      120,
+      20
+     ]
+    },
+    {
+     "row": 1,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Total",
+     "bbox": [
+      0,
+      20,
+      60,
+      40
+     ]
+    },
+    {
+     "row": 1,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "n/a",
+     "bbox": [
+      60,
+      20,
+      120,
+      40
+     ]
+    },
+    {
+     "row": 2,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "",
+     "bbox": [
+      0,
+      40,
+      60,
+      60
+     ]
+    },
+    {
+     "row": 2,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "12.5",
+     "bbox": [
+      60,
+      40,
+      120,
+      60
+     ]
+    },
+    {
+     "row": 3,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Total",
+     "bbox": [
+      0,
+      60,
+      60,
+      80
+     ]
+    },
+    {
+     "row": 3,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "A B",
+     "bbox": [
+      60,
+      60,
+      120,
+      80
+     ]
+    },
+    {
+     "row": 4,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "n/a",
+     "bbox": [
+      0,
+      80,
+      60,
+      100
+     ]
+    },
+    {
+     "row": 4,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "",
+     "bbox": [
+      60,
+      80,
+      120,
+      100
+     ]
+    },
+    {
+     "row": 5,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "A B",
+     "bbox": [
+      0,
+      100,
+      60,
+      120
+     ]
+    },
+    {
+     "row": 5,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "",
+     "bbox": [
+      60,
+      100,
+      120,
+      120
+     ]
+    }
+   ],
+   "pred_shape": [
+    6,
+    2
+   ],
+   "gt": [
+    {
+     "row": 0,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "722",
+     "bbox": [
+      0,
+      0,
+      60,
+      20
+     ]
+    },
+    {
+     "row": 0,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Revenue 2021",
+     "bbox": [
+      60,
+      0,
+      120,
+      20
+     ]
+    },
+    {
+     "row": 1,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Total",
+     "bbox": [
+      0,
+      20,
+      60,
+      40
+     ]
+    },
+    {
+     "row": 1,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "n/a",
+     "bbox": [
+      60,
+      20,
+      120,
+      40
+     ]
+    },
+    {
+     "row": 2,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "",
+     "bbox": [
+      0,
+      40,
+      60,
+      60
+     ]
+    },
+    {
+     "row": 2,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "12.5",
+     "bbox": [
+      60,
+      40,
+      120,
+      60
+     ]
+    },
+    {
+     "row": 3,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Total",
+     "bbox": [
+      0,
+      60,
+      60,
+      80
+     ]
+    },
+    {
+     "row": 3,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "A B",
+     "bbox": [
+      60,
+      60,
+      120,
+      80
+     ]
+    },
+    {
+     "row": 4,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "n/a",
+     "bbox": [
+      0,
+      80,
+      60,
+      100
+     ]
+    },
+    {
+     "row": 4,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "",
+     "bbox": [
+      60,
+      80,
+      120,
+      100
+     ]
+    },
+    {
+     "row": 5,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "A B",
+     "bbox": [
+      0,
+      100,
+      60,
+      120
+     ]
+    },
+    {
+     "row": 5,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "",
+     "bbox": [
+      60,
+      100,
+      120,
+      120
+     ]
+    }
+   ],
+   "gt_shape": [
+    6,
+    2
+   ],
+   "teds": 1.0,
+   "teds_struct": 1.0,
+   "grits_top": 1.0,
+   "grits_con": 1.0,
+   "grits_loc": 1.0
+  },
+  {
+   "name": "random_10_text",
+   "pred": [
+    {
+     "row": 0,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Total",
+     "bbox": [
+      0,
+      0,
+      60,
+      20
+     ]
+    },
+    {
+     "row": 0,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "A B",
+     "bbox": [
+      60,
+      0,
+      120,
+      20
+     ]
+    },
+    {
+     "row": 0,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "",
+     "bbox": [
+      120,
+      0,
+      180,
+      20
+     ]
+    },
+    {
+     "row": 0,
+     "col": 3,
+     "row_span": 2,
+     "col_span": 1,
+     "text": "n/a",
+     "bbox": [
+      180,
+      0,
+      240,
+      40
+     ]
+    },
+    {
+     "row": 0,
+     "col": 4,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "A B",
+     "bbox": [
+      240,
+      0,
+      300,
+      20
+     ]
+    },
+    {
+     "row": 1,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Total",
+     "bbox": [
+      0,
+      20,
+      60,
+      40
+     ]
+    },
+    {
+     "row": 1,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Wroc\u0142aw",
+     "bbox": [
+      60,
+      20,
+      120,
+      40
+     ]
+    },
+    {
+     "row": 1,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "78x",
+     "bbox": [
+      120,
+      20,
+      180,
+      40
+     ]
+    },
+    {
+     "row": 1,
+     "col": 4,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "12.x",
+     "bbox": [
+      240,
+      20,
+      300,
+      40
+     ]
+    },
+    {
+     "row": 2,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 2,
+     "text": "",
+     "bbox": [
+      0,
+      40,
+      120,
+      60
+     ]
+    },
+    {
+     "row": 2,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "A x",
+     "bbox": [
+      120,
+      40,
+      180,
+      60
+     ]
+    },
+    {
+     "row": 2,
+     "col": 3,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "963",
+     "bbox": [
+      180,
+      40,
+      240,
+      60
+     ]
+    },
+    {
+     "row": 2,
+     "col": 4,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "26x",
+     "bbox": [
+      240,
+      40,
+      300,
+      60
+     ]
+    }
+   ],
+   "pred_shape": [
+    3,
+    5
+   ],
+   "gt": [
+    {
+     "row": 0,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Total",
+     "bbox": [
+      0,
+      0,
+      60,
+      20
+     ]
+    },
+    {
+     "row": 0,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "A B",
+     "bbox": [
+      60,
+      0,
+      120,
+      20
+     ]
+    },
+    {
+     "row": 0,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "",
+     "bbox": [
+      120,
+      0,
+      180,
+      20
+     ]
+    },
+    {
+     "row": 0,
+     "col": 3,
+     "row_span": 2,
+     "col_span": 1,
+     "text": "n/a",
+     "bbox": [
+      180,
+      0,
+      240,
+      40
+     ]
+    },
+    {
+     "row": 0,
+     "col": 4,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "A B",
+     "bbox": [
+      240,
+      0,
+      300,
+      20
+     ]
+    },
+    {
+     "row": 1,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Total",
+     "bbox": [
+      0,
+      20,
+      60,
+      40
+     ]
+    },
+    {
+     "row": 1,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Wroc\u0142aw",
+     "bbox": [
+      60,
+      20,
+      120,
+      40
+     ]
+    },
+    {
+     "row": 1,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "787",
+     "bbox": [
+      120,
+      20,
+      180,
+      40
+     ]
+    },
+    {
+     "row": 1,
+     "col": 4,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "12.5",
+     "bbox": [
+      240,
+      20,
+      300,
+      40
+     ]
+    },
+    {
+     "row": 2,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 2,
+     "text": "",
+     "bbox": [
+      0,
+      40,
+      120,
+      60
+     ]
+    },
+    {
+     "row": 2,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "A B",
+     "bbox": [
+      120,
+      40,
+      180,
+      60
+     ]
+    },
+    {
+     "row": 2,
+     "col": 3,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "963",
+     "bbox": [
+      180,
+      40,
+      240,
+      60
+     ]
+    },
+    {
+     "row": 2,
+     "col": 4,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "265",
+     "bbox": [
+      240,
+      40,
+      300,
+      60
+     ]
+    }
+   ],
+   "gt_shape": [
+    3,
+    5
+   ],
+   "teds": 0.921875,
+   "teds_struct": 1.0,
+   "grits_top": 1.0,
+   "grits_con": 0.9166666666666666,
+   "grits_loc": 1.0
+  },
+  {
+   "name": "random_11_drop_cell",
+   "pred": [
+    {
+     "row": 0,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "12.5",
+     "bbox": [
+      0,
+      0,
+      60,
+      20
+     ]
+    },
+    {
+     "row": 0,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "12.5",
+     "bbox": [
+      60,
+      0,
+      120,
+      20
+     ]
+    },
+    {
+     "row": 1,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Total",
+     "bbox": [
+      0,
+      20,
+      60,
+      40
+     ]
+    },
+    {
+     "row": 1,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "n/a",
+     "bbox": [
+      60,
+      20,
+      120,
+      40
+     ]
+    },
+    {
+     "row": 2,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Wroc\u0142aw",
+     "bbox": [
+      0,
+      40,
+      60,
+      60
+     ]
+    },
+    {
+     "row": 2,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "A B",
+     "bbox": [
+      60,
+      40,
+      120,
+      60
+     ]
+    },
+    {
+     "row": 3,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "",
+     "bbox": [
+      0,
+      60,
+      60,
+      80
+     ]
+    },
+    {
+     "row": 3,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "929",
+     "bbox": [
+      60,
+      60,
+      120,
+      80
+     ]
+    }
+   ],
+   "pred_shape": [
+    4,
+    2
+   ],
+   "gt": [
+    {
+     "row": 0,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "12.5",
+     "bbox": [
+      0,
+      0,
+      60,
+      20
+     ]
+    },
+    {
+     "row": 0,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "12.5",
+     "bbox": [
+      60,
+      0,
+      120,
+      20
+     ]
+    },
+    {
+     "row": 1,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Total",
+     "bbox": [
+      0,
+      20,
+      60,
+      40
+     ]
+    },
+    {
+     "row": 1,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "n/a",
+     "bbox": [
+      60,
+      20,
+      120,
+      40
+     ]
+    },
+    {
+     "row": 2,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Wroc\u0142aw",
+     "bbox": [
+      0,
+      40,
+      60,
+      60
+     ]
+    },
+    {
+     "row": 2,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "A B",
+     "bbox": [
+      60,
+      40,
+      120,
+      60
+     ]
+    },
+    {
+     "row": 3,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Wroc\u0142aw",
+     "bbox": [
+      0,
+      60,
+      60,
+      80
+     ]
+    },
+    {
+     "row": 3,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "929",
+     "bbox": [
+      60,
+      60,
+      120,
+      80
+     ]
+    }
+   ],
+   "gt_shape": [
+    4,
+    2
+   ],
+   "teds": 0.9166666666666666,
+   "teds_struct": 1.0,
+   "grits_top": 1.0,
+   "grits_con": 0.875,
+   "grits_loc": 1.0
+  },
+  {
+   "name": "random_12_shift_bbox",
+   "pred": [
+    {
+     "row": 0,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Revenue 2021",
+     "bbox": [
+      7,
+      3,
+      67,
+      23
+     ]
+    },
+    {
+     "row": 0,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 2,
+     "text": "Revenue 2021",
+     "bbox": [
+      67,
+      3,
+      187,
+      23
+     ]
+    },
+    {
+     "row": 1,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Wroc\u0142aw",
+     "bbox": [
+      7,
+      23,
+      67,
+      43
+     ]
+    },
+    {
+     "row": 1,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Wroc\u0142aw",
+     "bbox": [
+      67,
+      23,
+      127,
+      43
+     ]
+    },
+    {
+     "row": 1,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "",
+     "bbox": [
+      127,
+      23,
+      187,
+      43
+     ]
+    },
+    {
+     "row": 2,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Wroc\u0142aw",
+     "bbox": [
+      7,
+      43,
+      67,
+      63
+     ]
+    },
+    {
+     "row": 2,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "680",
+     "bbox": [
+      67,
+      43,
+      127,
+      63
+     ]
+    },
+    {
+     "row": 2,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Wroc\u0142aw",
+     "bbox": [
+      127,
+      43,
+      187,
+      63
+     ]
+    },
+    {
+     "row": 3,
+     "col": 0,
+     "row_span": 2,
+     "col_span": 3,
+     "text": "Wroc\u0142aw",
+     "bbox": [
+      7,
+      63,
+      187,
+      103
+     ]
+    }
+   ],
+   "pred_shape": [
+    5,
+    3
+   ],
+   "gt": [
+    {
+     "row": 0,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Revenue 2021",
+     "bbox": [
+      0,
+      0,
+      60,
+      20
+     ]
+    },
+    {
+     "row": 0,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 2,
+     "text": "Revenue 2021",
+     "bbox": [
+      60,
+      0,
+      180,
+      20
+     ]
+    },
+    {
+     "row": 1,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Wroc\u0142aw",
+     "bbox": [
+      0,
+      20,
+      60,
+      40
+     ]
+    },
+    {
+     "row": 1,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Wroc\u0142aw",
+     "bbox": [
+      60,
+      20,
+      120,
+      40
+     ]
+    },
+    {
+     "row": 1,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "",
+     "bbox": [
+      120,
+      20,
+      180,
+      40
+     ]
+    },
+    {
+     "row": 2,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Wroc\u0142aw",
+     "bbox": [
+      0,
+      40,
+      60,
+      60
+     ]
+    },
+    {
+     "row": 2,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "680",
+     "bbox": [
+      60,
+      40,
+      120,
+      60
+     ]
+    },
+    {
+     "row": 2,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Wroc\u0142aw",
+     "bbox": [
+      120,
+      40,
+      180,
+      60
+     ]
+    },
+    {
+     "row": 3,
+     "col": 0,
+     "row_span": 2,
+     "col_span": 3,
+     "text": "Wroc\u0142aw",
+     "bbox": [
+      0,
+      60,
+      180,
+      100
+     ]
+    }
+   ],
+   "gt_shape": [
+    5,
+    3
+   ],
+   "teds": 1.0,
+   "teds_struct": 1.0,
+   "grits_top": 1.0,
+   "grits_con": 1.0,
+   "grits_loc": 0.6789580981053678
+  },
+  {
+   "name": "random_13_extra_row",
+   "pred": [
+    {
+     "row": 0,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "n/a",
+     "bbox": [
+      0,
+      0,
+      60,
+      20
+     ]
+    },
+    {
+     "row": 0,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "A B",
+     "bbox": [
+      60,
+      0,
+      120,
+      20
+     ]
+    },
+    {
+     "row": 0,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Wroc\u0142aw",
+     "bbox": [
+      120,
+      0,
+      180,
+      20
+     ]
+    },
+    {
+     "row": 0,
+     "col": 3,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "258",
+     "bbox": [
+      180,
+      0,
+      240,
+      20
+     ]
+    },
+    {
+     "row": 0,
+     "col": 4,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "A B",
+     "bbox": [
+      240,
+      0,
+      300,
+      20
+     ]
+    },
+    {
+     "row": 1,
+     "col": 0,
+     "row_span": 2,
+     "col_span": 2,
+     "text": "",
+     "bbox": [
+      0,
+      20,
+      120,
+      60
+     ]
+    },
+    {
+     "row": 1,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "460",
+     "bbox": [
+      120,
+      20,
+      180,
+      40
+     ]
+    },
+    {
+     "row": 1,
+     "col": 3,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Total",
+     "bbox": [
+      180,
+      20,
+      240,
+      40
+     ]
+    },
+    {
+     "row": 1,
+     "col": 4,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Revenue 2021",
+     "bbox": [
+      240,
+      20,
+      300,
+      40
+     ]
+    },
+    {
+     "row": 2,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 3,
+     "text": "Total",
+     "bbox": [
+      120,
+      40,
+      300,
+      60
+     ]
+    },
+    {
+     "row": 3,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "12.5",
+     "bbox": [
+      0,
+      60,
+      60,
+      80
+     ]
+    },
+    {
+     "row": 3,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "A B",
+     "bbox": [
+      60,
+      60,
+      120,
+      80
+     ]
+    },
+    {
+     "row": 3,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Total",
+     "bbox": [
+      120,
+      60,
+      180,
+      80
+     ]
+    },
+    {
+     "row": 3,
+     "col": 3,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "A B",
+     "bbox": [
+      180,
+      60,
+      240,
+      80
+     ]
+    },
+    {
+     "row": 3,
+     "col": 4,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Total",
+     "bbox": [
+      240,
+      60,
+      300,
+      80
+     ]
+    },
+    {
+     "row": 4,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "zz",
+     "bbox": [
+      0,
+      80,
+      60,
+      100
+     ]
+    },
+    {
+     "row": 4,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "zz",
+     "bbox": [
+      60,
+      80,
+      120,
+      100
+     ]
+    },
+    {
+     "row": 4,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "zz",
+     "bbox": [
+      120,
+      80,
+      180,
+      100
+     ]
+    },
+    {
+     "row": 4,
+     "col": 3,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "zz",
+     "bbox": [
+      180,
+      80,
+      240,
+      100
+     ]
+    },
+    {
+     "row": 4,
+     "col": 4,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "zz",
+     "bbox": [
+      240,
+      80,
+      300,
+      100
+     ]
+    }
+   ],
+   "pred_shape": [
+    5,
+    5
+   ],
+   "gt": [
+    {
+     "row": 0,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "n/a",
+     "bbox": [
+      0,
+      0,
+      60,
+      20
+     ]
+    },
+    {
+     "row": 0,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "A B",
+     "bbox": [
+      60,
+      0,
+      120,
+      20
+     ]
+    },
+    {
+     "row": 0,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Wroc\u0142aw",
+     "bbox": [
+      120,
+      0,
+      180,
+      20
+     ]
+    },
+    {
+     "row": 0,
+     "col": 3,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "258",
+     "bbox": [
+      180,
+      0,
+      240,
+      20
+     ]
+    },
+    {
+     "row": 0,
+     "col": 4,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "A B",
+     "bbox": [
+      240,
+      0,
+      300,
+      20
+     ]
+    },
+    {
+     "row": 1,
+     "col": 0,
+     "row_span": 2,
+     "col_span": 2,
+     "text": "",
+     "bbox": [
+      0,
+      20,
+      120,
+      60
+     ]
+    },
+    {
+     "row": 1,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "460",
+     "bbox": [
+      120,
+      20,
+      180,
+      40
+     ]
+    },
+    {
+     "row": 1,
+     "col": 3,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Total",
+     "bbox": [
+      180,
+      20,
+      240,
+      40
+     ]
+    },
+    {
+     "row": 1,
+     "col": 4,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Revenue 2021",
+     "bbox": [
+      240,
+      20,
+      300,
+      40
+     ]
+    },
+    {
+     "row": 2,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 3,
+     "text": "Total",
+     "bbox": [
+      120,
+      40,
+      300,
+      60
+     ]
+    },
+    {
+     "row": 3,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "12.5",
+     "bbox": [
+      0,
+      60,
+      60,
+      80
+     ]
+    },
+    {
+     "row": 3,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "A B",
+     "bbox": [
+      60,
+      60,
+      120,
+      80
+     ]
+    },
+    {
+     "row": 3,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Total",
+     "bbox": [
+      120,
+      60,
+      180,
+      80
+     ]
+    },
+    {
+     "row": 3,
+     "col": 3,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "A B",
+     "bbox": [
+      180,
+      60,
+      240,
+      80
+     ]
+    },
+    {
+     "row": 3,
+     "col": 4,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Total",
+     "bbox": [
+      240,
+      60,
+      300,
+      80
+     ]
+    }
+   ],
+   "gt_shape": [
+    4,
+    5
+   ],
+   "teds": 0.76,
+   "teds_struct": 0.76,
+   "grits_top": 0.888888888888889,
+   "grits_con": 0.888888888888889,
+   "grits_loc": 0.888888888888889
+  },
+  {
+   "name": "random_14_split_spans",
+   "pred": [
+    {
+     "row": 0,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Revenue 2021",
+     "bbox": [
+      0,
+      0,
+      60,
+      20
+     ]
+    },
+    {
+     "row": 0,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "",
+     "bbox": [
+      60,
+      0,
+      120,
+      20
+     ]
+    },
+    {
+     "row": 1,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Total",
+     "bbox": [
+      0,
+      20,
+      60,
+      40
+     ]
+    },
+    {
+     "row": 1,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Total",
+     "bbox": [
+      60,
+      20,
+      120,
+      40
+     ]
+    }
+   ],
+   "pred_shape": [
+    2,
+    2
+   ],
+   "gt": [
+    {
+     "row": 0,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Revenue 2021",
+     "bbox": [
+      0,
+      0,
+      60,
+      20
+     ]
+    },
+    {
+     "row": 0,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "",
+     "bbox": [
+      60,
+      0,
+      120,
+      20
+     ]
+    },
+    {
+     "row": 1,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Total",
+     "bbox": [
+      0,
+      20,
+      60,
+      40
+     ]
+    },
+    {
+     "row": 1,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Total",
+     "bbox": [
+      60,
+      20,
+      120,
+      40
+     ]
+    }
+   ],
+   "gt_shape": [
+    2,
+    2
+   ],
+   "teds": 1.0,
+   "teds_struct": 1.0,
+   "grits_top": 1.0,
+   "grits_con": 1.0,
+   "grits_loc": 1.0
+  },
+  {
+   "name": "random_15_text",
+   "pred": [
+    {
+     "row": 0,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "n/x",
+     "bbox": [
+      0,
+      0,
+      60,
+      20
+     ]
+    },
+    {
+     "row": 0,
+     "col": 1,
+     "row_span": 2,
+     "col_span": 1,
+     "text": "854",
+     "bbox": [
+      60,
+      0,
+      120,
+      40
+     ]
+    },
+    {
+     "row": 0,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "",
+     "bbox": [
+      120,
+      0,
+      180,
+      20
+     ]
+    },
+    {
+     "row": 0,
+     "col": 3,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Wroc\u0142aw",
+     "bbox": [
+      180,
+      0,
+      240,
+      20
+     ]
+    },
+    {
+     "row": 1,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Revenue 2021",
+     "bbox": [
+      0,
+      20,
+      60,
+      40
+     ]
+    },
+    {
+     "row": 1,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Total",
+     "bbox": [
+      120,
+      20,
+      180,
+      40
+     ]
+    },
+    {
+     "row": 1,
+     "col": 3,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "",
+     "bbox": [
+      180,
+      20,
+      240,
+      40
+     ]
+    },
+    {
+     "row": 2,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Revenue 2021",
+     "bbox": [
+      0,
+      40,
+      60,
+      60
+     ]
+    },
+    {
+     "row": 2,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "A B",
+     "bbox": [
+      60,
+      40,
+      120,
+      60
+     ]
+    },
+    {
+     "row": 2,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "n/a",
+     "bbox": [
+      120,
+      40,
+      180,
+      60
+     ]
+    },
+    {
+     "row": 2,
+     "col": 3,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Wroc\u0142ax",
+     "bbox": [
+      180,
+      40,
+      240,
+      60
+     ]
+    },
+    {
+     "row": 3,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "n/a",
+     "bbox": [
+      0,
+      60,
+      60,
+      80
+     ]
+    },
+    {
+     "row": 3,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "n/x",
+     "bbox": [
+      60,
+      60,
+      120,
+      80
+     ]
+    },
+    {
+     "row": 3,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 2,
+     "text": "58x",
+     "bbox": [
+      120,
+      60,
+      240,
+      80
+     ]
+    },
+    {
+     "row": 4,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "A B",
+     "bbox": [
+      0,
+      80,
+      60,
+      100
+     ]
+    },
+    {
+     "row": 4,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "12.x",
+     "bbox": [
+      60,
+      80,
+      120,
+      100
+     ]
+    },
+    {
+     "row": 4,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "12.x",
+     "bbox": [
+      120,
+      80,
+      180,
+      100
+     ]
+    },
+    {
+     "row": 4,
+     "col": 3,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "n/a",
+     "bbox": [
+      180,
+      80,
+      240,
+      100
+     ]
+    },
+    {
+     "row": 5,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "A B",
+     "bbox": [
+      0,
+      100,
+      60,
+      120
+     ]
+    },
+    {
+     "row": 5,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "n/a",
+     "bbox": [
+      60,
+      100,
+      120,
+      120
+     ]
+    },
+    {
+     "row": 5,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Revenue 202x",
+     "bbox": [
+      120,
+      100,
+      180,
+      120
+     ]
+    },
+    {
+     "row": 5,
+     "col": 3,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Revenue 2021",
+     "bbox": [
+      180,
+      100,
+      240,
+      120
+     ]
+    }
+   ],
+   "pred_shape": [
+    6,
+    4
+   ],
+   "gt": [
+    {
+     "row": 0,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "n/a",
+     "bbox": [
+      0,
+      0,
+      60,
+      20
+     ]
+    },
+    {
+     "row": 0,
+     "col": 1,
+     "row_span": 2,
+     "col_span": 1,
+     "text": "854",
+     "bbox": [
+      60,
+      0,
+      120,
+      40
+     ]
+    },
+    {
+     "row": 0,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "",
+     "bbox": [
+      120,
+      0,
+      180,
+      20
+     ]
+    },
+    {
+     "row": 0,
+     "col": 3,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Wroc\u0142aw",
+     "bbox": [
+      180,
+      0,
+      240,
+      20
+     ]
+    },
+    {
+     "row": 1,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Revenue 2021",
+     "bbox": [
+      0,
+      20,
+      60,
+      40
+     ]
+    },
+    {
+     "row": 1,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Total",
+     "bbox": [
+      120,
+      20,
+      180,
+      40
+     ]
+    },
+    {
+     "row": 1,
+     "col": 3,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "",
+     "bbox": [
+      180,
+      20,
+      240,
+      40
+     ]
+    },
+    {
+     "row": 2,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Revenue 2021",
+     "bbox": [
+      0,
+      40,
+      60,
+      60
+     ]
+    },
+    {
+     "row": 2,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "A B",
+     "bbox": [
+      60,
+      40,
+      120,
+      60
+     ]
+    },
+    {
+     "row": 2,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "n/a",
+     "bbox": [
+      120,
+      40,
+      180,
+      60
+     ]
+    },
+    {
+     "row": 2,
+     "col": 3,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Wroc\u0142aw",
+     "bbox": [
+      180,
+      40,
+      240,
+      60
+     ]
+    },
+    {
+     "row": 3,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "n/a",
+     "bbox": [
+      0,
+      60,
+      60,
+      80
+     ]
+    },
+    {
+     "row": 3,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "n/a",
+     "bbox": [
+      60,
+      60,
+      120,
+      80
+     ]
+    },
+    {
+     "row": 3,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 2,
+     "text": "583",
+     "bbox": [
+      120,
+      60,
+      240,
+      80
+     ]
+    },
+    {
+     "row": 4,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "A B",
+     "bbox": [
+      0,
+      80,
+      60,
+      100
+     ]
+    },
+    {
+     "row": 4,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "12.5",
+     "bbox": [
+      60,
+      80,
+      120,
+      100
+     ]
+    },
+    {
+     "row": 4,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "12.5",
+     "bbox": [
+      120,
+      80,
+      180,
+      100
+     ]
+    },
+    {
+     "row": 4,
+     "col": 3,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "n/a",
+     "bbox": [
+      180,
+      80,
+      240,
+      100
+     ]
+    },
+    {
+     "row": 5,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "A B",
+     "bbox": [
+      0,
+      100,
+      60,
+      120
+     ]
+    },
+    {
+     "row": 5,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "n/a",
+     "bbox": [
+      60,
+      100,
+      120,
+      120
+     ]
+    },
+    {
+     "row": 5,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Revenue 2021",
+     "bbox": [
+      120,
+      100,
+      180,
+      120
+     ]
+    },
+    {
+     "row": 5,
+     "col": 3,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Revenue 2021",
+     "bbox": [
+      180,
+      100,
+      240,
+      120
+     ]
+    }
+   ],
+   "gt_shape": [
+    6,
+    4
+   ],
+   "teds": 0.9383503401360545,
+   "teds_struct": 1.0,
+   "grits_top": 1.0,
+   "grits_con": 0.9141865079365079,
+   "grits_loc": 1.0
+  },
+  {
+   "name": "random_16_drop_cell",
+   "pred": [
+    {
+     "row": 0,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "317",
+     "bbox": [
+      0,
+      0,
+      60,
+      20
+     ]
+    },
+    {
+     "row": 0,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Wroc\u0142aw",
+     "bbox": [
+      60,
+      0,
+      120,
+      20
+     ]
+    },
+    {
+     "row": 0,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "965",
+     "bbox": [
+      120,
+      0,
+      180,
+      20
+     ]
+    },
+    {
+     "row": 1,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 3,
+     "text": "",
+     "bbox": [
+      0,
+      20,
+      180,
+      40
+     ]
+    }
+   ],
+   "pred_shape": [
+    2,
+    3
+   ],
+   "gt": [
+    {
+     "row": 0,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "317",
+     "bbox": [
+      0,
+      0,
+      60,
+      20
+     ]
+    },
+    {
+     "row": 0,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Wroc\u0142aw",
+     "bbox": [
+      60,
+      0,
+      120,
+      20
+     ]
+    },
+    {
+     "row": 0,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "965",
+     "bbox": [
+      120,
+      0,
+      180,
+      20
+     ]
+    },
+    {
+     "row": 1,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 3,
+     "text": "18",
+     "bbox": [
+      0,
+      20,
+      180,
+      40
+     ]
+    }
+   ],
+   "gt_shape": [
+    2,
+    3
+   ],
+   "teds": 0.8333333333333334,
+   "teds_struct": 1.0,
+   "grits_top": 1.0,
+   "grits_con": 0.5,
+   "grits_loc": 1.0
+  },
+  {
+   "name": "random_17_shift_bbox",
+   "pred": [
+    {
+     "row": 0,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Total",
+     "bbox": [
+      7,
+      3,
+      67,
+      23
+     ]
+    },
+    {
+     "row": 0,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Total",
+     "bbox": [
+      67,
+      3,
+      127,
+      23
+     ]
+    },
+    {
+     "row": 0,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "51",
+     "bbox": [
+      127,
+      3,
+      187,
+      23
+     ]
+    },
+    {
+     "row": 0,
+     "col": 3,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Wroc\u0142aw",
+     "bbox": [
+      187,
+      3,
+      247,
+      23
+     ]
+    },
+    {
+     "row": 0,
+     "col": 4,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "12.5",
+     "bbox": [
+      247,
+      3,
+      307,
+      23
+     ]
+    },
+    {
+     "row": 1,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "734",
+     "bbox": [
+      7,
+      23,
+      67,
+      43
+     ]
+    },
+    {
+     "row": 1,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "",
+     "bbox": [
+      67,
+      23,
+      127,
+      43
+     ]
+    },
+    {
+     "row": 1,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "",
+     "bbox": [
+      127,
+      23,
+      187,
+      43
+     ]
+    },
+    {
+     "row": 1,
+     "col": 3,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "12.5",
+     "bbox": [
+      187,
+      23,
+      247,
+      43
+     ]
+    },
+    {
+     "row": 1,
+     "col": 4,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Revenue 2021",
+     "bbox": [
+      247,
+      23,
+      307,
+      43
+     ]
+    },
+    {
+     "row": 2,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Total",
+     "bbox": [
+      7,
+      43,
+      67,
+      63
+     ]
+    },
+    {
+     "row": 2,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "12.5",
+     "bbox": [
+      67,
+      43,
+      127,
+      63
+     ]
+    },
+    {
+     "row": 2,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 3,
+     "text": "",
+     "bbox": [
+      127,
+      43,
+      307,
+      63
+     ]
+    },
+    {
+     "row": 3,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "6",
+     "bbox": [
+      7,
+      63,
+      67,
+      83
+     ]
+    },
+    {
+     "row": 3,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "A B",
+     "bbox": [
+      67,
+      63,
+      127,
+      83
+     ]
+    },
+    {
+     "row": 3,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "",
+     "bbox": [
+      127,
+      63,
+      187,
+      83
+     ]
+    },
+    {
+     "row": 3,
+     "col": 3,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "",
+     "bbox": [
+      187,
+      63,
+      247,
+      83
+     ]
+    },
+    {
+     "row": 3,
+     "col": 4,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "178",
+     "bbox": [
+      247,
+      63,
+      307,
+      83
+     ]
+    }
+   ],
+   "pred_shape": [
+    4,
+    5
+   ],
+   "gt": [
+    {
+     "row": 0,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Total",
+     "bbox": [
+      0,
+      0,
+      60,
+      20
+     ]
+    },
+    {
+     "row": 0,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Total",
+     "bbox": [
+      60,
+      0,
+      120,
+      20
+     ]
+    },
+    {
+     "row": 0,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "51",
+     "bbox": [
+      120,
+      0,
+      180,
+      20
+     ]
+    },
+    {
+     "row": 0,
+     "col": 3,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Wroc\u0142aw",
+     "bbox": [
+      180,
+      0,
+      240,
+      20
+     ]
+    },
+    {
+     "row": 0,
+     "col": 4,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "12.5",
+     "bbox": [
+      240,
+      0,
+      300,
+      20
+     ]
+    },
+    {
+     "row": 1,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "734",
+     "bbox": [
+      0,
+      20,
+      60,
+      40
+     ]
+    },
+    {
+     "row": 1,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "",
+     "bbox": [
+      60,
+      20,
+      120,
+      40
+     ]
+    },
+    {
+     "row": 1,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "",
+     "bbox": [
+      120,
+      20,
+      180,
+      40
+     ]
+    },
+    {
+     "row": 1,
+     "col": 3,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "12.5",
+     "bbox": [
+      180,
+      20,
+      240,
+      40
+     ]
+    },
+    {
+     "row": 1,
+     "col": 4,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Revenue 2021",
+     "bbox": [
+      240,
+      20,
+      300,
+      40
+     ]
+    },
+    {
+     "row": 2,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Total",
+     "bbox": [
+      0,
+      40,
+      60,
+      60
+     ]
+    },
+    {
+     "row": 2,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "12.5",
+     "bbox": [
+      60,
+      40,
+      120,
+      60
+     ]
+    },
+    {
+     "row": 2,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 3,
+     "text": "",
+     "bbox": [
+      120,
+      40,
+      300,
+      60
+     ]
+    },
+    {
+     "row": 3,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "6",
+     "bbox": [
+      0,
+      60,
+      60,
+      80
+     ]
+    },
+    {
+     "row": 3,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "A B",
+     "bbox": [
+      60,
+      60,
+      120,
+      80
+     ]
+    },
+    {
+     "row": 3,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "",
+     "bbox": [
+      120,
+      60,
+      180,
+      80
+     ]
+    },
+    {
+     "row": 3,
+     "col": 3,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "",
+     "bbox": [
+      180,
+      60,
+      240,
+      80
+     ]
+    },
+    {
+     "row": 3,
+     "col": 4,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "178",
+     "bbox": [
+      240,
+      60,
+      300,
+      80
+     ]
+    }
+   ],
+   "gt_shape": [
+    4,
+    5
+   ],
+   "teds": 1.0,
+   "teds_struct": 1.0,
+   "grits_top": 1.0,
+   "grits_con": 1.0,
+   "grits_loc": 0.599551648870273
+  },
+  {
+   "name": "random_18_extra_row",
+   "pred": [
+    {
+     "row": 0,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "12.5",
+     "bbox": [
+      0,
+      0,
+      60,
+      20
+     ]
+    },
+    {
+     "row": 0,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "12.5",
+     "bbox": [
+      60,
+      0,
+      120,
+      20
+     ]
+    },
+    {
+     "row": 1,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "A B",
+     "bbox": [
+      0,
+      20,
+      60,
+      40
+     ]
+    },
+    {
+     "row": 1,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Total",
+     "bbox": [
+      60,
+      20,
+      120,
+      40
+     ]
+    },
+    {
+     "row": 2,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Revenue 2021",
+     "bbox": [
+      0,
+      40,
+      60,
+      60
+     ]
+    },
+    {
+     "row": 2,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "A B",
+     "bbox": [
+      60,
+      40,
+      120,
+      60
+     ]
+    },
+    {
+     "row": 3,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "481",
+     "bbox": [
+      0,
+      60,
+      60,
+      80
+     ]
+    },
+    {
+     "row": 3,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Total",
+     "bbox": [
+      60,
+      60,
+      120,
+      80
+     ]
+    },
+    {
+     "row": 4,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "12.5",
+     "bbox": [
+      0,
+      80,
+      60,
+      100
+     ]
+    },
+    {
+     "row": 4,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Wroc\u0142aw",
+     "bbox": [
+      60,
+      80,
+      120,
+      100
+     ]
+    },
+    {
+     "row": 5,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "zz",
+     "bbox": [
+      0,
+      100,
+      60,
+      120
+     ]
+    },
+    {
+     "row": 5,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "zz",
+     "bbox": [
+      60,
+      100,
+      120,
+      120
+     ]
+    }
+   ],
+   "pred_shape": [
+    6,
+    2
+   ],
+   "gt": [
+    {
+     "row": 0,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "12.5",
+     "bbox": [
+      0,
+      0,
+      60,
+      20
+     ]
+    },
+    {
+     "row": 0,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "12.5",
+     "bbox": [
+      60,
+      0,
+      120,
+      20
+     ]
+    },
+    {
+     "row": 1,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "A B",
+     "bbox": [
+      0,
+      20,
+      60,
+      40
+     ]
+    },
+    {
+     "row": 1,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Total",
+     "bbox": [
+      60,
+      20,
+      120,
+      40
+     ]
+    },
+    {
+     "row": 2,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Revenue 2021",
+     "bbox": [
+      0,
+      40,
+      60,
+      60
+     ]
+    },
+    {
+     "row": 2,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "A B",
+     "bbox": [
+      60,
+      40,
+      120,
+      60
+     ]
+    },
+    {
+     "row": 3,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "481",
+     "bbox": [
+      0,
+      60,
+      60,
+      80
+     ]
+    },
+    {
+     "row": 3,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Total",
+     "bbox": [
+      60,
+      60,
+      120,
+      80
+     ]
+    },
+    {
+     "row": 4,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "12.5",
+     "bbox": [
+      0,
+      80,
+      60,
+      100
+     ]
+    },
+    {
+     "row": 4,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Wroc\u0142aw",
+     "bbox": [
+      60,
+      80,
+      120,
+      100
+     ]
+    }
+   ],
+   "gt_shape": [
+    5,
+    2
+   ],
+   "teds": 0.8333333333333334,
+   "teds_struct": 0.8333333333333334,
+   "grits_top": 0.9090909090909091,
+   "grits_con": 0.9090909090909091,
+   "grits_loc": 0.9090909090909091
+  },
+  {
+   "name": "random_19_split_spans",
+   "pred": [
+    {
+     "row": 0,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Total",
+     "bbox": [
+      0,
+      0,
+      60,
+      20
+     ]
+    },
+    {
+     "row": 0,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Total",
+     "bbox": [
+      60,
+      0,
+      120,
+      20
+     ]
+    },
+    {
+     "row": 0,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "A B",
+     "bbox": [
+      120,
+      0,
+      180,
+      20
+     ]
+    },
+    {
+     "row": 1,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "",
+     "bbox": [
+      120,
+      20,
+      180,
+      40
+     ]
+    },
+    {
+     "row": 0,
+     "col": 3,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Total",
+     "bbox": [
+      180,
+      0,
+      240,
+      20
+     ]
+    },
+    {
+     "row": 0,
+     "col": 4,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "",
+     "bbox": [
+      240,
+      0,
+      300,
+      20
+     ]
+    },
+    {
+     "row": 1,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "128",
+     "bbox": [
+      0,
+      20,
+      60,
+      40
+     ]
+    },
+    {
+     "row": 2,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "",
+     "bbox": [
+      0,
+      40,
+      60,
+      60
+     ]
+    },
+    {
+     "row": 1,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Wroc\u0142aw",
+     "bbox": [
+      60,
+      20,
+      120,
+      40
+     ]
+    },
+    {
+     "row": 1,
+     "col": 3,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "n/a",
+     "bbox": [
+      180,
+      20,
+      240,
+      40
+     ]
+    },
+    {
+     "row": 1,
+     "col": 4,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Revenue 2021",
+     "bbox": [
+      240,
+      20,
+      300,
+      40
+     ]
+    },
+    {
+     "row": 2,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "A B",
+     "bbox": [
+      60,
+      40,
+      120,
+      60
+     ]
+    },
+    {
+     "row": 2,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Wroc\u0142aw",
+     "bbox": [
+      120,
+      40,
+      180,
+      60
+     ]
+    },
+    {
+     "row": 2,
+     "col": 3,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "",
+     "bbox": [
+      180,
+      40,
+      240,
+      60
+     ]
+    },
+    {
+     "row": 2,
+     "col": 4,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "",
+     "bbox": [
+      240,
+      40,
+      300,
+      60
+     ]
+    },
+    {
+     "row": 3,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "376",
+     "bbox": [
+      0,
+      60,
+      60,
+      80
+     ]
+    },
+    {
+     "row": 4,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "",
+     "bbox": [
+      0,
+      80,
+      60,
+      100
+     ]
+    },
+    {
+     "row": 3,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "A B",
+     "bbox": [
+      60,
+      60,
+      120,
+      80
+     ]
+    },
+    {
+     "row": 3,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "12.5",
+     "bbox": [
+      120,
+      60,
+      180,
+      80
+     ]
+    },
+    {
+     "row": 3,
+     "col": 3,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "A B",
+     "bbox": [
+      180,
+      60,
+      240,
+      80
+     ]
+    },
+    {
+     "row": 3,
+     "col": 4,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Total",
+     "bbox": [
+      240,
+      60,
+      300,
+      80
+     ]
+    },
+    {
+     "row": 4,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "12.5",
+     "bbox": [
+      60,
+      80,
+      120,
+      100
+     ]
+    },
+    {
+     "row": 4,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "",
+     "bbox": [
+      120,
+      80,
+      180,
+      100
+     ]
+    },
+    {
+     "row": 4,
+     "col": 3,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "",
+     "bbox": [
+      180,
+      80,
+      240,
+      100
+     ]
+    },
+    {
+     "row": 4,
+     "col": 4,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Wroc\u0142aw",
+     "bbox": [
+      240,
+      80,
+      300,
+      100
+     ]
+    },
+    {
+     "row": 5,
+     "col": 4,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "",
+     "bbox": [
+      240,
+      100,
+      300,
+      120
+     ]
+    },
+    {
+     "row": 5,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Total",
+     "bbox": [
+      0,
+      100,
+      60,
+      120
+     ]
+    },
+    {
+     "row": 5,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "12.5",
+     "bbox": [
+      60,
+      100,
+      120,
+      120
+     ]
+    },
+    {
+     "row": 5,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Wroc\u0142aw",
+     "bbox": [
+      120,
+      100,
+      180,
+      120
+     ]
+    },
+    {
+     "row": 5,
+     "col": 3,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Wroc\u0142aw",
+     "bbox": [
+      180,
+      100,
+      240,
+      120
+     ]
+    }
+   ],
+   "pred_shape": [
+    6,
+    5
+   ],
+   "gt": [
+    {
+     "row": 0,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Total",
+     "bbox": [
+      0,
+      0,
+      60,
+      20
+     ]
+    },
+    {
+     "row": 0,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Total",
+     "bbox": [
+      60,
+      0,
+      120,
+      20
+     ]
+    },
+    {
+     "row": 0,
+     "col": 2,
+     "row_span": 2,
+     "col_span": 1,
+     "text": "A B",
+     "bbox": [
+      120,
+      0,
+      180,
+      40
+     ]
+    },
+    {
+     "row": 0,
+     "col": 3,
+     "row_span": 1,
+     "col_span": 2,
+     "text": "Total",
+     "bbox": [
+      180,
+      0,
+      300,
+      20
+     ]
+    },
+    {
+     "row": 1,
+     "col": 0,
+     "row_span": 2,
+     "col_span": 1,
+     "text": "128",
+     "bbox": [
+      0,
+      20,
+      60,
+      60
+     ]
+    },
+    {
+     "row": 1,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Wroc\u0142aw",
+     "bbox": [
+      60,
+      20,
+      120,
+      40
+     ]
+    },
+    {
+     "row": 1,
+     "col": 3,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "n/a",
+     "bbox": [
+      180,
+      20,
+      240,
+      40
+     ]
+    },
+    {
+     "row": 1,
+     "col": 4,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Revenue 2021",
+     "bbox": [
+      240,
+      20,
+      300,
+      40
+     ]
+    },
+    {
+     "row": 2,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "A B",
+     "bbox": [
+      60,
+      40,
+      120,
+      60
+     ]
+    },
+    {
+     "row": 2,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 3,
+     "text": "Wroc\u0142aw",
+     "bbox": [
+      120,
+      40,
+      300,
+      60
+     ]
+    },
+    {
+     "row": 3,
+     "col": 0,
+     "row_span": 2,
+     "col_span": 1,
+     "text": "376",
+     "bbox": [
+      0,
+      60,
+      60,
+      100
+     ]
+    },
+    {
+     "row": 3,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "A B",
+     "bbox": [
+      60,
+      60,
+      120,
+      80
+     ]
+    },
+    {
+     "row": 3,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "12.5",
+     "bbox": [
+      120,
+      60,
+      180,
+      80
+     ]
+    },
+    {
+     "row": 3,
+     "col": 3,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "A B",
+     "bbox": [
+      180,
+      60,
+      240,
+      80
+     ]
+    },
+    {
+     "row": 3,
+     "col": 4,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Total",
+     "bbox": [
+      240,
+      60,
+      300,
+      80
+     ]
+    },
+    {
+     "row": 4,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 3,
+     "text": "12.5",
+     "bbox": [
+      60,
+      80,
+      240,
+      100
+     ]
+    },
+    {
+     "row": 4,
+     "col": 4,
+     "row_span": 2,
+     "col_span": 1,
+     "text": "Wroc\u0142aw",
+     "bbox": [
+      240,
+      80,
+      300,
+      120
+     ]
+    },
+    {
+     "row": 5,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Total",
+     "bbox": [
+      0,
+      100,
+      60,
+      120
+     ]
+    },
+    {
+     "row": 5,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "12.5",
+     "bbox": [
+      60,
+      100,
+      120,
+      120
+     ]
+    },
+    {
+     "row": 5,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Wroc\u0142aw",
+     "bbox": [
+      120,
+      100,
+      180,
+      120
+     ]
+    },
+    {
+     "row": 5,
+     "col": 3,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Wroc\u0142aw",
+     "bbox": [
+      180,
+      100,
+      240,
+      120
+     ]
+    }
+   ],
+   "gt_shape": [
+    6,
+    5
+   ],
+   "teds": 0.5555555555555556,
+   "teds_struct": 0.5555555555555556,
+   "grits_top": 0.7000000000000001,
+   "grits_con": 0.7,
+   "grits_loc": 0.7000000000000001
+  },
+  {
+   "name": "random_20_text",
+   "pred": [
+    {
+     "row": 0,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Total",
+     "bbox": [
+      0,
+      0,
+      60,
+      20
+     ]
+    },
+    {
+     "row": 0,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "12.5",
+     "bbox": [
+      60,
+      0,
+      120,
+      20
+     ]
+    },
+    {
+     "row": 0,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Total",
+     "bbox": [
+      120,
+      0,
+      180,
+      20
+     ]
+    },
+    {
+     "row": 0,
+     "col": 3,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "12.x",
+     "bbox": [
+      180,
+      0,
+      240,
+      20
+     ]
+    },
+    {
+     "row": 1,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "12.x",
+     "bbox": [
+      0,
+      20,
+      60,
+      40
+     ]
+    },
+    {
+     "row": 1,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Revenue 2021",
+     "bbox": [
+      60,
+      20,
+      120,
+      40
+     ]
+    },
+    {
+     "row": 1,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "A x",
+     "bbox": [
+      120,
+      20,
+      180,
+      40
+     ]
+    },
+    {
+     "row": 1,
+     "col": 3,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "n/a",
+     "bbox": [
+      180,
+      20,
+      240,
+      40
+     ]
+    },
+    {
+     "row": 2,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "n/a",
+     "bbox": [
+      0,
+      40,
+      60,
+      60
+     ]
+    },
+    {
+     "row": 2,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "51x",
+     "bbox": [
+      60,
+      40,
+      120,
+      60
+     ]
+    },
+    {
+     "row": 2,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "q",
+     "bbox": [
+      120,
+      40,
+      180,
+      60
+     ]
+    },
+    {
+     "row": 2,
+     "col": 3,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "n/a",
+     "bbox": [
+      180,
+      40,
+      240,
+      60
+     ]
+    },
+    {
+     "row": 3,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "",
+     "bbox": [
+      0,
+      60,
+      60,
+      80
+     ]
+    },
+    {
+     "row": 3,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "A B",
+     "bbox": [
+      60,
+      60,
+      120,
+      80
+     ]
+    },
+    {
+     "row": 3,
+     "col": 2,
+     "row_span": 2,
+     "col_span": 2,
+     "text": "Revenue 2021",
+     "bbox": [
+      120,
+      60,
+      240,
+      100
+     ]
+    },
+    {
+     "row": 4,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Revenue 2021",
+     "bbox": [
+      0,
+      80,
+      60,
+      100
+     ]
+    },
+    {
+     "row": 4,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Wroc\u0142aw",
+     "bbox": [
+      60,
+      80,
+      120,
+      100
+     ]
+    }
+   ],
+   "pred_shape": [
+    5,
+    4
+   ],
+   "gt": [
+    {
+     "row": 0,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Total",
+     "bbox": [
+      0,
+      0,
+      60,
+      20
+     ]
+    },
+    {
+     "row": 0,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "12.5",
+     "bbox": [
+      60,
+      0,
+      120,
+      20
+     ]
+    },
+    {
+     "row": 0,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Total",
+     "bbox": [
+      120,
+      0,
+      180,
+      20
+     ]
+    },
+    {
+     "row": 0,
+     "col": 3,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "12.5",
+     "bbox": [
+      180,
+      0,
+      240,
+      20
+     ]
+    },
+    {
+     "row": 1,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "12.5",
+     "bbox": [
+      0,
+      20,
+      60,
+      40
+     ]
+    },
+    {
+     "row": 1,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Revenue 2021",
+     "bbox": [
+      60,
+      20,
+      120,
+      40
+     ]
+    },
+    {
+     "row": 1,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "A B",
+     "bbox": [
+      120,
+      20,
+      180,
+      40
+     ]
+    },
+    {
+     "row": 1,
+     "col": 3,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "n/a",
+     "bbox": [
+      180,
+      20,
+      240,
+      40
+     ]
+    },
+    {
+     "row": 2,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "n/a",
+     "bbox": [
+      0,
+      40,
+      60,
+      60
+     ]
+    },
+    {
+     "row": 2,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "517",
+     "bbox": [
+      60,
+      40,
+      120,
+      60
+     ]
+    },
+    {
+     "row": 2,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "",
+     "bbox": [
+      120,
+      40,
+      180,
+      60
+     ]
+    },
+    {
+     "row": 2,
+     "col": 3,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "n/a",
+     "bbox": [
+      180,
+      40,
+      240,
+      60
+     ]
+    },
+    {
+     "row": 3,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "",
+     "bbox": [
+      0,
+      60,
+      60,
+      80
+     ]
+    },
+    {
+     "row": 3,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "A B",
+     "bbox": [
+      60,
+      60,
+      120,
+      80
+     ]
+    },
+    {
+     "row": 3,
+     "col": 2,
+     "row_span": 2,
+     "col_span": 2,
+     "text": "Revenue 2021",
+     "bbox": [
+      120,
+      60,
+      240,
+      100
+     ]
+    },
+    {
+     "row": 4,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Revenue 2021",
+     "bbox": [
+      0,
+      80,
+      60,
+      100
+     ]
+    },
+    {
+     "row": 4,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Wroc\u0142aw",
+     "bbox": [
+      60,
+      80,
+      120,
+      100
+     ]
+    }
+   ],
+   "gt_shape": [
+    5,
+    4
+   ],
+   "teds": 0.9015151515151515,
+   "teds_struct": 1.0,
+   "grits_top": 1.0,
+   "grits_con": 0.8916666666666668,
+   "grits_loc": 1.0
+  },
+  {
+   "name": "random_21_drop_cell",
+   "pred": [
+    {
+     "row": 0,
+     "col": 0,
+     "row_span": 2,
+     "col_span": 2,
+     "text": "12.5",
+     "bbox": [
+      0,
+      0,
+      120,
+      40
+     ]
+    },
+    {
+     "row": 0,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "n/a",
+     "bbox": [
+      120,
+      0,
+      180,
+      20
+     ]
+    },
+    {
+     "row": 0,
+     "col": 3,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "922",
+     "bbox": [
+      180,
+      0,
+      240,
+      20
+     ]
+    },
+    {
+     "row": 0,
+     "col": 4,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "992",
+     "bbox": [
+      240,
+      0,
+      300,
+      20
+     ]
+    },
+    {
+     "row": 1,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "710",
+     "bbox": [
+      120,
+      20,
+      180,
+      40
+     ]
+    },
+    {
+     "row": 1,
+     "col": 3,
+     "row_span": 2,
+     "col_span": 2,
+     "text": "163",
+     "bbox": [
+      180,
+      20,
+      300,
+      60
+     ]
+    },
+    {
+     "row": 2,
+     "col": 0,
+     "row_span": 2,
+     "col_span": 2,
+     "text": "Total",
+     "bbox": [
+      0,
+      40,
+      120,
+      80
+     ]
+    },
+    {
+     "row": 2,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "",
+     "bbox": [
+      120,
+      40,
+      180,
+      60
+     ]
+    },
+    {
+     "row": 3,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "",
+     "bbox": [
+      120,
+      60,
+      180,
+      80
+     ]
+    },
+    {
+     "row": 3,
+     "col": 3,
+     "row_span": 1,
+     "col_span": 2,
+     "text": "",
+     "bbox": [
+      180,
+      60,
+      300,
+      80
+     ]
+    }
+   ],
+   "pred_shape": [
+    4,
+    5
+   ],
+   "gt": [
+    {
+     "row": 0,
+     "col": 0,
+     "row_span": 2,
+     "col_span": 2,
+     "text": "12.5",
+     "bbox": [
+      0,
+      0,
+      120,
+      40
+     ]
+    },
+    {
+     "row": 0,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "n/a",
+     "bbox": [
+      120,
+      0,
+      180,
+      20
+     ]
+    },
+    {
+     "row": 0,
+     "col": 3,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "922",
+     "bbox": [
+      180,
+      0,
+      240,
+      20
+     ]
+    },
+    {
+     "row": 0,
+     "col": 4,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "992",
+     "bbox": [
+      240,
+      0,
+      300,
+      20
+     ]
+    },
+    {
+     "row": 1,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "710",
+     "bbox": [
+      120,
+      20,
+      180,
+      40
+     ]
+    },
+    {
+     "row": 1,
+     "col": 3,
+     "row_span": 2,
+     "col_span": 2,
+     "text": "163",
+     "bbox": [
+      180,
+      20,
+      300,
+      60
+     ]
+    },
+    {
+     "row": 2,
+     "col": 0,
+     "row_span": 2,
+     "col_span": 2,
+     "text": "Total",
+     "bbox": [
+      0,
+      40,
+      120,
+      80
+     ]
+    },
+    {
+     "row": 2,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "n/a",
+     "bbox": [
+      120,
+      40,
+      180,
+      60
+     ]
+    },
+    {
+     "row": 3,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "",
+     "bbox": [
+      120,
+      60,
+      180,
+      80
+     ]
+    },
+    {
+     "row": 3,
+     "col": 3,
+     "row_span": 1,
+     "col_span": 2,
+     "text": "",
+     "bbox": [
+      180,
+      60,
+      300,
+      80
+     ]
+    }
+   ],
+   "gt_shape": [
+    4,
+    5
+   ],
+   "teds": 0.9285714285714286,
+   "teds_struct": 1.0,
+   "grits_top": 1.0,
+   "grits_con": 0.9500000000000001,
+   "grits_loc": 1.0
+  },
+  {
+   "name": "random_22_shift_bbox",
+   "pred": [
+    {
+     "row": 0,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Wroc\u0142aw",
+     "bbox": [
+      7,
+      3,
+      67,
+      23
+     ]
+    },
+    {
+     "row": 0,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Revenue 2021",
+     "bbox": [
+      67,
+      3,
+      127,
+      23
+     ]
+    },
+    {
+     "row": 0,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "n/a",
+     "bbox": [
+      127,
+      3,
+      187,
+      23
+     ]
+    },
+    {
+     "row": 0,
+     "col": 3,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Revenue 2021",
+     "bbox": [
+      187,
+      3,
+      247,
+      23
+     ]
+    },
+    {
+     "row": 1,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Total",
+     "bbox": [
+      7,
+      23,
+      67,
+      43
+     ]
+    },
+    {
+     "row": 1,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Wroc\u0142aw",
+     "bbox": [
+      67,
+      23,
+      127,
+      43
+     ]
+    },
+    {
+     "row": 1,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Total",
+     "bbox": [
+      127,
+      23,
+      187,
+      43
+     ]
+    },
+    {
+     "row": 1,
+     "col": 3,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Revenue 2021",
+     "bbox": [
+      187,
+      23,
+      247,
+      43
+     ]
+    },
+    {
+     "row": 2,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Wroc\u0142aw",
+     "bbox": [
+      7,
+      43,
+      67,
+      63
+     ]
+    },
+    {
+     "row": 2,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Total",
+     "bbox": [
+      67,
+      43,
+      127,
+      63
+     ]
+    },
+    {
+     "row": 2,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "A B",
+     "bbox": [
+      127,
+      43,
+      187,
+      63
+     ]
+    },
+    {
+     "row": 2,
+     "col": 3,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "n/a",
+     "bbox": [
+      187,
+      43,
+      247,
+      63
+     ]
+    },
+    {
+     "row": 3,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "170",
+     "bbox": [
+      7,
+      63,
+      67,
+      83
+     ]
+    },
+    {
+     "row": 3,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "12.5",
+     "bbox": [
+      67,
+      63,
+      127,
+      83
+     ]
+    },
+    {
+     "row": 3,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "A B",
+     "bbox": [
+      127,
+      63,
+      187,
+      83
+     ]
+    },
+    {
+     "row": 3,
+     "col": 3,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Total",
+     "bbox": [
+      187,
+      63,
+      247,
+      83
+     ]
+    },
+    {
+     "row": 4,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Total",
+     "bbox": [
+      7,
+      83,
+      67,
+      103
+     ]
+    },
+    {
+     "row": 4,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "",
+     "bbox": [
+      67,
+      83,
+      127,
+      103
+     ]
+    },
+    {
+     "row": 4,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "A B",
+     "bbox": [
+      127,
+      83,
+      187,
+      103
+     ]
+    },
+    {
+     "row": 4,
+     "col": 3,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Wroc\u0142aw",
+     "bbox": [
+      187,
+      83,
+      247,
+      103
+     ]
+    },
+    {
+     "row": 5,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "469",
+     "bbox": [
+      7,
+      103,
+      67,
+      123
+     ]
+    },
+    {
+     "row": 5,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "834",
+     "bbox": [
+      67,
+      103,
+      127,
+      123
+     ]
+    },
+    {
+     "row": 5,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Revenue 2021",
+     "bbox": [
+      127,
+      103,
+      187,
+      123
+     ]
+    },
+    {
+     "row": 5,
+     "col": 3,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "12.5",
+     "bbox": [
+      187,
+      103,
+      247,
+      123
+     ]
+    }
+   ],
+   "pred_shape": [
+    6,
+    4
+   ],
+   "gt": [
+    {
+     "row": 0,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Wroc\u0142aw",
+     "bbox": [
+      0,
+      0,
+      60,
+      20
+     ]
+    },
+    {
+     "row": 0,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Revenue 2021",
+     "bbox": [
+      60,
+      0,
+      120,
+      20
+     ]
+    },
+    {
+     "row": 0,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "n/a",
+     "bbox": [
+      120,
+      0,
+      180,
+      20
+     ]
+    },
+    {
+     "row": 0,
+     "col": 3,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Revenue 2021",
+     "bbox": [
+      180,
+      0,
+      240,
+      20
+     ]
+    },
+    {
+     "row": 1,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Total",
+     "bbox": [
+      0,
+      20,
+      60,
+      40
+     ]
+    },
+    {
+     "row": 1,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Wroc\u0142aw",
+     "bbox": [
+      60,
+      20,
+      120,
+      40
+     ]
+    },
+    {
+     "row": 1,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Total",
+     "bbox": [
+      120,
+      20,
+      180,
+      40
+     ]
+    },
+    {
+     "row": 1,
+     "col": 3,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Revenue 2021",
+     "bbox": [
+      180,
+      20,
+      240,
+      40
+     ]
+    },
+    {
+     "row": 2,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Wroc\u0142aw",
+     "bbox": [
+      0,
+      40,
+      60,
+      60
+     ]
+    },
+    {
+     "row": 2,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Total",
+     "bbox": [
+      60,
+      40,
+      120,
+      60
+     ]
+    },
+    {
+     "row": 2,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "A B",
+     "bbox": [
+      120,
+      40,
+      180,
+      60
+     ]
+    },
+    {
+     "row": 2,
+     "col": 3,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "n/a",
+     "bbox": [
+      180,
+      40,
+      240,
+      60
+     ]
+    },
+    {
+     "row": 3,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "170",
+     "bbox": [
+      0,
+      60,
+      60,
+      80
+     ]
+    },
+    {
+     "row": 3,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "12.5",
+     "bbox": [
+      60,
+      60,
+      120,
+      80
+     ]
+    },
+    {
+     "row": 3,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "A B",
+     "bbox": [
+      120,
+      60,
+      180,
+      80
+     ]
+    },
+    {
+     "row": 3,
+     "col": 3,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Total",
+     "bbox": [
+      180,
+      60,
+      240,
+      80
+     ]
+    },
+    {
+     "row": 4,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Total",
+     "bbox": [
+      0,
+      80,
+      60,
+      100
+     ]
+    },
+    {
+     "row": 4,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "",
+     "bbox": [
+      60,
+      80,
+      120,
+      100
+     ]
+    },
+    {
+     "row": 4,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "A B",
+     "bbox": [
+      120,
+      80,
+      180,
+      100
+     ]
+    },
+    {
+     "row": 4,
+     "col": 3,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Wroc\u0142aw",
+     "bbox": [
+      180,
+      80,
+      240,
+      100
+     ]
+    },
+    {
+     "row": 5,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "469",
+     "bbox": [
+      0,
+      100,
+      60,
+      120
+     ]
+    },
+    {
+     "row": 5,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "834",
+     "bbox": [
+      60,
+      100,
+      120,
+      120
+     ]
+    },
+    {
+     "row": 5,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Revenue 2021",
+     "bbox": [
+      120,
+      100,
+      180,
+      120
+     ]
+    },
+    {
+     "row": 5,
+     "col": 3,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "12.5",
+     "bbox": [
+      180,
+      100,
+      240,
+      120
+     ]
+    }
+   ],
+   "gt_shape": [
+    6,
+    4
+   ],
+   "teds": 1.0,
+   "teds_struct": 1.0,
+   "grits_top": 1.0,
+   "grits_con": 1.0,
+   "grits_loc": 0.5846852693056453
+  },
+  {
+   "name": "random_23_extra_row",
+   "pred": [
+    {
+     "row": 0,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Wroc\u0142aw",
+     "bbox": [
+      0,
+      0,
+      60,
+      20
+     ]
+    },
+    {
+     "row": 0,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Wroc\u0142aw",
+     "bbox": [
+      60,
+      0,
+      120,
+      20
+     ]
+    },
+    {
+     "row": 0,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Revenue 2021",
+     "bbox": [
+      120,
+      0,
+      180,
+      20
+     ]
+    },
+    {
+     "row": 1,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Wroc\u0142aw",
+     "bbox": [
+      0,
+      20,
+      60,
+      40
+     ]
+    },
+    {
+     "row": 1,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "12.5",
+     "bbox": [
+      60,
+      20,
+      120,
+      40
+     ]
+    },
+    {
+     "row": 1,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "n/a",
+     "bbox": [
+      120,
+      20,
+      180,
+      40
+     ]
+    },
+    {
+     "row": 2,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Revenue 2021",
+     "bbox": [
+      0,
+      40,
+      60,
+      60
+     ]
+    },
+    {
+     "row": 2,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "12.5",
+     "bbox": [
+      60,
+      40,
+      120,
+      60
+     ]
+    },
+    {
+     "row": 2,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Wroc\u0142aw",
+     "bbox": [
+      120,
+      40,
+      180,
+      60
+     ]
+    },
+    {
+     "row": 3,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "zz",
+     "bbox": [
+      0,
+      60,
+      60,
+      80
+     ]
+    },
+    {
+     "row": 3,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "zz",
+     "bbox": [
+      60,
+      60,
+      120,
+      80
+     ]
+    },
+    {
+     "row": 3,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "zz",
+     "bbox": [
+      120,
+      60,
+      180,
+      80
+     ]
+    }
+   ],
+   "pred_shape": [
+    4,
+    3
+   ],
+   "gt": [
+    {
+     "row": 0,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Wroc\u0142aw",
+     "bbox": [
+      0,
+      0,
+      60,
+      20
+     ]
+    },
+    {
+     "row": 0,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Wroc\u0142aw",
+     "bbox": [
+      60,
+      0,
+      120,
+      20
+     ]
+    },
+    {
+     "row": 0,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Revenue 2021",
+     "bbox": [
+      120,
+      0,
+      180,
+      20
+     ]
+    },
+    {
+     "row": 1,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Wroc\u0142aw",
+     "bbox": [
+      0,
+      20,
+      60,
+      40
+     ]
+    },
+    {
+     "row": 1,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "12.5",
+     "bbox": [
+      60,
+      20,
+      120,
+      40
+     ]
+    },
+    {
+     "row": 1,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "n/a",
+     "bbox": [
+      120,
+      20,
+      180,
+      40
+     ]
+    },
+    {
+     "row": 2,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Revenue 2021",
+     "bbox": [
+      0,
+      40,
+      60,
+      60
+     ]
+    },
+    {
+     "row": 2,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "12.5",
+     "bbox": [
+      60,
+      40,
+      120,
+      60
+     ]
+    },
+    {
+     "row": 2,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Wroc\u0142aw",
+     "bbox": [
+      120,
+      40,
+      180,
+      60
+     ]
+    }
+   ],
+   "gt_shape": [
+    3,
+    3
+   ],
+   "teds": 0.75,
+   "teds_struct": 0.75,
+   "grits_top": 0.8571428571428571,
+   "grits_con": 0.8571428571428571,
+   "grits_loc": 0.8571428571428571
+  }
+ ]
+}

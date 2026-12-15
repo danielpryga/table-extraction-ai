@@ -30,14 +30,14 @@ torch 2.15, transformers 5.27. Test documents come from seed range 2200-2399, di
 | Task | Result |
 |---|---|
 | Table detection (30 docs, IoU 0.5) | Table Transformer: P 1.00 / R 1.00, mAP@.5:.95 0.856, median 0.37 s per page. Classical OpenCV: P 1.00 / R 0.33 (finds only fully ruled tables), 0.05 s |
-| Structure (30 docs, native text) | TEDS 0.870, GriTS-Top 0.893, GriTS-Con 0.899, cell accuracy 0.711, exact-table 0.433 |
-| Structure by borders | TEDS 0.935 (full), 0.848 (horizontal), 0.825 (none); cell accuracy 0.874 / 0.756 / 0.503 |
+| Structure (30 docs, native text) | TEDS 0.863, GriTS-Top 0.917, GriTS-Con 0.905, cell accuracy 0.711, exact-table 0.433 |
+| Structure by borders | TEDS 0.930 (full), 0.841 (horizontal), 0.817 (none); cell accuracy 0.874 / 0.756 / 0.503 |
 | OCR (8 scanned docs, oracle structure) | PaddleOCR: CER 0.010, cell exact match 0.923, ~13 s per document on CPU. Tesseract: **not measured** (binary absent on the benchmark machine) |
 | Preprocessing (8 rotated, noisy scans) | cell exact match 0.559 without preprocessing vs 0.739 with deskew; CER 0.417 vs 0.211 |
 
-TEDS and GriTS are **re-implementations** (`ml/evaluation/metrics.py`, tested against hand-computed
-values); they may differ slightly from the reference implementations, so do not compare them
-directly with published leaderboards. The sample sizes are small (8 to 30 documents): treat differences of a few points as noise.
+TEDS and GriTS (`ml/evaluation/metrics.py`) are checked against the original reference code on 29
+reference-computed cases (`ml/tests/test_metrics_reference.py`, agreement to 1e-9); remaining
+differences are listed in [docs/development/METRICS.md](docs/development/METRICS.md). The sample sizes are small (8 to 30 documents): treat differences of a few points as noise.
 
 ## Limitations and failure modes (observed)
 

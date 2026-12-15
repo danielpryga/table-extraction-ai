@@ -23,16 +23,16 @@ Recall by border style:
 
 ## Structure recognition (30 documents; native PDF text (isolates structure from OCR))
 
-Model: `microsoft/table-transformer-structure-recognition-v1.1-all`. Median latency 0.624 s per page.
+Model: `microsoft/table-transformer-structure-recognition-v1.1-all`. Median latency 0.570 s per page.
 
 | Slice | n | TEDS | GriTS-Top | GriTS-Con | GriTS-Loc | Cell acc. | Exact table | Shape ok | Header rows ok |
 |---|---|---|---|---|---|---|---|---|---|
-| all | 30 | 0.870 | 0.893 | 0.899 | 0.738 | 0.711 | 0.433 | 0.633 | 0.800 |
-| border: full | 10 | 0.935 | 0.958 | 0.948 | 0.804 | 0.874 | 0.700 | 0.800 | 1.000 |
-| border: horizontal | 10 | 0.848 | 0.849 | 0.876 | 0.718 | 0.756 | 0.400 | 0.700 | 0.900 |
-| border: none | 10 | 0.825 | 0.873 | 0.873 | 0.692 | 0.503 | 0.200 | 0.400 | 0.500 |
-| with spans | 18 | 0.879 | 0.878 | 0.909 | 0.740 | 0.706 | 0.389 | 0.722 | 0.722 |
-| without spans | 12 | 0.856 | 0.917 | 0.884 | 0.736 | 0.719 | 0.500 | 0.500 | 0.917 |
+| all | 30 | 0.863 | 0.917 | 0.905 | 0.735 | 0.711 | 0.433 | 0.633 | 0.800 |
+| border: full | 10 | 0.930 | 0.962 | 0.949 | 0.803 | 0.874 | 0.700 | 0.800 | 1.000 |
+| border: horizontal | 10 | 0.841 | 0.894 | 0.884 | 0.715 | 0.756 | 0.400 | 0.700 | 0.900 |
+| border: none | 10 | 0.817 | 0.894 | 0.882 | 0.689 | 0.503 | 0.200 | 0.400 | 0.500 |
+| with spans | 18 | 0.874 | 0.916 | 0.916 | 0.736 | 0.706 | 0.389 | 0.722 | 0.722 |
+| without spans | 12 | 0.846 | 0.917 | 0.889 | 0.734 | 0.719 | 0.500 | 0.500 | 0.917 |
 
 ## OCR engines (8 documents; scanned, 150 dpi, blur 0.5, noise std 5, JPEG q75, oracle detection+structure)
 

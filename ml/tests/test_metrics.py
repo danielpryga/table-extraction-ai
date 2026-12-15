@@ -83,15 +83,16 @@ def test_map_penalises_loose_boxes_at_high_iou():
 def test_teds_identical_and_different():
     assert M.teds(GT, 2, GT, 2) == 1.0
     wrong_text = [c(0, 0, "A"), c(0, 1, "B"), c(1, 0, "1"), c(1, 1, "9")]
-    # 7 nodes (table, 2 tr, 4 td); one td fully different => cost 1 => 1 - 1/7
-    assert M.teds(wrong_text, 2, GT, 2) == pytest.approx(1 - 1 / 7)
+    # 6 counted nodes (2 tr, 4 td; the table root is not counted, as in the reference);
+    # one td fully different => cost 1 => 1 - 1/6
+    assert M.teds(wrong_text, 2, GT, 2) == pytest.approx(1 - 1 / 6)
     assert M.teds([], 0, [], 0) == 1.0
 
 
 def test_teds_detects_missing_row_and_wrong_span():
     missing = GT[:2]
-    # prediction lacks a tr and its 2 tds: 3 deletions out of max(7, 4) nodes
-    assert M.teds(missing, 1, GT, 2) == pytest.approx(1 - 3 / 7)
+    # prediction lacks a tr and its 2 tds: 3 deletions out of max(6, 3) nodes
+    assert M.teds(missing, 1, GT, 2) == pytest.approx(1 - 3 / 6)
     merged = [c(0, 0, "AB", cs=2), c(1, 0, "1"), c(1, 1, "2")]
     assert M.teds(merged, 2, GT, 2) < 1.0
 
@@ -116,7 +117,9 @@ def test_grits_con_one_wrong_cell_of_four():
 def test_grits_top_detects_merge():
     merged = [c(0, 0, "A", cs=2), c(1, 0, "1"), c(1, 1, "2")]
     s = M.grits_top(merged, (2, 2), GT, (2, 2))
-    assert s == pytest.approx(0.5), "only the bottom row's two positions have matching topology"
+    # reference GriTS_Top is a soft score: IoU over the enclosing rectangle of relative-span
+    # boxes gives 0.5 for each of the two top-row positions, 1 for the bottom row.
+    assert s == pytest.approx(0.75)
 
 
 def test_grits_handles_extra_row_by_alignment():
@@ -135,8 +138,9 @@ def test_grits_loc_penalises_shifted_boxes():
 
 
 def test_grits_empty_tables():
-    assert M.grits([], [], lambda a, b: 1.0) == (1.0, 1.0, 1.0)
-    assert M.grits([], [[1]], lambda a, b: 1.0) == (0.0, 0.0, 0.0)
+    assert M.grits_top([], (0, 0), [], (0, 0)) == 1.0
+    assert M.grits_con([], (0, 0), GT, (2, 2)) == 0.0
+    assert M.grits_loc(GT, (2, 2), [], (0, 0)) == 0.0
 
 
 def test_cell_accuracy_and_exact_match():

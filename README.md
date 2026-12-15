@@ -67,13 +67,13 @@ Ryzen 7 5700G, 2026-12-15, 30 test documents for detection/structure, 8 for OCR/
 |---|---|
 | Detection, Table Transformer | P 1.00, R 1.00, mAP@.5:.95 0.856, 0.37 s/page |
 | Detection, classical OpenCV | P 1.00, **R 0.33** (only fully ruled tables), 0.05 s/page |
-| Structure (native text) | TEDS 0.870, GriTS-Top 0.893, GriTS-Con 0.899, cell accuracy 0.711 |
-| Structure by borders (TEDS) | full 0.935, horizontal 0.848, none 0.825 (cell accuracy 0.874 / 0.756 / 0.503) |
+| Structure (native text) | TEDS 0.863, GriTS-Top 0.917, GriTS-Con 0.905, cell accuracy 0.711 |
+| Structure by borders (TEDS) | full 0.930, horizontal 0.841, none 0.817 (cell accuracy 0.874 / 0.756 / 0.503) |
 | OCR, PaddleOCR (scans) | CER 0.010, cell exact match 0.923, ~13 s/document |
 | OCR, Tesseract | **not measured**: binary not installed on the benchmark machine |
 | Preprocessing (rotated noisy scans) | cell exact match 0.559 raw to 0.739 with deskew |
 
-TEDS and GriTS are own re-implementations (tested against hand-computed values) and may differ slightly from reference code.
+TEDS and GriTS match the original reference implementations on 29 reference-computed cases (see [metric verification](docs/development/METRICS.md)); the numbers above were produced after that port.
 Details, caveats and failure modes: [MODEL_CARD.md](MODEL_CARD.md), [DATASET_CARD.md](DATASET_CARD.md).
 
 ## Quality checks (what was actually run)

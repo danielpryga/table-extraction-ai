@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
+from difflib import SequenceMatcher
 
 import numpy as np
 
@@ -164,7 +165,7 @@ def table_tree(cells: list[dict], n_rows: int) -> _Node:
         rows[c["row"]].append(c)
     trs = [
         _Node("tr", children=[
-            _Node("td", (c["row_span"], c["col_span"]), norm_text(c["text"])) for c in sorted(r, key=lambda c: c["col"])
+            _Node("td", (c["row_span"], c["col_span"]), " ".join(str(c["text"]).split())) for c in sorted(r, key=lambda c: c["col"])
         ])
         for r in rows
     ]  # fmt: skip
@@ -177,7 +178,9 @@ def _rename_cost(a: _Node, b: _Node) -> float:
     if a.tag == "td":
         if a.attrs != b.attrs:
             return 1.0
-        return 1.0 - text_similarity(a.text, b.text) if (a.text or b.text) else 0.0
+        if not (a.text or b.text):
+            return 0.0
+        return levenshtein(a.text, b.text) / max(len(a.text), len(b.text))
     return 0.0
 
 
@@ -229,119 +232,201 @@ def _tree_edit_distance(t1: _Node, t2: _Node) -> float:
 
 
 def teds(pred_cells: list[dict], pred_rows: int, gt_cells: list[dict], gt_rows: int) -> float:
-    """TEDS = 1 - TED / max(|T_pred|, |T_gt|). 1.0 means identical structure and content."""
+    """TEDS = 1 - TED / max(n_pred, n_gt), following the PubTabNet reference implementation.
+
+    Node counts exclude the ``table`` root (the reference counts ``.//*`` of the table element);
+    cell rename cost is the Levenshtein distance normalised by the longer text, 1 on tag or
+    rowspan/colspan mismatch. Unlike the reference (which returns 0 when neither side parses to a
+    table) two empty tables are scored 1.0. Verified against the reference in
+    ml/tests/test_metrics_reference.py.
+    """
     if not pred_cells and not gt_cells:
         return 1.0
     a, b = table_tree(pred_cells, pred_rows), table_tree(gt_cells, gt_rows)
-    return 1.0 - _tree_edit_distance(a, b) / max(a.size(), b.size())
+    n_nodes = max(a.size(), b.size()) - 1
+    return 1.0 - _tree_edit_distance(a, b) / n_nodes
 
 
 # ------------------------------------------------------------------------ GriTS ------------
+#
+# Faithful port of the factored 2D-MSS algorithm of the reference implementation
+# (microsoft/table-transformer, src/grits.py, MIT licence, Copyright (C) 2021 Microsoft
+# Corporation; verified against commit 16d124f6). Differences from the reference are limited to
+# (1) a pure-numpy rectangle IoU instead of PyMuPDF's ``fitz.Rect`` and (2) input grids being
+# built from this project's cell dicts. ``scripts/generate_metric_fixtures.py`` regenerates the
+# reference-computed fixtures that ml/tests/test_metrics_reference.py checks against.
 
 
-def _align_1d(sim: np.ndarray) -> tuple[float, list[tuple[int, int]]]:
-    """Order-preserving alignment maximising total similarity; gaps score 0 (Needleman-Wunsch)."""
-    m, n = sim.shape
-    dp = np.zeros((m + 1, n + 1))
-    for i in range(1, m + 1):
-        for j in range(1, n + 1):
-            dp[i, j] = max(dp[i - 1, j], dp[i, j - 1], dp[i - 1, j - 1] + sim[i - 1, j - 1])
-    pairs, i, j = [], m, n
-    while i > 0 and j > 0:
-        if dp[i, j] == dp[i - 1, j]:
+def compute_fscore(num_tp: float, num_true: float, num_pos: float) -> tuple[float, float, float]:
+    """(f-score, precision, recall); precision is 1 without predictions, recall 1 without truth."""
+    precision = num_tp / num_pos if num_pos > 0 else 1.0
+    recall = num_tp / num_true if num_true > 0 else 1.0
+    f = 2 * precision * recall / (precision + recall) if precision + recall > 0 else 0.0
+    return f, precision, recall
+
+
+def _traceback(pointers: np.ndarray) -> tuple[list[int], list[int]]:
+    i, j = pointers.shape[0] - 1, pointers.shape[1] - 1
+    a: list[int] = []
+    b: list[int] = []
+    while not (i == 0 and j == 0):
+        if pointers[i, j] == -1:
             i -= 1
-        elif dp[i, j] == dp[i, j - 1]:
+        elif pointers[i, j] == 1:
             j -= 1
         else:
-            pairs.append((i - 1, j - 1))
-            i, j = i - 1, j - 1
-    return float(dp[m, n]), pairs[::-1]
+            i -= 1
+            j -= 1
+            a.append(i)
+            b.append(j)
+    return a[::-1], b[::-1]
 
 
-def grits(
-    pred: list[list], gt: list[list], sim: Callable[[object, object], float], iters: int = 4
-) -> tuple[float, float, float]:
-    """GriTS on two matrices of arbitrary cell objects. Returns (precision, recall, f1).
+def _dp(n1: int, n2: int) -> tuple[np.ndarray, np.ndarray]:
+    scores = np.zeros((n1 + 1, n2 + 1))
+    pointers = np.zeros((n1 + 1, n2 + 1))
+    pointers[1:, 0] = -1
+    pointers[0, 1:] = 1
+    return scores, pointers
 
-    The 2-D most-similar-subtable problem is solved by alternating exact 1-D alignments of rows
-    (columns fixed) and columns (rows fixed), as in the factored heuristic of the original paper.
+
+def _align_1d(seq1, seq2, reward, return_alignment=False):
+    scores, pointers = _dp(len(seq1), len(seq2))
+    for i in range(1, len(seq1) + 1):
+        for j in range(1, len(seq2) + 1):
+            diag = scores[i - 1, j - 1] + reward[seq1[i - 1] + seq2[j - 1]]
+            skip2, skip1 = scores[i, j - 1], scores[i - 1, j]
+            best = max(diag, skip1, skip2)
+            scores[i, j] = best
+            pointers[i, j] = 0 if diag == best else (-1 if skip1 == best else 1)
+    if not return_alignment:
+        return scores[-1, -1]
+    a, b = _traceback(pointers)
+    return a, b, scores[-1, -1]
+
+
+def _align_2d_outer(true_shape, pred_shape, reward):
+    scores, pointers = _dp(true_shape[0], pred_shape[0])
+    for i in range(1, true_shape[0] + 1):
+        for j in range(1, pred_shape[0] + 1):
+            r = _align_1d(
+                [(i - 1, c) for c in range(true_shape[1])],
+                [(j - 1, c) for c in range(pred_shape[1])],
+                reward,
+            )
+            diag = scores[i - 1, j - 1] + r
+            same_row, same_col = scores[i, j - 1], scores[i - 1, j]
+            best = max(diag, same_col, same_row)
+            scores[i, j] = best
+            pointers[i, j] = 0 if diag == best else (-1 if same_col == best else 1)
+    a, b = _traceback(pointers)
+    return a, b, scores[-1, -1]
+
+
+def factored_2dmss(true_grid, pred_grid, reward_function) -> tuple[float, float, float, float]:
+    """Factored 2D most-similar-substructures. Returns (f1, precision, recall, upper_bound).
+
+    Rows and columns are aligned independently (a polynomial heuristic for an NP-hard problem);
+    the score is the summed reward over the cross product of aligned rows and columns.
     """
-    if not pred or not gt or not pred[0] or not gt[0]:
-        return (
-            (1.0, 1.0, 1.0)
-            if (not pred or not pred[0]) and (not gt or not gt[0])
-            else (0.0, 0.0, 0.0)
-        )
-    m, n, p, q = len(pred), len(pred[0]), len(gt), len(gt[0])
-    cell = np.array(
-        [
-            [[[sim(pred[i][j], gt[k][c]) for c in range(q)] for k in range(p)] for j in range(n)]
-            for i in range(m)
-        ]
+    n_true = len(true_grid) * len(true_grid[0])
+    n_pos = len(pred_grid) * len(pred_grid[0])
+    reward: dict[tuple[int, int, int, int], float] = {}
+    reward_t: dict[tuple[int, int, int, int], float] = {}
+    for tr, row_t in enumerate(true_grid):
+        for tc, cell_t in enumerate(row_t):
+            for pr, row_p in enumerate(pred_grid):
+                for pc, cell_p in enumerate(row_p):
+                    r = reward_function(cell_t, cell_p)
+                    reward[(tr, tc, pr, pc)] = r
+                    reward_t[(tc, tr, pc, pr)] = r
+    t_shape = (len(true_grid), len(true_grid[0]))
+    p_shape = (len(pred_grid), len(pred_grid[0]))
+    t_rows, p_rows, row_score = _align_2d_outer(t_shape, p_shape, reward)
+    t_cols, p_cols, col_score = _align_2d_outer(t_shape[::-1], p_shape[::-1], reward_t)
+    upper, _, _ = compute_fscore(min(row_score, col_score), n_pos, n_true)
+    total = sum(
+        reward[(tr, tc, pr, pc)]
+        for tr, pr in zip(t_rows, p_rows, strict=True)
+        for tc, pc in zip(t_cols, p_cols, strict=True)
     )
-    col_pairs = [(j, j) for j in range(min(n, q))]
-    best = 0.0
-    for _ in range(iters):
-        row_sim = np.zeros((m, p))
-        for j, c in col_pairs:
-            row_sim += cell[:, j, :, c]
-        _, row_pairs = _align_1d(row_sim)
-        col_sim = np.zeros((n, q))
-        for i, k in row_pairs:
-            col_sim += cell[i, :, k, :]
-        total, col_pairs_new = _align_1d(col_sim)
-        if total <= best + 1e-12 and col_pairs_new == col_pairs:
-            best = max(best, total)
-            break
-        best, col_pairs = max(best, total), col_pairs_new
-    prec, rec = best / (m * n), best / (p * q)
-    return prec, rec, (2 * best / (m * n + p * q))
+    f, p, r = compute_fscore(total, n_true, n_pos)
+    return f, p, r, upper
 
 
-def _dense(
-    cells: list[dict], n_rows: int, n_cols: int, field: Callable[[dict], object]
-) -> list[list]:
-    """Dense grid where every covered position holds the anchor cell's attribute (GriTS convention)."""
-    g: list[list] = [[None] * n_cols for _ in range(n_rows)]
+def lcs_similarity(a: str, b: str) -> float:
+    """Reference GriTS_Con reward: 2*|LCS| / (|a| + |b|) with difflib's matching blocks."""
+    if not a and not b:
+        return 1.0
+    blocks = SequenceMatcher(None, a, b).get_matching_blocks()
+    return 2 * sum(blk.size for blk in blocks) / (len(a) + len(b))
+
+
+def _rect_iou(a, b) -> float:
+    """IoU of two (x0, y0, x1, y1) boxes; 0 when either is missing or the union is empty."""
+    if a is None or b is None:
+        return 0.0
+    iw = min(a[2], b[2]) - max(a[0], b[0])
+    ih = min(a[3], b[3]) - max(a[1], b[1])
+    inter = max(iw, 0.0) * max(ih, 0.0)
+    union = (max(a[2], b[2]) - min(a[0], b[0])) * (
+        max(a[3], b[3]) - min(a[1], b[1])
+    )  # reference uses the enclosing rectangle, not area(a)+area(b)-inter
+    return inter / union if union > 0 else 0.0
+
+
+def _grid(cells: list[dict], shape: tuple[int, int], value: Callable[[dict, int, int], object]):
+    g: list[list] = [[None] * shape[1] for _ in range(shape[0])]
     for c in cells:
-        for r in range(c["row"], min(c["row"] + c["row_span"], n_rows)):
-            for k in range(c["col"], min(c["col"] + c["col_span"], n_cols)):
-                g[r][k] = field(c)
+        for r in range(c["row"], min(c["row"] + c["row_span"], shape[0])):
+            for k in range(c["col"], min(c["col"] + c["col_span"], shape[1])):
+                g[r][k] = value(c, r, k)
     return g
 
 
+def _score(pred_grid, gt_grid, reward) -> float:
+    empty_p = not pred_grid or not pred_grid[0]
+    empty_g = not gt_grid or not gt_grid[0]
+    if empty_p or empty_g:
+        return 1.0 if empty_p and empty_g else 0.0
+    return factored_2dmss(gt_grid, pred_grid, reward)[0]
+
+
+def _relspan(c: dict, r: int, k: int):
+    return (c["col"] - k, c["row"] - r, c["col"] + c["col_span"] - k, c["row"] + c["row_span"] - r)
+
+
 def grits_top(pred_cells, pred_shape, gt_cells, gt_shape) -> float:
-    """Topology: each position holds (row_span, col_span, offset inside the span)."""
+    """Topology: IoU of relative-span boxes (size/location of the owning cell) per grid position."""
+    return _score(
+        _grid(pred_cells, pred_shape, _relspan), _grid(gt_cells, gt_shape, _relspan), _rect_iou
+    )
 
-    def topo(cells, shape):
-        g: list[list] = [[None] * shape[1] for _ in range(shape[0])]
-        for c in cells:
-            for r in range(c["row"], min(c["row"] + c["row_span"], shape[0])):
-                for k in range(c["col"], min(c["col"] + c["col_span"], shape[1])):
-                    g[r][k] = (c["row_span"], c["col_span"], r - c["row"], k - c["col"])
-        return g
 
-    return grits(
-        topo(pred_cells, pred_shape), topo(gt_cells, gt_shape), lambda a, b: float(a == b)
-    )[2]
+def _text(c: dict, _r: int, _k: int) -> str:
+    return " ".join(str(c["text"]).split())
 
 
 def grits_con(pred_cells, pred_shape, gt_cells, gt_shape) -> float:
-    """Content: text similarity (normalised edit distance) at aligned positions."""
-    a = _dense(pred_cells, pred_shape[0], pred_shape[1], lambda c: c["text"])
-    b = _dense(gt_cells, gt_shape[0], gt_shape[1], lambda c: c["text"])
-    return grits(a, b, lambda x, y: text_similarity(str(x or ""), str(y or "")))[2]
+    """Content: LCS similarity of cell text (whitespace-collapsed) at aligned positions."""
+    return _score(
+        _grid(pred_cells, pred_shape, _text), _grid(gt_cells, gt_shape, _text), _text_reward
+    )
+
+
+def _text_reward(a, b) -> float:
+    if a is None or b is None:  # position covered by no cell (malformed table): no credit
+        return 0.0
+    return lcs_similarity(a, b)
+
+
+def _bbox(c: dict, _r: int, _k: int):
+    return tuple(float(v) for v in c["bbox"]) if c.get("bbox") is not None else None
 
 
 def grits_loc(pred_cells, pred_shape, gt_cells, gt_shape) -> float:
     """Location: IoU of cell bounding boxes at aligned positions."""
-    a = _dense(pred_cells, pred_shape[0], pred_shape[1], lambda c: c["bbox"])
-    b = _dense(gt_cells, gt_shape[0], gt_shape[1], lambda c: c["bbox"])
-
-    def iou(x, y):
-        return 0.0 if x is None or y is None else BBox.from_any(x).iou(BBox.from_any(y))
-
-    return grits(a, b, iou)[2]
+    return _score(_grid(pred_cells, pred_shape, _bbox), _grid(gt_cells, gt_shape, _bbox), _rect_iou)
 
 
 # ------------------------------------------------------------------------ cell-level -------
