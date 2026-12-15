@@ -22,7 +22,12 @@ from app.services.storage import Storage
 log = logging.getLogger(__name__)
 
 #: Errors a retry cannot fix; the job fails immediately with a stable code.
-PERMANENT_ERRORS = ("DocumentError", "UnsupportedDocumentError", "OCRUnavailableError", "ValueError")
+PERMANENT_ERRORS = (
+    "DocumentError",
+    "UnsupportedDocumentError",
+    "OCRUnavailableError",
+    "ValueError",
+)
 
 
 def _now() -> datetime:
@@ -81,13 +86,21 @@ def run_job(job_id: str, storage: Storage | None = None) -> str:
             except Exception as exc:
                 session.rollback()
                 last_exc = exc
-                log.warning("job attempt failed", extra={"job_id": job_id, "attempt": attempt, "error": str(exc)})
+                log.warning(
+                    "job attempt failed",
+                    extra={"job_id": job_id, "attempt": attempt, "error": str(exc)},
+                )
                 _clear_results(session, job, storage)
                 if is_permanent(exc) or attempt == max_attempts:
                     _set(session, job, status="failed", error=str(exc)[:2000], error_code=error_code_for(exc),
                          message="Failed", finished_at=_now(), duration_s=time.perf_counter() - t0)  # fmt: skip
                     return "failed"
-                _set(session, job, status="queued", message=f"Retrying after error (attempt {attempt})")
+                _set(
+                    session,
+                    job,
+                    status="queued",
+                    message=f"Retrying after error (attempt {attempt})",
+                )
                 time.sleep(min(2**attempt, 10) if settings.env != "test" else 0)
                 continue
             _set(session, job, status="succeeded", progress=1.0, message="Done", finished_at=_now(),
@@ -144,7 +157,13 @@ def _execute(session: Session, job: m.ProcessingJob, storage: Storage) -> None:
         session.add(page)
         session.flush()
         session.add_all(
-            m.OcrResult(page_id=page.id, text=w.text, bbox=w.bbox.to_list(), confidence=w.confidence, source=w.source)
+            m.OcrResult(
+                page_id=page.id,
+                text=w.text,
+                bbox=w.bbox.to_list(),
+                confidence=w.confidence,
+                source=w.source,
+            )
             for w in pr.words
         )
         for t in pr.tables:

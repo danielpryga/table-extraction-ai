@@ -37,25 +37,88 @@ def render(d: dict) -> str:
     ]
     if "detection" in x:
         det = x["detection"]
-        L += [f"## Table detection (IoU >= {det['iou_threshold']}, {det['n_documents']} documents)", ""]
-        L.append(table(
-            ["Method", "P", "R", "F1", "mean IoU", "AP@0.5", "mAP@.5:.95", "median latency (s)", "p95 (s)"],
-            [[n, f(m["precision"]), f(m["recall"]), f(m["f1"]), f(m["mean_iou"]), f(m["ap50"]), f(m["map_50_95"]),
-              f(m["latency"]["median_s"]), f(m["latency"]["p95_s"])] for n, m in det["methods"].items()]))
+        L += [
+            f"## Table detection (IoU >= {det['iou_threshold']}, {det['n_documents']} documents)",
+            "",
+        ]
+        L.append(
+            table(
+                [
+                    "Method",
+                    "P",
+                    "R",
+                    "F1",
+                    "mean IoU",
+                    "AP@0.5",
+                    "mAP@.5:.95",
+                    "median latency (s)",
+                    "p95 (s)",
+                ],
+                [
+                    [
+                        n,
+                        f(m["precision"]),
+                        f(m["recall"]),
+                        f(m["f1"]),
+                        f(m["mean_iou"]),
+                        f(m["ap50"]),
+                        f(m["map_50_95"]),
+                        f(m["latency"]["median_s"]),
+                        f(m["latency"]["p95_s"]),
+                    ]
+                    for n, m in det["methods"].items()
+                ],
+            )
+        )
         L += ["", "Recall by border style:", ""]
         styles = ["full", "horizontal", "none"]
-        L.append(table(["Method", *styles], [[n, *[f(m["by_border_style"].get(s, {}).get("recall")) for s in styles]]
-                                             for n, m in det["methods"].items()]))
+        L.append(
+            table(
+                ["Method", *styles],
+                [
+                    [n, *[f(m["by_border_style"].get(s, {}).get("recall")) for s in styles]]
+                    for n, m in det["methods"].items()
+                ],
+            )
+        )
         L.append("")
     if "structure" in x:
         s = x["structure"]
-        L += [f"## Structure recognition ({s['n_documents']} documents; {s['text_source']})", "",
-              f"Model: `{s['model']}`. Median latency {f(s['latency']['median_s'])} s per page.", ""]
-        keys = ["teds", "grits_top", "grits_con", "grits_loc", "cell_acc", "exact", "shape_ok", "header_rows_ok"]
-        names = ["TEDS", "GriTS-Top", "GriTS-Con", "GriTS-Loc", "Cell acc.", "Exact table", "Shape ok", "Header rows ok"]
+        L += [
+            f"## Structure recognition ({s['n_documents']} documents; {s['text_source']})",
+            "",
+            f"Model: `{s['model']}`. Median latency {f(s['latency']['median_s'])} s per page.",
+            "",
+        ]
+        keys = [
+            "teds",
+            "grits_top",
+            "grits_con",
+            "grits_loc",
+            "cell_acc",
+            "exact",
+            "shape_ok",
+            "header_rows_ok",
+        ]
+        names = [
+            "TEDS",
+            "GriTS-Top",
+            "GriTS-Con",
+            "GriTS-Loc",
+            "Cell acc.",
+            "Exact table",
+            "Shape ok",
+            "Header rows ok",
+        ]
         rows = [["all", s["overall"]["n"], *[f(s["overall"][k]) for k in keys]]]
-        rows += [[f"border: {b}", v["n"], *[f(v[k]) for k in keys]] for b, v in s["by_border_style"].items()]
-        rows += [[k.replace("_", " "), v["n"], *[f(v[x_]) for x_ in keys]] for k, v in s["by_merged_cells"].items()]
+        rows += [
+            [f"border: {b}", v["n"], *[f(v[k]) for k in keys]]
+            for b, v in s["by_border_style"].items()
+        ]
+        rows += [
+            [k.replace("_", " "), v["n"], *[f(v[x_]) for x_ in keys]]
+            for k, v in s["by_merged_cells"].items()
+        ]
         L += [table(["Slice", "n", *names], rows), ""]
     if "ocr" in x:
         o = x["ocr"]
@@ -63,18 +126,55 @@ def render(d: dict) -> str:
         rows = []
         for n, v in o["engines"].items():
             if v["status"] == "ok":
-                rows.append([n, "measured", f(v["cer"]), f(v["wer"]), f(v["cell_exact_match"]),
-                             f"{f(v['mean_confidence_correct'])} / {f(v['mean_confidence_incorrect'])}",
-                             f(v["latency_per_document"]["median_s"], 1)])
+                rows.append(
+                    [
+                        n,
+                        "measured",
+                        f(v["cer"]),
+                        f(v["wer"]),
+                        f(v["cell_exact_match"]),
+                        f"{f(v['mean_confidence_correct'])} / {f(v['mean_confidence_incorrect'])}",
+                        f(v["latency_per_document"]["median_s"], 1),
+                    ]
+                )
             else:
                 rows.append([n, f"unavailable: {v['reason']}", "-", "-", "-", "-", "-"])
-        L += [table(["Engine", "Status", "CER", "WER", "Cell exact", "Confidence (correct / wrong)", "median s/doc"], rows), ""]
+        L += [
+            table(
+                [
+                    "Engine",
+                    "Status",
+                    "CER",
+                    "WER",
+                    "Cell exact",
+                    "Confidence (correct / wrong)",
+                    "median s/doc",
+                ],
+                rows,
+            ),
+            "",
+        ]
     if "preprocessing" in x and "variants" in x["preprocessing"]:
         p = x["preprocessing"]
-        L += [f"## Preprocessing ({p['n_documents']} documents, engine `{p['engine']}`; {p['conditions']})", ""]
-        L.append(table(["Variant", "Cell exact", "CER", "Table shape correct", "median s/doc"],
-                       [[n, f(v["cell_exact_match"]), f(v["cer"]), f(v["table_shape_correct"]),
-                         f(v["latency_per_document"]["median_s"], 1)] for n, v in p["variants"].items()]))
+        L += [
+            f"## Preprocessing ({p['n_documents']} documents, engine `{p['engine']}`; {p['conditions']})",
+            "",
+        ]
+        L.append(
+            table(
+                ["Variant", "Cell exact", "CER", "Table shape correct", "median s/doc"],
+                [
+                    [
+                        n,
+                        f(v["cell_exact_match"]),
+                        f(v["cer"]),
+                        f(v["table_shape_correct"]),
+                        f(v["latency_per_document"]["median_s"], 1),
+                    ]
+                    for n, v in p["variants"].items()
+                ],
+            )
+        )
         L.append("")
     return "\n".join(L)
 

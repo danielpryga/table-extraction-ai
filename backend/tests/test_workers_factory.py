@@ -15,7 +15,9 @@ def test_pipeline_factory_maps_options_to_config():
     p = pipeline_factory.build_pipeline({"languages": ["pl"], "pages": "1-2", "dpi": 150, "denoise": "median",
                                          "detector": "classical", "deskew": False}, n_pages=5)  # fmt: skip
     c = p.config
-    assert c.languages == ["pl"] and c.pages == [0, 1] and c.dpi == 150 and c.detector == "classical"
+    assert (
+        c.languages == ["pl"] and c.pages == [0, 1] and c.dpi == 150 and c.detector == "classical"
+    )
     assert c.preprocess.denoise == "median" and c.preprocess.deskew is False
     assert c.limits.max_pages > 0
     with pytest.raises(ValueError):
@@ -34,8 +36,12 @@ def test_celery_task_runs_job_eagerly(client, fake_models, doc_en, monkeypatch, 
 
     fake_models["doc"] = doc_en
     monkeypatch.setattr(get_settings(), "job_execution", "thread")
-    monkeypatch.setattr(dispatch, "_get_pool", lambda: type("P", (), {"submit": lambda *a, **k: None})())
-    r = client.post(f"{API}/documents", files={"file": ("a.pdf", doc_en.pdf_bytes, "application/pdf")})
+    monkeypatch.setattr(
+        dispatch, "_get_pool", lambda: type("P", (), {"submit": lambda *a, **k: None})()
+    )
+    r = client.post(
+        f"{API}/documents", files={"file": ("a.pdf", doc_en.pdf_bytes, "application/pdf")}
+    )
     job_id = r.json()["job"]["id"]
     assert r.json()["job"]["status"] == "queued"
     celery_app.conf.task_always_eager = True
@@ -59,7 +65,9 @@ def test_thread_mode_processes_in_background(client, fake_models, doc_en, monkey
     fake_models["doc"] = doc_en
     monkeypatch.setattr(get_settings(), "job_execution", "thread")
     monkeypatch.setattr(dispatch, "_pool", None)
-    r = client.post(f"{API}/documents", files={"file": ("a.pdf", doc_en.pdf_bytes, "application/pdf")})
+    r = client.post(
+        f"{API}/documents", files={"file": ("a.pdf", doc_en.pdf_bytes, "application/pdf")}
+    )
     job_id = r.json()["job"]["id"]
     for _ in range(100):
         if client.get(f"{API}/jobs/{job_id}").json()["status"] == "succeeded":
@@ -78,6 +86,8 @@ def test_celery_mode_enqueues_without_running(client, fake_models, doc_en, monke
     sent = []
     monkeypatch.setattr(get_settings(), "job_execution", "celery")
     monkeypatch.setattr(tasks.process_job, "delay", lambda job_id: sent.append(job_id))
-    r = client.post(f"{API}/documents", files={"file": ("a.pdf", doc_en.pdf_bytes, "application/pdf")})
+    r = client.post(
+        f"{API}/documents", files={"file": ("a.pdf", doc_en.pdf_bytes, "application/pdf")}
+    )
     assert sent == [r.json()["job"]["id"]] and r.json()["job"]["status"] == "queued"
     assert db.scalars(select(m.DetectedTable)).all() == []

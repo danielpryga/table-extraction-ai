@@ -22,7 +22,9 @@ class RateLimitMiddleware(BaseHTTPMiddleware):
     def __init__(self, app, *, default: str, upload: str, upload_path: str,
                  storage_uri: str = "memory://", trust_proxy: bool = False) -> None:  # fmt: skip
         super().__init__(app)
-        self.storage = MemoryStorage() if storage_uri == "memory://" else storage_from_string(storage_uri)
+        self.storage = (
+            MemoryStorage() if storage_uri == "memory://" else storage_from_string(storage_uri)
+        )
         self.strategy = FixedWindowRateLimiter(self.storage)
         self.default, self.upload = parse(default), parse(upload)
         self.upload_path, self.trust_proxy = upload_path, trust_proxy

@@ -52,14 +52,19 @@ def test_list_search_and_delete_document(client, processed):
     assert client.get(f"{API}/documents?q=nomatch").json()["total"] == 0
     assert client.delete(f"{API}/documents/{doc_id}").status_code == 204
     assert client.get(f"{API}/documents/{doc_id}").status_code == 404
-    assert client.get(f"{API}/jobs").json()["total"] == 0, "deleting a document cascades to its jobs"
+    assert client.get(f"{API}/jobs").json()["total"] == 0, (
+        "deleting a document cascades to its jobs"
+    )
 
 
 def test_options_are_validated(client, doc_en):
     f = {"file": ("a.pdf", doc_en.pdf_bytes, "application/pdf")}
     for bad in ('{"languages": ["de"]}', '{"pages": "abc"}', '{"dpi": 5}', "not json"):
         r = client.post(f"{API}/documents", files=f, data={"options": bad})
-        assert r.status_code == 422 and r.json()["error"]["code"] in ("invalid_options", "validation_error")
+        assert r.status_code == 422 and r.json()["error"]["code"] in (
+            "invalid_options",
+            "validation_error",
+        )
     r = client.post(f"{API}/documents", files=f, data={"options": '{"pages": "5"}'})
     assert r.status_code == 422 and "beyond the document" in r.json()["error"]["message"]
 
@@ -68,7 +73,12 @@ def test_missing_resources_use_error_envelope(client):
     for url in ("/documents/x", "/jobs/x", "/tables/x", "/documents/x/tables"):
         r = client.get(API + url)
         body = r.json()
-        assert r.status_code == 404 and set(body["error"]) == {"code", "message", "details", "request_id"}
+        assert r.status_code == 404 and set(body["error"]) == {
+            "code",
+            "message",
+            "details",
+            "request_id",
+        }
 
 
 def test_job_listing_filters_sorting_and_pagination(client, fake_models, doc_en):
@@ -76,7 +86,10 @@ def test_job_listing_filters_sorting_and_pagination(client, fake_models, doc_en)
     for name in ("alpha.pdf", "beta.pdf", "gamma.pdf"):
         client.post(f"{API}/documents", files={"file": (name, doc_en.pdf_bytes, "application/pdf")})
     page = client.get(f"{API}/jobs?limit=2&sort=created_at&desc=false").json()
-    assert page["total"] == 3 and [j["filename"] for j in page["items"]] == ["alpha.pdf", "beta.pdf"]
+    assert page["total"] == 3 and [j["filename"] for j in page["items"]] == [
+        "alpha.pdf",
+        "beta.pdf",
+    ]
     assert client.get(f"{API}/jobs?q=gam").json()["total"] == 1
     assert client.get(f"{API}/jobs?status=failed").json()["total"] == 0
     assert all(j["n_tables"] == 1 for j in page["items"])

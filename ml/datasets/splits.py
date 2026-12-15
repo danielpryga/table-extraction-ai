@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import hashlib
 import random
-from collections.abc import Iterable, Sequence
+from collections.abc import Iterable, Mapping, Sequence
 
 SPLIT_NAMES = ("train", "val", "test")
 
@@ -24,23 +24,35 @@ def split_ids(ids: Sequence[str], ratios=(0.8, 0.1, 0.1), seed: int = 0) -> dict
     random.Random(seed).shuffle(order)
     n_train = round(len(order) * ratios[0])
     n_val = round(len(order) * ratios[1])
-    return {"train": order[:n_train], "val": order[n_train : n_train + n_val], "test": order[n_train + n_val :]}
+    return {
+        "train": order[:n_train],
+        "val": order[n_train : n_train + n_val],
+        "test": order[n_train + n_val :],
+    }
 
 
-def synthetic_seed_splits(n_train: int, n_val: int, n_test: int, base_seed: int = 1_000) -> dict[str, list[int]]:
+def synthetic_seed_splits(
+    n_train: int, n_val: int, n_test: int, base_seed: int = 1_000
+) -> dict[str, list[int]]:
     """Disjoint contiguous seed ranges: train < val < test."""
     a, b = base_seed, base_seed + n_train
     c = b + n_val
-    return {"train": list(range(a, b)), "val": list(range(b, c)), "test": list(range(c, c + n_test))}
+    return {
+        "train": list(range(a, b)),
+        "val": list(range(b, c)),
+        "test": list(range(c, c + n_test)),
+    }
 
 
-def assert_no_leakage(splits: dict[str, Iterable]) -> None:
+def assert_no_leakage(splits: Mapping[str, Iterable]) -> None:
     """Raise if any document id appears in more than one split."""
     seen: dict[object, str] = {}
     for name, ids in splits.items():
         for i in ids:
             if i in seen:
-                raise AssertionError(f"Data leakage: document {i!r} is in both '{seen[i]}' and '{name}'")
+                raise AssertionError(
+                    f"Data leakage: document {i!r} is in both '{seen[i]}' and '{name}'"
+                )
             seen[i] = name
 
 

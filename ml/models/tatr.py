@@ -42,7 +42,9 @@ def _load(model_id: str, revision: str | None, device: str) -> tuple[Any, Any]:
             from transformers import AutoImageProcessor, TableTransformerForObjectDetection
 
             processor = AutoImageProcessor.from_pretrained(model_id, revision=revision)
-            model = TableTransformerForObjectDetection.from_pretrained(model_id, revision=revision)
+            model = TableTransformerForObjectDetection.from_pretrained(
+                model_id, revision=revision or "main"
+            )
             model.eval().to(device)
             torch.set_grad_enabled(False)
             _CACHE[key] = (processor, model)
@@ -74,7 +76,8 @@ class _Base:
         if self.max_side:
             k = self.max_side / max(rgb.size)
             resized = rgb.resize(
-                (max(1, round(rgb.width * k)), max(1, round(rgb.height * k))), Image.BICUBIC
+                (max(1, round(rgb.width * k)), max(1, round(rgb.height * k))),
+                Image.Resampling.BICUBIC,
             )
             inputs = processor(images=resized, do_resize=False, return_tensors="pt")
         else:
@@ -113,7 +116,9 @@ class TableDetector(_Base):
 
     def detect(self, image: Image.Image) -> list[Detection]:
         dets = [
-            Detection(b, s, label) for label, s, b in self._run(image) if label in ("table", "table rotated")
+            Detection(b, s, label)
+            for label, s, b in self._run(image)
+            if label in ("table", "table rotated")
         ]
         return sorted(dets, key=lambda d: (d.bbox.y0, d.bbox.x0))
 
@@ -139,7 +144,8 @@ class TableStructureRecognizer(_Base):
         """Return structure elements in **page** pixel coordinates."""
         w, h = page_image.size
         crop_box = table_bbox.pad(self.crop_padding).clip(w, h)
-        crop = page_image.crop(tuple(int(round(v)) for v in crop_box.to_list()))
+        bx0, by0, bx1, by1 = (float(round(v)) for v in crop_box.to_list())
+        crop = page_image.crop((bx0, by0, bx1, by1))
         elements = []
         for label, score, b in self._run(crop):
             if label == "table":

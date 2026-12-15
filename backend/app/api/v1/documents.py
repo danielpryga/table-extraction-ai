@@ -14,14 +14,28 @@ from app.core.errors import AppError
 from app.core.security import safe_filename
 from app.db import models as m
 from app.repositories import DocumentRepository
-from app.schemas import DocumentDetail, DocumentOut, JobOut, PageOut, ProcessingOptions, UploadResponse, WordOut, parse_page_ranges
+from app.schemas import (
+    DocumentDetail,
+    DocumentOut,
+    JobOut,
+    PageOut,
+    ProcessingOptions,
+    UploadResponse,
+    WordOut,
+    parse_page_ranges,
+)
 from app.services.dispatch import submit_job
 
 router = APIRouter(prefix="/documents", tags=["documents"])
 _EXT = {"application/pdf": ".pdf", "image/png": ".png", "image/jpeg": ".jpg", "image/tiff": ".tif"}
 
 
-@router.post("", response_model=UploadResponse, status_code=201, summary="Upload a document and start processing")
+@router.post(
+    "",
+    response_model=UploadResponse,
+    status_code=201,
+    summary="Upload a document and start processing",
+)
 async def upload_document(
     request: Request,
     db: DB,
@@ -33,9 +47,17 @@ async def upload_document(
 
     s = get_settings()
     try:
-        opts = ProcessingOptions(**json.loads(options)) if options else ProcessingOptions(
-            ocr_engine=s.default_ocr_engine, languages=s.default_languages, dpi=s.render_dpi,  # type: ignore[arg-type]
-            detection_threshold=s.detection_threshold, structure_threshold=s.structure_threshold)
+        opts = (
+            ProcessingOptions(**json.loads(options))
+            if options
+            else ProcessingOptions(
+                ocr_engine=s.default_ocr_engine,
+                languages=s.default_languages,
+                dpi=s.render_dpi,
+                detection_threshold=s.detection_threshold,
+                structure_threshold=s.structure_threshold,
+            )
+        )
     except (json.JSONDecodeError, ValueError, TypeError) as exc:
         raise AppError(422, "invalid_options", f"Invalid processing options: {exc}") from exc
 
@@ -48,7 +70,9 @@ async def upload_document(
         chunks.append(chunk)
     data = b"".join(chunks)
     try:
-        doc_info = load_document(data, DocumentLimits(s.max_upload_bytes, s.max_pages, s.max_image_pixels))
+        doc_info = load_document(
+            data, DocumentLimits(s.max_upload_bytes, s.max_pages, s.max_image_pixels)
+        )
     except UnsupportedDocumentError as exc:
         raise AppError(415, "unsupported_media_type", str(exc)) from exc
     except DocumentError as exc:
@@ -73,9 +97,14 @@ async def upload_document(
 
 
 @router.get("", response_model=dict, summary="List documents")
-def list_documents(db: DB, q: str | None = None, limit: int = Query(25, ge=1, le=200), offset: int = Query(0, ge=0)):
+def list_documents(
+    db: DB, q: str | None = None, limit: int = Query(25, ge=1, le=200), offset: int = Query(0, ge=0)
+):
     rows, total = DocumentRepository(db).list(q, limit, offset)
-    return {"items": [DocumentOut.model_validate(r).model_dump(mode="json") for r in rows], "total": total}
+    return {
+        "items": [DocumentOut.model_validate(r).model_dump(mode="json") for r in rows],
+        "total": total,
+    }
 
 
 @router.get("/{doc_id}", response_model=DocumentDetail)
@@ -112,7 +141,12 @@ def download_original(doc_id: str, db: DB, storage: StorageDep):
     path = storage.upload_path(doc.stored_name)
     if not path.exists():
         raise AppError(404, "file_missing", "Original file is no longer available")
-    return FileResponse(path, media_type=doc.mime, filename=doc.filename, headers={"X-Content-Type-Options": "nosniff"})
+    return FileResponse(
+        path,
+        media_type=doc.mime,
+        filename=doc.filename,
+        headers={"X-Content-Type-Options": "nosniff"},
+    )
 
 
 def _page(db, doc_id: str, page_index: int, job_id: str | None) -> m.DocumentPage:
@@ -129,15 +163,26 @@ def _page(db, doc_id: str, page_index: int, job_id: str | None) -> m.DocumentPag
     return page
 
 
-@router.get("/{doc_id}/pages/{page_index}/image", summary="Working image of a page (PNG), the coordinate space of all boxes")
-def page_image(doc_id: str, page_index: int, db: DB, storage: StorageDep, job_id: str | None = None):
+@router.get(
+    "/{doc_id}/pages/{page_index}/image",
+    summary="Working image of a page (PNG), the coordinate space of all boxes",
+)
+def page_image(
+    doc_id: str, page_index: int, db: DB, storage: StorageDep, job_id: str | None = None
+):
     page = _page(db, doc_id, page_index, job_id)
     return FileResponse(storage.page_image_path(page.image_name), media_type="image/png",
                         headers={"Cache-Control": "private, max-age=3600", "X-Content-Type-Options": "nosniff"})  # fmt: skip
 
 
-@router.get("/{doc_id}/pages/{page_index}/words", response_model=list[WordOut], summary="OCR / native words with confidences")
+@router.get(
+    "/{doc_id}/pages/{page_index}/words",
+    response_model=list[WordOut],
+    summary="OCR / native words with confidences",
+)
 def page_words(doc_id: str, page_index: int, db: DB, job_id: str | None = None):
     page = _page(db, doc_id, page_index, job_id)
     rows = db.scalars(select(m.OcrResult).where(m.OcrResult.page_id == page.id)).all()
-    return [WordOut(text=r.text, bbox=r.bbox, confidence=r.confidence, source=r.source) for r in rows]
+    return [
+        WordOut(text=r.text, bbox=r.bbox, confidence=r.confidence, source=r.source) for r in rows
+    ]

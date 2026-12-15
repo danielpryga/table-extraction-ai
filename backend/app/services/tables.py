@@ -24,20 +24,34 @@ def validate_grid(n_rows: int, n_cols: int, cells: list[CellIn]) -> None:
         for r in range(c.row, c.row + c.row_span):
             for k in range(c.col, c.col + c.col_span):
                 if (r, k) in covered:
-                    raise TableEditError(f"Grid position ({r},{k}) is covered by more than one cell")
+                    raise TableEditError(
+                        f"Grid position ({r},{k}) is covered by more than one cell"
+                    )
                 covered.add((r, k))
     if len(covered) != n_rows * n_cols:
-        missing = next((r, k) for r in range(n_rows) for k in range(n_cols) if (r, k) not in covered)
+        missing = next(
+            (r, k) for r in range(n_rows) for k in range(n_cols) if (r, k) not in covered
+        )
         raise TableEditError(f"Grid position {missing} is not covered by any cell")
 
 
 def _approx_bbox(table: m.DetectedTable, c: CellIn) -> list[float]:
     x0, y0, x1, y1 = table.bbox
-    cw, rh = (x1 - x0) / table.n_cols if table.n_cols else 0, (y1 - y0) / table.n_rows if table.n_rows else 0
-    return [x0 + c.col * cw, y0 + c.row * rh, x0 + (c.col + c.col_span) * cw, y0 + (c.row + c.row_span) * rh]
+    cw, rh = (
+        (x1 - x0) / table.n_cols if table.n_cols else 0,
+        (y1 - y0) / table.n_rows if table.n_rows else 0,
+    )
+    return [
+        x0 + c.col * cw,
+        y0 + c.row * rh,
+        x0 + (c.col + c.col_span) * cw,
+        y0 + (c.row + c.row_span) * rh,
+    ]
 
 
-def _types(table_rows: list[m.TableCell], n_rows: int, n_cols: int, header_rows: int, language: str | None):
+def _types(
+    table_rows: list[m.TableCell], n_rows: int, n_cols: int, header_rows: int, language: str | None
+):
     """Recompute per-cell data types and column types for edited text (no review flags)."""
     from ml.geometry import BBox
     from ml.reconstruction import annotate_types
@@ -53,7 +67,9 @@ def _types(table_rows: list[m.TableCell], n_rows: int, n_cols: int, header_rows:
     return {(c.row, c.col): c.data_type.value for c in cells}, [x.value for x in col_types]
 
 
-def replace_table(session: Session, table: m.DetectedTable, payload: TableUpdate, language: str | None = None) -> m.DetectedTable:
+def replace_table(
+    session: Session, table: m.DetectedTable, payload: TableUpdate, language: str | None = None
+) -> m.DetectedTable:
     if payload.expected_version is not None and payload.expected_version != table.version:
         raise VersionConflictError(f"Table was modified (server version {table.version})")
     validate_grid(payload.n_rows, payload.n_cols, payload.cells)
@@ -67,9 +83,20 @@ def replace_table(session: Session, table: m.DetectedTable, payload: TableUpdate
             keep.add(prev.id)
             changed_text = prev.text != ci.text
             if changed_text:
-                changes.append({"row": ci.row, "col": ci.col, "before": prev.text, "after": ci.text})
-            prev.row, prev.col, prev.row_span, prev.col_span = ci.row, ci.col, ci.row_span, ci.col_span
-            prev.text, prev.is_header, prev.is_row_header = ci.text, ci.row < payload.header_rows, ci.is_row_header
+                changes.append(
+                    {"row": ci.row, "col": ci.col, "before": prev.text, "after": ci.text}
+                )
+            prev.row, prev.col, prev.row_span, prev.col_span = (
+                ci.row,
+                ci.col,
+                ci.row_span,
+                ci.col_span,
+            )
+            prev.text, prev.is_header, prev.is_row_header = (
+                ci.text,
+                ci.row < payload.header_rows,
+                ci.is_row_header,
+            )
             if ci.bbox:
                 prev.bbox = ci.bbox
             if changed_text:  # a human looked at it: clear machine flags
@@ -85,16 +112,34 @@ def replace_table(session: Session, table: m.DetectedTable, payload: TableUpdate
             ))  # fmt: skip
     for cid, cell in old.items():
         if cid not in keep:
-            changes.append({"row": cell.row, "col": cell.col, "before": cell.text, "after": None, "removed": True})
+            changes.append(
+                {
+                    "row": cell.row,
+                    "col": cell.col,
+                    "before": cell.text,
+                    "after": None,
+                    "removed": True,
+                }
+            )
             session.delete(cell)
-    structure_changed = (table.n_rows, table.n_cols, table.header_rows) != (payload.n_rows, payload.n_cols, payload.header_rows)
-    type_map, col_types = _types(new_cells, payload.n_rows, payload.n_cols, payload.header_rows, language)
+    structure_changed = (table.n_rows, table.n_cols, table.header_rows) != (
+        payload.n_rows,
+        payload.n_cols,
+        payload.header_rows,
+    )
+    type_map, col_types = _types(
+        new_cells, payload.n_rows, payload.n_cols, payload.header_rows, language
+    )
     for c in new_cells:
         c.data_type = type_map[(c.row, c.col)]
         if c not in table.cells:
             session.add(c)
     prev_shape = [table.n_rows, table.n_cols, table.header_rows]
-    table.n_rows, table.n_cols, table.header_rows = payload.n_rows, payload.n_cols, payload.header_rows
+    table.n_rows, table.n_cols, table.header_rows = (
+        payload.n_rows,
+        payload.n_cols,
+        payload.header_rows,
+    )
     table.column_types, table.corrected, table.version = col_types, True, table.version + 1
     if changes or structure_changed:
         session.add(m.UserCorrection(
@@ -107,7 +152,13 @@ def replace_table(session: Session, table: m.DetectedTable, payload: TableUpdate
     return table
 
 
-def patch_cell(session: Session, table: m.DetectedTable, cell: m.TableCell, patch: CellPatch, language: str | None = None) -> m.TableCell:
+def patch_cell(
+    session: Session,
+    table: m.DetectedTable,
+    cell: m.TableCell,
+    patch: CellPatch,
+    language: str | None = None,
+) -> m.TableCell:
     detail: dict = {"row": cell.row, "col": cell.col}
     if patch.text is not None and patch.text != cell.text:
         detail.update(before=cell.text, after=patch.text)
@@ -119,7 +170,9 @@ def patch_cell(session: Session, table: m.DetectedTable, cell: m.TableCell, patc
         cell.needs_review = patch.needs_review
         if not patch.needs_review:
             cell.review_reasons = []
-    type_map, col_types = _types(list(table.cells), table.n_rows, table.n_cols, table.header_rows, language)
+    type_map, col_types = _types(
+        list(table.cells), table.n_rows, table.n_cols, table.header_rows, language
+    )
     for c in table.cells:
         c.data_type = type_map[(c.row, c.col)]
     table.column_types, table.corrected, table.version = col_types, True, table.version + 1

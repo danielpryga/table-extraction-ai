@@ -7,7 +7,14 @@ import unicodedata
 from pathlib import Path
 
 _SAFE = re.compile(r"[^A-Za-z0-9._ -]")
-_RESERVED = {"con", "prn", "aux", "nul", *(f"com{i}" for i in range(1, 10)), *(f"lpt{i}" for i in range(1, 10))}
+_RESERVED = {
+    "con",
+    "prn",
+    "aux",
+    "nul",
+    *(f"com{i}" for i in range(1, 10)),
+    *(f"lpt{i}" for i in range(1, 10)),
+}
 
 
 def safe_filename(name: str | None, default: str = "document") -> str:

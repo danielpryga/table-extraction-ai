@@ -7,7 +7,14 @@ from ml.geometry import BBox
 
 
 def c(r, k, text, rs=1, cs=1, bbox=None):
-    return {"row": r, "col": k, "row_span": rs, "col_span": cs, "text": text, "bbox": bbox or [k * 10, r * 10, (k + cs) * 10, (r + rs) * 10]}
+    return {
+        "row": r,
+        "col": k,
+        "row_span": rs,
+        "col_span": cs,
+        "text": text,
+        "bbox": bbox or [k * 10, r * 10, (k + cs) * 10, (r + rs) * 10],
+    }
 
 
 GT = [c(0, 0, "A"), c(0, 1, "B"), c(1, 0, "1"), c(1, 1, "2")]
@@ -20,7 +27,9 @@ def test_levenshtein_and_error_rates():
     assert M.cer("abcd", "") == 1.0 and M.cer("", "") == 0.0 and M.cer("", "x") == 1.0
     assert M.wer("the cat sat", "the dog sat") == pytest.approx(1 / 3)
     assert M.wer("a b", "a b c") == pytest.approx(0.5), "insertions count"
-    assert M.cer("abc", "abcdef") == 1.0, "CER can exceed per-length normalisation only via insertions"
+    assert M.cer("abc", "abcdef") == 1.0, (
+        "CER can exceed per-length normalisation only via insertions"
+    )
 
 
 def test_text_similarity_ignores_whitespace():
@@ -118,7 +127,9 @@ def test_grits_handles_extra_row_by_alignment():
 
 
 def test_grits_loc_penalises_shifted_boxes():
-    shifted = [{**x, "bbox": [x["bbox"][0] + 5, x["bbox"][1], x["bbox"][2] + 5, x["bbox"][3]]} for x in GT]
+    shifted = [
+        {**x, "bbox": [x["bbox"][0] + 5, x["bbox"][1], x["bbox"][2] + 5, x["bbox"][3]]} for x in GT
+    ]
     s = M.grits_loc(shifted, (2, 2), GT, (2, 2))
     assert s == pytest.approx(5 / 15)  # IoU of two 10-wide boxes offset by 5
 

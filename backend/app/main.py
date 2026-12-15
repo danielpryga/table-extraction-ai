@@ -24,7 +24,9 @@ async def lifespan(_: FastAPI):
     s = get_settings()
     configure_logging(s.log_level, s.log_json)
     s.storage_dir.mkdir(parents=True, exist_ok=True)
-    if s.database_url.startswith("sqlite"):  # dev/test convenience; PostgreSQL uses Alembic migrations
+    if s.database_url.startswith(
+        "sqlite"
+    ):  # dev/test convenience; PostgreSQL uses Alembic migrations
         from app.db import models  # noqa: F401
 
         Base.metadata.create_all(get_engine())
@@ -40,8 +42,11 @@ def create_app() -> FastAPI:
     )  # fmt: skip
     install_error_handlers(app)
     app.add_middleware(
-        RateLimitMiddleware, default=s.rate_limit_default, upload=s.rate_limit_upload,
-        upload_path=f"{s.api_prefix}/documents", storage_uri=s.rate_limit_storage,
+        RateLimitMiddleware,
+        default=s.rate_limit_default,
+        upload=s.rate_limit_upload,
+        upload_path=f"{s.api_prefix}/documents",
+        storage_uri=s.rate_limit_storage,
         trust_proxy=s.trust_proxy_headers,
     )
     app.add_middleware(

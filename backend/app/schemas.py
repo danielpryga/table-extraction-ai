@@ -17,7 +17,7 @@ class ORM(BaseModel):
 
 class ProcessingOptions(BaseModel):
     ocr_engine: OcrEngineName = "auto"
-    languages: list[Literal["en", "pl"]] = Field(default_factory=lambda: ["en"], min_length=1)
+    languages: list[Literal["en", "pl"]] = Field(default=["en"], min_length=1)
     detector: Literal["tatr", "classical"] = "tatr"
     pages: str | None = Field(default=None, description="1-based page ranges, e.g. '1-3,5'")
     dpi: float = Field(default=200.0, ge=72, le=400)
@@ -35,12 +35,18 @@ class ProcessingOptions(BaseModel):
     @field_validator("pages")
     @classmethod
     def _valid_pages(cls, v: str | None) -> str | None:
-        if v is not None and v.strip() and not re.fullmatch(r"\s*\d+(\s*-\s*\d+)?(\s*,\s*\d+(\s*-\s*\d+)?)*\s*", v):
+        if (
+            v is not None
+            and v.strip()
+            and not re.fullmatch(r"\s*\d+(\s*-\s*\d+)?(\s*,\s*\d+(\s*-\s*\d+)?)*\s*", v)
+        ):
             raise ValueError("Use page ranges like '1-3,5'")
         return v.strip() or None if v else None
 
 
-def parse_page_ranges(spec: str | None, n_pages: int | None = None, limit: int = 1000) -> list[int] | None:
+def parse_page_ranges(
+    spec: str | None, n_pages: int | None = None, limit: int = 1000
+) -> list[int] | None:
     """'1-3,5' -> [0, 1, 2, 4] (0-based). Returns None for 'all pages'."""
     if not spec:
         return None
@@ -189,7 +195,9 @@ class CellPatch(BaseModel):
 
 class ExportRequest(BaseModel):
     format: Literal["xlsx", "csv", "json", "html", "md", "parquet"]
-    table_ids: list[str] | None = Field(default=None, description="Default: all tables of the document")
+    table_ids: list[str] | None = Field(
+        default=None, description="Default: all tables of the document"
+    )
     language: Literal["en", "pl"] | None = None
 
 

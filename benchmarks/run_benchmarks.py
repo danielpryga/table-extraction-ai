@@ -27,13 +27,19 @@ EXPERIMENTS = {
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--experiments", nargs="+", choices=list(EXPERIMENTS), default=list(EXPERIMENTS))
+    ap = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
+    ap.add_argument(
+        "--experiments", nargs="+", choices=list(EXPERIMENTS), default=list(EXPERIMENTS)
+    )
     ap.add_argument("--n-detection", type=int, default=30)
     ap.add_argument("--n-structure", type=int, default=30)
     ap.add_argument("--n-ocr", type=int, default=8)
     ap.add_argument("--n-preprocessing", type=int, default=8)
-    ap.add_argument("--quick", action="store_true", help="tiny sample sizes, for smoke-testing the harness only")
+    ap.add_argument(
+        "--quick", action="store_true", help="tiny sample sizes, for smoke-testing the harness only"
+    )
     ap.add_argument("--out", type=Path, default=ROOT / "benchmarks" / "results")
     ap.add_argument("--name", default="synthetic-benchmark")
     args = ap.parse_args()

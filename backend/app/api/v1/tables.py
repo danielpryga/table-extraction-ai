@@ -28,7 +28,11 @@ def _language(t: m.DetectedTable, db) -> str | None:
     return langs[0] if langs else None
 
 
-@router.get("/documents/{doc_id}/tables", response_model=list[TableSummary], summary="Tables of the latest successful job")
+@router.get(
+    "/documents/{doc_id}/tables",
+    response_model=list[TableSummary],
+    summary="Tables of the latest successful job",
+)
 def document_tables(doc_id: str, db: DB):
     document_or_404(db, doc_id)
     job = DocumentRepository(db).latest_job(doc_id)
@@ -40,7 +44,9 @@ def get_table(table_id: str, db: DB):
     return _full(table_or_404(db, table_id))
 
 
-@router.put("/tables/{table_id}", response_model=TableOut, summary="Replace the table grid (editor save)")
+@router.put(
+    "/tables/{table_id}", response_model=TableOut, summary="Replace the table grid (editor save)"
+)
 def update_table(table_id: str, payload: TableUpdate, db: DB):
     t = table_or_404(db, table_id)
     try:
@@ -63,7 +69,11 @@ def edit_cell(table_id: str, cell_id: str, patch: CellPatch, db: DB):
     return CellOut.model_validate(patch_cell(db, t, cell, patch, _language(t, db)))
 
 
-@router.get("/tables/{table_id}/corrections", response_model=list[dict], summary="Audit trail of user corrections")
+@router.get(
+    "/tables/{table_id}/corrections",
+    response_model=list[dict],
+    summary="Audit trail of user corrections",
+)
 def corrections(table_id: str, db: DB):
     table_or_404(db, table_id)
     return [{"id": c.id, "action": c.action, "detail": c.detail, "created_at": c.created_at.isoformat()}

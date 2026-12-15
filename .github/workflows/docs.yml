@@ -1,0 +1,27 @@
+name: Docs
+
+on:
+  push:
+    branches: [main]
+    paths: ["**.md", "docs/**", "benchmarks/**", "CITATION.cff"]
+  pull_request:
+    paths: ["**.md", "docs/**", "benchmarks/**", "CITATION.cff"]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install cffconvert pyyaml
+      - run: cffconvert --validate
+      - name: Benchmark report is in sync with the committed JSON
+        run: |
+          python benchmarks/make_report.py --output /tmp/RESULTS.md
+          diff -u benchmarks/RESULTS.md /tmp/RESULTS.md
+      - name: Relative links in Markdown resolve
+        run: python scripts/check_links.py

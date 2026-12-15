@@ -27,7 +27,14 @@ def to_ml_table(t: m.DetectedTable):
     )  # fmt: skip
 
 
-def create_export(session: Session, storage: Storage, doc: m.Document, tables: list[m.DetectedTable], fmt: str, language: str | None):
+def create_export(
+    session: Session,
+    storage: Storage,
+    doc: m.Document,
+    tables: list[m.DetectedTable],
+    fmt: str,
+    language: str | None,
+):
     from ml.export import export_tables
 
     payload, media_type, ext = export_tables([to_ml_table(t) for t in tables], fmt, language)

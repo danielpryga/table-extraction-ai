@@ -1,0 +1,39 @@
+name: Docker
+
+on:
+  push:
+    branches: [main]
+    paths: ["docker/**", "docker-compose*.yml", "nginx/**", "backend/**", "frontend/**", "ml/**"]
+  pull_request:
+    paths: ["docker/**", "docker-compose*.yml", "nginx/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compose file is valid
+        run: POSTGRES_PASSWORD=ci docker compose config -q
+      - name: Build and start the stack
+        run: |
+          echo "POSTGRES_PASSWORD=ci-only" > .env
+          docker compose up -d --build --wait --wait-timeout 300
+      - name: Smoke test through nginx
+        run: |
+          curl -fsS http://localhost:8080/healthz
+          curl -fsS http://localhost:8080/api/v1/ready
+          curl -fsS http://localhost:8080/ | grep -qi "<div id=\"root\">"
+      - if: failure()
+        run: docker compose logs --tail=200
+      - if: always()
+        run: docker compose down -v
+      - name: Trivy image scan (backend)
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          image-ref: table-extraction-ai-backend
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          exit-code: "1"

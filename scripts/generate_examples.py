@@ -18,24 +18,84 @@ sys.path.insert(0, str(ROOT))
 from ml.datasets.synthetic import SynthConfig, SyntheticDocument, generate_document, write_document  # noqa: E402
 
 EXAMPLES: list[tuple[str, int, SynthConfig, str]] = [
-    ("01_bordered_simple", 11, SynthConfig(border_style="full", multilevel_header=False, row_groups=False, font_style="sans"),
-     "Fully ruled table, single header row. The easy case."),
-    ("02_borderless_financial", 12, SynthConfig(border_style="none", multilevel_header=False, row_groups=False, font_style="serif"),
-     "No ruling lines; structure must come from alignment only."),
-    ("03_horizontal_rules", 13, SynthConfig(border_style="horizontal", multilevel_header=False, font_style="sans"),
-     "Horizontal rules only, the common 'booktabs' style in papers."),
-    ("04_multilevel_header", 14, SynthConfig(border_style="full", multilevel_header=True, row_groups=False, font_style="sans"),
-     "Two-level header with column spans."),
-    ("05_row_groups", 15, SynthConfig(border_style="horizontal", multilevel_header=False, row_groups=True, font_style="serif"),
-     "Row-group labels spanning all columns."),
-    ("06_polish_diacritics", 16, SynthConfig(language="pl", border_style="full", multilevel_header=False, font_style="sans"),
-     "Polish text with diacritics and decimal commas."),
-    ("07_two_tables", 17, SynthConfig(border_style="full", n_tables=2, n_rows=(3, 5), font_style="mono"),
-     "Two tables on one page."),
-    ("08_scanned_rotated", 18, SynthConfig(border_style="full", scanned=True, rotation_deg=2.0, blur=0.5, noise_std=6.0, jpeg_quality=75, dpi=200),
-     "Image-only PDF, rotated 2 degrees, blurred, noisy, JPEG-compressed. Needs OCR and deskew."),
-    ("09_low_quality_scan", 19, SynthConfig(border_style="horizontal", scanned=True, rotation_deg=-1.5, blur=0.9, noise_std=12.0, jpeg_quality=50, dpi=150),
-     "Poor scan quality; expect uncertain cells to be flagged for review."),
+    (
+        "01_bordered_simple",
+        11,
+        SynthConfig(
+            border_style="full", multilevel_header=False, row_groups=False, font_style="sans"
+        ),
+        "Fully ruled table, single header row. The easy case.",
+    ),
+    (
+        "02_borderless_financial",
+        12,
+        SynthConfig(
+            border_style="none", multilevel_header=False, row_groups=False, font_style="serif"
+        ),
+        "No ruling lines; structure must come from alignment only.",
+    ),
+    (
+        "03_horizontal_rules",
+        13,
+        SynthConfig(border_style="horizontal", multilevel_header=False, font_style="sans"),
+        "Horizontal rules only, the common 'booktabs' style in papers.",
+    ),
+    (
+        "04_multilevel_header",
+        14,
+        SynthConfig(
+            border_style="full", multilevel_header=True, row_groups=False, font_style="sans"
+        ),
+        "Two-level header with column spans.",
+    ),
+    (
+        "05_row_groups",
+        15,
+        SynthConfig(
+            border_style="horizontal", multilevel_header=False, row_groups=True, font_style="serif"
+        ),
+        "Row-group labels spanning all columns.",
+    ),
+    (
+        "06_polish_diacritics",
+        16,
+        SynthConfig(language="pl", border_style="full", multilevel_header=False, font_style="sans"),
+        "Polish text with diacritics and decimal commas.",
+    ),
+    (
+        "07_two_tables",
+        17,
+        SynthConfig(border_style="full", n_tables=2, n_rows=(3, 5), font_style="mono"),
+        "Two tables on one page.",
+    ),
+    (
+        "08_scanned_rotated",
+        18,
+        SynthConfig(
+            border_style="full",
+            scanned=True,
+            rotation_deg=2.0,
+            blur=0.5,
+            noise_std=6.0,
+            jpeg_quality=75,
+            dpi=200,
+        ),
+        "Image-only PDF, rotated 2 degrees, blurred, noisy, JPEG-compressed. Needs OCR and deskew.",
+    ),
+    (
+        "09_low_quality_scan",
+        19,
+        SynthConfig(
+            border_style="horizontal",
+            scanned=True,
+            rotation_deg=-1.5,
+            blur=0.9,
+            noise_std=12.0,
+            jpeg_quality=50,
+            dpi=150,
+        ),
+        "Poor scan quality; expect uncertain cells to be flagged for review.",
+    ),
 ]
 
 

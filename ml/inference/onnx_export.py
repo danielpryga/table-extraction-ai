@@ -57,15 +57,22 @@ def verify(wrapped, path: Path, size: int, atol: float = 1e-3) -> dict:
     t0 = time.perf_counter()
     logits, boxes = sess.run(None, {"pixel_values": x})
     dt = time.perf_counter() - t0
-    d_logits, d_boxes = float(np.abs(logits - ref_logits).max()), float(np.abs(boxes - ref_boxes).max())
+    d_logits, d_boxes = (
+        float(np.abs(logits - ref_logits).max()),
+        float(np.abs(boxes - ref_boxes).max()),
+    )
     if d_logits > atol or d_boxes > atol:
-        raise RuntimeError(f"ONNX output differs from PyTorch: logits {d_logits:.2e}, boxes {d_boxes:.2e} > {atol}")
+        raise RuntimeError(
+            f"ONNX output differs from PyTorch: logits {d_logits:.2e}, boxes {d_boxes:.2e} > {atol}"
+        )
     return {"path": str(path), "size_mb": round(path.stat().st_size / 2**20, 1), "max_abs_diff_logits": d_logits,
             "max_abs_diff_boxes": d_boxes, "onnx_seconds": round(dt, 3)}  # fmt: skip
 
 
 def main(argv: list[str] | None = None) -> None:
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
     ap.add_argument("--model", default="microsoft/table-transformer-detection")
     ap.add_argument("--out", type=Path, default=Path("data/onnx/tatr-detection.onnx"))
     ap.add_argument("--size", type=int, default=640)

@@ -4,10 +4,19 @@ import pytest
 import torch
 
 from ml.datasets.synthetic import SynthConfig, generate_document
-from ml.training.data import STRUCTURE_LABELS, SyntheticTATRDataset, collate, sample_config, structure_boxes
+from ml.training.data import (
+    STRUCTURE_LABELS,
+    SyntheticTATRDataset,
+    collate,
+    sample_config,
+    structure_boxes,
+)
 from ml.training.train import TrainConfig, load_config, resolve_label2id, train
 
-LABELS = {"table": 0, **{v: i for i, v in enumerate(STRUCTURE_LABELS.values(), start=1) if v != "table"}}
+LABELS = {
+    "table": 0,
+    **{v: i for i, v in enumerate(STRUCTURE_LABELS.values(), start=1) if v != "table"},
+}
 
 
 def test_sample_config_is_deterministic_and_varied():
@@ -16,7 +25,9 @@ def test_sample_config_is_deterministic_and_varied():
 
 
 def test_structure_boxes_cover_grid_and_spans():
-    doc = generate_document(SynthConfig(border_style="full", multilevel_header=True, row_groups=True), 3)
+    doc = generate_document(
+        SynthConfig(border_style="full", multilevel_header=True, row_groups=True), 3
+    )
     t = doc.tables[0]
     roles = [r for r, _ in structure_boxes(t)]
     assert roles.count("table") == 1
@@ -58,7 +69,9 @@ def test_bad_task_and_config_keys_rejected(tmp_path):
     cfg.write_text("task: nope\n")
     with pytest.raises(ValueError):
         load_config(cfg)
-    assert load_config(None, {"task": "detection"}).base_model.endswith("table-transformer-detection")
+    assert str(load_config(None, {"task": "detection"}).base_model).endswith(
+        "table-transformer-detection"
+    )
 
 
 def test_resolve_label2id_reports_missing_labels():

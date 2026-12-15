@@ -14,6 +14,7 @@ from app.services.storage import Storage
 
 DB = Annotated[Session, Depends(get_db)]
 
+
 @lru_cache
 def _storage() -> Storage:
     return Storage()

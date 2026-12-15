@@ -51,7 +51,12 @@ def sample_config(seed: int, language_mix: tuple[str, ...] = ("en", "pl")) -> Sy
 
 
 def _union(boxes: list[list[float]]) -> list[float]:
-    return [min(b[0] for b in boxes), min(b[1] for b in boxes), max(b[2] for b in boxes), max(b[3] for b in boxes)]
+    return [
+        min(b[0] for b in boxes),
+        min(b[1] for b in boxes),
+        max(b[2] for b in boxes),
+        max(b[3] for b in boxes),
+    ]
 
 
 def structure_boxes(t: GTTable) -> list[tuple[str, list[float]]]:
@@ -81,13 +86,22 @@ class Sample:
 class SyntheticTATRDataset(torch.utils.data.Dataset):
     """Deterministic dataset: ``seeds`` fully determine the content (document-level split unit)."""
 
-    def __init__(self, seeds: list[int], task: str, label2id: dict[str, int], max_side: int, padding: int = 20):
+    def __init__(
+        self,
+        seeds: list[int],
+        task: str,
+        label2id: dict[str, int],
+        max_side: int,
+        padding: int = 20,
+    ):
         if task not in ("detection", "structure"):
             raise ValueError("task must be 'detection' or 'structure'")
         self.seeds, self.task, self.max_side, self.padding = list(seeds), task, max_side, padding
         self.label2id = label2id
         self._cache: dict[int, list[Sample]] = {}
-        self.index: list[tuple[int, int]] = []  # (seed, table index) – structure has one sample per table
+        self.index: list[
+            tuple[int, int]
+        ] = []  # (seed, table index) – structure has one sample per table
         for s in self.seeds:
             n = 1 if task == "detection" else len(self._samples(s))
             self.index += [(s, i) for i in range(n)]
@@ -103,11 +117,24 @@ class SyntheticTATRDataset(torch.utils.data.Dataset):
         img = doc.image.convert("RGB")
         out: list[Sample] = []
         if self.task == "detection":
-            out.append(Sample(img, [t.bbox for t in doc.tables], [self.label2id["table"]] * len(doc.tables), f"synthetic-{seed}"))
+            out.append(
+                Sample(
+                    img,
+                    [t.bbox for t in doc.tables],
+                    [self.label2id["table"]] * len(doc.tables),
+                    f"synthetic-{seed}",
+                )
+            )
         else:
             for t in doc.tables:
-                x0, y0 = max(0, int(t.bbox[0]) - self.padding), max(0, int(t.bbox[1]) - self.padding)
-                x1, y1 = min(img.width, int(t.bbox[2]) + self.padding), min(img.height, int(t.bbox[3]) + self.padding)
+                x0, y0 = (
+                    max(0, int(t.bbox[0]) - self.padding),
+                    max(0, int(t.bbox[1]) - self.padding),
+                )
+                x1, y1 = (
+                    min(img.width, int(t.bbox[2]) + self.padding),
+                    min(img.height, int(t.bbox[3]) + self.padding),
+                )
                 crop = img.crop((x0, y0, x1, y1))
                 boxes, labels = [], []
                 for role, b in structure_boxes(t):
@@ -125,7 +152,10 @@ class SyntheticTATRDataset(torch.utils.data.Dataset):
         s = self._samples(seed)[k]
         k_scale = self.max_side / max(s.image.size)
         w, h = max(1, round(s.image.width * k_scale)), max(1, round(s.image.height * k_scale))
-        arr = (np.asarray(s.image.resize((w, h), Image.BICUBIC), dtype=np.float32) / 255.0 - MEAN) / STD
+        arr = (
+            np.asarray(s.image.resize((w, h), Image.Resampling.BICUBIC), dtype=np.float32) / 255.0
+            - MEAN
+        ) / STD
         boxes = torch.tensor(s.boxes, dtype=torch.float32).reshape(-1, 4)
         boxes = boxes * torch.tensor([k_scale] * 4)
         boxes[:, [0, 2]] = boxes[:, [0, 2]].clamp(0, w)

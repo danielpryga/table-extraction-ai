@@ -15,7 +15,9 @@ _pool: ThreadPoolExecutor | None = None
 def _get_pool() -> ThreadPoolExecutor:
     global _pool
     if _pool is None:
-        _pool = ThreadPoolExecutor(max_workers=get_settings().worker_concurrency, thread_name_prefix="job")
+        _pool = ThreadPoolExecutor(
+            max_workers=get_settings().worker_concurrency, thread_name_prefix="job"
+        )
     return _pool
 
 

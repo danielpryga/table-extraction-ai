@@ -43,6 +43,11 @@ class _Model:
         return object()
 
 
+def _rec(calls: list, tag: str, obj):
+    calls.append(tag)
+    return obj
+
+
 @pytest.fixture
 def stub(monkeypatch):
     proc = _Proc()
@@ -62,19 +67,25 @@ def test_structure_boxes_are_translated_back_to_page_coordinates(stub):
     page = Image.new("RGB", (1000, 1000), "white")
     table = BBox(200, 300, 600, 700)
     els = TableStructureRecognizer(crop_padding=20).recognize(page, table)
-    assert [e.label for e in els] == ["table row"]  # the 'table' label is dropped, low scores filtered
+    assert [e.label for e in els] == [
+        "table row"
+    ]  # the 'table' label is dropped, low scores filtered
     # the 440x440 crop (400 + 2*20 padding) sits at (180, 280); the stub row is its top half
     assert els[0].bbox == BBox(180, 280, 620, 500)
 
 
 def test_structure_input_is_resized_to_max_side_and_processor_resize_disabled(stub):
-    TableStructureRecognizer(max_side=1000).recognize(Image.new("RGB", (2000, 2000), "white"), BBox(0, 0, 800, 400))
+    TableStructureRecognizer(max_side=1000).recognize(
+        Image.new("RGB", (2000, 2000), "white"), BBox(0, 0, 800, 400)
+    )
     (size, do_resize) = stub.seen[0]
     assert max(size) == 1000 and do_resize is False
 
 
 def test_crop_is_clipped_to_image_bounds(stub):
-    els = TableStructureRecognizer(crop_padding=50).recognize(Image.new("RGB", (300, 300), "white"), BBox(0, 0, 300, 300))
+    els = TableStructureRecognizer(crop_padding=50).recognize(
+        Image.new("RGB", (300, 300), "white"), BBox(0, 0, 300, 300)
+    )
     assert all(e.bbox.x0 >= 0 and e.bbox.x1 <= 300 for e in els)
 
 
@@ -85,7 +96,7 @@ def test_resolve_device_falls_back_to_cpu_without_cuda():
 
 
 def test_model_cache_loads_each_model_once(monkeypatch):
-    calls = []
+    calls: list[str] = []
     import transformers
 
     class Fake:
@@ -95,8 +106,16 @@ def test_model_cache_loads_each_model_once(monkeypatch):
         def to(self, d):
             return self
 
-    monkeypatch.setattr(transformers.AutoImageProcessor, "from_pretrained", lambda *a, **k: calls.append("p") or object())
-    monkeypatch.setattr(transformers.TableTransformerForObjectDetection, "from_pretrained", lambda *a, **k: calls.append("m") or Fake())
+    monkeypatch.setattr(
+        transformers.AutoImageProcessor,
+        "from_pretrained",
+        lambda *a, **k: _rec(calls, "p", object()),
+    )
+    monkeypatch.setattr(
+        transformers.TableTransformerForObjectDetection,
+        "from_pretrained",
+        lambda *a, **k: _rec(calls, "m", Fake()),
+    )
     tatr_mod.clear_model_cache()
     tatr_mod._load("x/y", None, "cpu")
     tatr_mod._load("x/y", None, "cpu")
@@ -120,7 +139,9 @@ def test_classical_detector_ignores_blank_and_borderless_pages():
     from ml.datasets.synthetic import SynthConfig, generate_document
 
     doc = generate_document(SynthConfig(border_style="none"), seed=7)
-    assert ClassicalTableDetector().detect(doc.image) == [], "borderless tables are the baseline's known blind spot"
+    assert ClassicalTableDetector().detect(doc.image) == [], (
+        "borderless tables are the baseline's known blind spot"
+    )
 
 
 def test_perspective_correction_straightens_a_skewed_page():
@@ -131,9 +152,11 @@ def test_perspective_correction_straightens_a_skewed_page():
     page = np.full((600, 800, 3), 255, np.uint8)
     cv2.rectangle(page, (40, 40), (760, 560), (0, 0, 0), 3)
     cv2.putText(page, "TABLE", (300, 300), cv2.FONT_HERSHEY_SIMPLEX, 2, (0, 0, 0), 4)
-    src = np.float32([[0, 0], [800, 0], [800, 600], [0, 600]])
-    dst = np.float32([[60, 40], [730, 10], [790, 590], [10, 560]])
-    canvas = cv2.warpPerspective(page, cv2.getPerspectiveTransform(src, dst), (800, 600), borderValue=(60, 60, 60))
+    src = np.array([[0, 0], [800, 0], [800, 600], [0, 600]], dtype=np.float32)
+    dst = np.array([[60, 40], [730, 10], [790, 590], [10, 560]], dtype=np.float32)
+    canvas = cv2.warpPerspective(
+        page, cv2.getPerspectiveTransform(src, dst), (800, 600), borderValue=(60, 60, 60)
+    )
     fixed, applied = correct_perspective(canvas)
     assert applied and fixed.shape[0] > 300
     edge_dark = (fixed[:, :5].mean() + fixed[:5, :].mean()) / 2
@@ -162,7 +185,9 @@ def test_real_detection_and_structure_on_synthetic_fixture(synth_full_en):
     els = rec.recognize(page, dets[0].bbox)
     rows = [e for e in els if e.label == "table row"]
     cols = [e for e in els if e.label == "table column"]
-    assert len(rows) == synth_full_en.tables[0].n_rows and len(cols) == synth_full_en.tables[0].n_cols
+    assert (
+        len(rows) == synth_full_en.tables[0].n_rows and len(cols) == synth_full_en.tables[0].n_cols
+    )
     assert all(0.0 <= e.score <= 1.0 and e.bbox.area > 0 for e in els)
     assert det.last_latency_s > 0
 
@@ -171,7 +196,9 @@ def test_real_detection_and_structure_on_synthetic_fixture(synth_full_en):
 def test_real_end_to_end_reconstructs_text_of_native_pdf(synth_full_en):
     from ml.pipeline import PipelineConfig, TableExtractionPipeline
 
-    res = TableExtractionPipeline(PipelineConfig(languages=["en"])).process_document(synth_full_en.pdf_bytes)
+    res = TableExtractionPipeline(PipelineConfig(languages=["en"])).process_document(
+        synth_full_en.pdf_bytes
+    )
     t = res.pages[0].tables[0]
     gt = {(c.row, c.col): c.text.replace(" ", "") for c in synth_full_en.tables[0].cells}
     got = {(c.row, c.col): c.text.replace(" ", "") for c in t.cells}

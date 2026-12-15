@@ -67,13 +67,17 @@ def cmd_fetch(a: argparse.Namespace) -> int:
         return 0
     target = a.out / a.preset
     target.mkdir(parents=True, exist_ok=True)
-    snapshot_download(repo_id=p["repo"], repo_type="dataset", allow_patterns=wanted, local_dir=target)
+    snapshot_download(
+        repo_id=p["repo"], repo_type="dataset", allow_patterns=wanted, local_dir=target
+    )
     print(f"downloaded to {target}\nLicence: {p['license']}. Do not commit this directory.")
     return 0
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("list").set_defaults(fn=cmd_list)
     f = sub.add_parser("fetch")

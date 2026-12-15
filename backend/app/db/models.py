@@ -31,15 +31,23 @@ class Document(Base):
     kind: Mapped[str | None] = mapped_column(String(32))
     n_pages: Mapped[int | None] = mapped_column(Integer)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
-    pages: Mapped[list[DocumentPage]] = relationship(back_populates="document", cascade="all, delete-orphan", order_by="DocumentPage.page_index")
-    jobs: Mapped[list[ProcessingJob]] = relationship(back_populates="document", cascade="all, delete-orphan")
+    pages: Mapped[list[DocumentPage]] = relationship(
+        back_populates="document", cascade="all, delete-orphan", order_by="DocumentPage.page_index"
+    )
+    jobs: Mapped[list[ProcessingJob]] = relationship(
+        back_populates="document", cascade="all, delete-orphan"
+    )
 
 
 class DocumentPage(Base):
     __tablename__ = "document_pages"
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=_id)
-    document_id: Mapped[str] = mapped_column(ForeignKey("documents.id", ondelete="CASCADE"), index=True)
-    job_id: Mapped[str] = mapped_column(ForeignKey("processing_jobs.id", ondelete="CASCADE"), index=True)
+    document_id: Mapped[str] = mapped_column(
+        ForeignKey("documents.id", ondelete="CASCADE"), index=True
+    )
+    job_id: Mapped[str] = mapped_column(
+        ForeignKey("processing_jobs.id", ondelete="CASCADE"), index=True
+    )
     page_index: Mapped[int] = mapped_column(Integer)
     width: Mapped[int] = mapped_column(Integer)
     height: Mapped[int] = mapped_column(Integer)
@@ -65,8 +73,12 @@ class ModelVersion(Base):
 class ProcessingJob(Base):
     __tablename__ = "processing_jobs"
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=_id)
-    document_id: Mapped[str] = mapped_column(ForeignKey("documents.id", ondelete="CASCADE"), index=True)
-    status: Mapped[str] = mapped_column(String(16), default="queued", index=True)  # queued|running|succeeded|failed|cancelled
+    document_id: Mapped[str] = mapped_column(
+        ForeignKey("documents.id", ondelete="CASCADE"), index=True
+    )
+    status: Mapped[str] = mapped_column(
+        String(16), default="queued", index=True
+    )  # queued|running|succeeded|failed|cancelled
     progress: Mapped[float] = mapped_column(Float, default=0.0)
     message: Mapped[str | None] = mapped_column(String(255))
     config: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)
@@ -81,14 +93,18 @@ class ProcessingJob(Base):
     finished_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     duration_s: Mapped[float | None] = mapped_column(Float)
     document: Mapped[Document] = relationship(back_populates="jobs")
-    tables: Mapped[list[DetectedTable]] = relationship(back_populates="job", cascade="all, delete-orphan")
+    tables: Mapped[list[DetectedTable]] = relationship(
+        back_populates="job", cascade="all, delete-orphan"
+    )
     metrics: Mapped[list[ProcessingMetric]] = relationship(cascade="all, delete-orphan")
 
 
 class ProcessingMetric(Base):
     __tablename__ = "processing_metrics"
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=_id)
-    job_id: Mapped[str] = mapped_column(ForeignKey("processing_jobs.id", ondelete="CASCADE"), index=True)
+    job_id: Mapped[str] = mapped_column(
+        ForeignKey("processing_jobs.id", ondelete="CASCADE"), index=True
+    )
     name: Mapped[str] = mapped_column(String(64))
     value: Mapped[float] = mapped_column(Float)
 
@@ -96,8 +112,12 @@ class ProcessingMetric(Base):
 class DetectedTable(Base):
     __tablename__ = "detected_tables"
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=_id)
-    job_id: Mapped[str] = mapped_column(ForeignKey("processing_jobs.id", ondelete="CASCADE"), index=True)
-    document_id: Mapped[str] = mapped_column(ForeignKey("documents.id", ondelete="CASCADE"), index=True)
+    job_id: Mapped[str] = mapped_column(
+        ForeignKey("processing_jobs.id", ondelete="CASCADE"), index=True
+    )
+    document_id: Mapped[str] = mapped_column(
+        ForeignKey("documents.id", ondelete="CASCADE"), index=True
+    )
     page_index: Mapped[int] = mapped_column(Integer)
     bbox: Mapped[list[float]] = mapped_column(JSON)
     detection_score: Mapped[float] = mapped_column(Float)
@@ -110,14 +130,20 @@ class DetectedTable(Base):
     corrected: Mapped[bool] = mapped_column(Boolean, default=False)
     version: Mapped[int] = mapped_column(Integer, default=1)  # optimistic concurrency for edits
     job: Mapped[ProcessingJob] = relationship(back_populates="tables")
-    cells: Mapped[list[TableCell]] = relationship(back_populates="table", cascade="all, delete-orphan", order_by="TableCell.row, TableCell.col")
+    cells: Mapped[list[TableCell]] = relationship(
+        back_populates="table",
+        cascade="all, delete-orphan",
+        order_by="TableCell.row, TableCell.col",
+    )
     __table_args__ = (Index("ix_tables_doc_page", "document_id", "page_index"),)
 
 
 class TableCell(Base):
     __tablename__ = "table_cells"
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=_id)
-    table_id: Mapped[str] = mapped_column(ForeignKey("detected_tables.id", ondelete="CASCADE"), index=True)
+    table_id: Mapped[str] = mapped_column(
+        ForeignKey("detected_tables.id", ondelete="CASCADE"), index=True
+    )
     row: Mapped[int] = mapped_column(Integer)
     col: Mapped[int] = mapped_column(Integer)
     row_span: Mapped[int] = mapped_column(Integer, default=1)
@@ -137,7 +163,9 @@ class TableCell(Base):
 class OcrResult(Base):
     __tablename__ = "ocr_results"
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=_id)
-    page_id: Mapped[str] = mapped_column(ForeignKey("document_pages.id", ondelete="CASCADE"), index=True)
+    page_id: Mapped[str] = mapped_column(
+        ForeignKey("document_pages.id", ondelete="CASCADE"), index=True
+    )
     text: Mapped[str] = mapped_column(Text)
     bbox: Mapped[list[float]] = mapped_column(JSON)
     confidence: Mapped[float] = mapped_column(Float)
@@ -147,7 +175,9 @@ class OcrResult(Base):
 class UserCorrection(Base):
     __tablename__ = "user_corrections"
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=_id)
-    table_id: Mapped[str] = mapped_column(ForeignKey("detected_tables.id", ondelete="CASCADE"), index=True)
+    table_id: Mapped[str] = mapped_column(
+        ForeignKey("detected_tables.id", ondelete="CASCADE"), index=True
+    )
     action: Mapped[str] = mapped_column(String(32))  # cell_edit | structure_edit
     detail: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
@@ -156,7 +186,9 @@ class UserCorrection(Base):
 class ExportRecord(Base):
     __tablename__ = "export_records"
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=_id)
-    document_id: Mapped[str] = mapped_column(ForeignKey("documents.id", ondelete="CASCADE"), index=True)
+    document_id: Mapped[str] = mapped_column(
+        ForeignKey("documents.id", ondelete="CASCADE"), index=True
+    )
     table_ids: Mapped[list[str]] = mapped_column(JSON, default=list)
     format: Mapped[str] = mapped_column(String(12))
     filename: Mapped[str] = mapped_column(String(160))

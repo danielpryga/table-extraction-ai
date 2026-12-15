@@ -80,9 +80,9 @@ def estimate_skew_angle(gray: np.ndarray, max_angle: float = 10.0, step: float =
         return _profile_score(cv2.warpAffine(ink, m, (ws, hs), flags=cv2.INTER_NEAREST))
 
     coarse = np.arange(-max_angle, max_angle + 1e-9, 1.0)
-    best = float(max(coarse, key=score))
+    best = float(max((float(a) for a in coarse), key=score))
     fine = np.arange(best - 1.0, best + 1.0 + 1e-9, step)
-    best = float(max((a for a in fine if abs(a) <= max_angle), key=score, default=best))
+    best = float(max((float(a) for a in fine if abs(a) <= max_angle), key=score, default=best))
     # Require a real gain over the unrotated image; otherwise treat as straight.
     return best if score(best) > score(0.0) * 1.02 else 0.0
 
@@ -110,7 +110,7 @@ def _rotate_bound(img: np.ndarray, angle: float, fill: int = 255) -> np.ndarray:
     m = cv2.getRotationMatrix2D((w / 2, h / 2), angle, 1.0)
     return cv2.warpAffine(
         img, m, (w, h), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_CONSTANT,
-        borderValue=(fill, fill, fill) if img.ndim == 3 else fill,
+        borderValue=(fill, fill, fill) if img.ndim == 3 else (fill,),
     )  # fmt: skip
 
 

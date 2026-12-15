@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "table-extraction-ai"
 version = "0.1.0"
 description = "Detect, recognize and extract tables from PDFs, scans and images into structured data."
-readme = "../README.md"
+readme = "README.md"
 requires-python = ">=3.12,<3.13"
 license = { text = "MIT" }
 dependencies = [
@@ -41,6 +41,7 @@ dependencies = [
   "pytesseract>=0.3.13",
   "filetype>=1.2",
   "pyyaml>=6.0",
+  "psutil>=6.0",
 ]
 
 [project.optional-dependencies]
@@ -99,7 +100,10 @@ ignore = ["S101", "E501", "RUF001", "RUF015", "RUF046", "C408"]
 
 [tool.ruff.lint.per-file-ignores]
 "tests/*" = ["S", "B"]
-"../ml/tests/*" = ["S", "B"]
+"../ml/tests/*" = ["S", "B", "RUF012", "RUF017"]
+# Seeded PRNGs are deliberate here: reproducible synthetic data and splits, not security.
+"../ml/datasets/*" = ["S311"]
+"../ml/training/data.py" = ["S311", "RUF003"]
 
 [tool.mypy]
 python_version = "3.12"
@@ -108,3 +112,7 @@ warn_unused_ignores = true
 ignore_missing_imports = true
 check_untyped_defs = true
 plugins = ["pydantic.mypy"]
+
+[tool.bandit]
+exclude_dirs = ["tests", "../ml/tests", ".venv"]
+skips = ["B101"]

@@ -1,0 +1,20 @@
+# Optional NVIDIA GPU override:  docker compose -f docker-compose.yml -f docker-compose.gpu.yml up --build
+# Requires the NVIDIA Container Toolkit on the host. Not exercised on the author's machine (AMD GPU, no CUDA):
+# the CPU stack is the tested configuration.
+x-gpu: &gpu
+  build:
+    args:
+      TORCH_INDEX: https://download.pytorch.org/whl/cu124
+  environment:
+    TEA_INFERENCE_DEVICE: cuda
+  deploy:
+    resources:
+      reservations:
+        devices:
+          - driver: nvidia
+            count: 1
+            capabilities: [gpu]
+
+services:
+  backend: *gpu
+  worker: *gpu

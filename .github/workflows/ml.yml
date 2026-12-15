@@ -1,0 +1,31 @@
+name: ML (real models)
+
+# Downloads model weights and runs the slow tests and the benchmark smoke test.
+# Manual / weekly only: it needs several GB of bandwidth and is not part of PR checks.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 3 * * 0"
+
+permissions:
+  contents: read
+
+jobs:
+  real-models:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip, cache-dependency-path: backend/pyproject.toml }
+      - uses: actions/cache@v4
+        with: { path: ~/.cache/huggingface, key: hf-tatr-v1 }
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libgl1 fonts-dejavu-core tesseract-ocr
+      - run: pip install -e "backend[dev,synthetic,onnx]" pytesseract --extra-index-url https://download.pytorch.org/whl/cpu
+      - name: Model tests (TATR, training smoke, ONNX parity)
+        working-directory: backend
+        run: pytest -m "model or tesseract" -q
+      - name: Quick benchmark (not representative; proves the harness runs)
+        run: PYTHONPATH=. python benchmarks/run_benchmarks.py --quick --experiments detection structure --out /tmp/bench-quick
+      - uses: actions/upload-artifact@v4
+        with: { name: quick-benchmark, path: /tmp/bench-quick }

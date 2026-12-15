@@ -73,7 +73,9 @@ def benchmarks():
     return runs
 
 
-@router.get("/training/runs", summary="Logged fine-tuning runs (metrics.jsonl written by ml/training)")
+@router.get(
+    "/training/runs", summary="Logged fine-tuning runs (metrics.jsonl written by ml/training)"
+)
 def training_runs():
     """Returns per-epoch metrics of real runs only; [] when nothing has been trained."""
     d = get_settings().training_runs_dir
@@ -84,10 +86,24 @@ def training_runs():
             if not f.exists():
                 continue
             try:
-                rows = [json.loads(line) for line in f.read_text(encoding="utf-8").splitlines() if line.strip()]
-                meta = json.loads((run / "meta.json").read_text(encoding="utf-8")) if (run / "meta.json").exists() else {}
+                rows = [
+                    json.loads(line)
+                    for line in f.read_text(encoding="utf-8").splitlines()
+                    if line.strip()
+                ]
+                meta = (
+                    json.loads((run / "meta.json").read_text(encoding="utf-8"))
+                    if (run / "meta.json").exists()
+                    else {}
+                )
             except (OSError, json.JSONDecodeError):
                 log.warning("unreadable training run", extra={"path": str(run)})
                 continue
-            out.append({"id": run.name, "task": meta.get("task", "unknown"), "metrics": [r for r in rows if "epoch" in r]})
+            out.append(
+                {
+                    "id": run.name,
+                    "task": meta.get("task", "unknown"),
+                    "metrics": [r for r in rows if "epoch" in r],
+                }
+            )
     return out

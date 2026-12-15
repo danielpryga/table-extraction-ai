@@ -29,7 +29,9 @@ class Storage:
     def read_upload(self, stored_name: str) -> bytes:
         return self.upload_path(stored_name).read_bytes()
 
-    def save_page_image(self, document_id: str, job_id: str, page_index: int, image: Image.Image) -> str:
+    def save_page_image(
+        self, document_id: str, job_id: str, page_index: int, image: Image.Image
+    ) -> str:
         name = f"{document_id}_{job_id}_{page_index}.png"
         image.save(resolve_within(self.root, "pages", name), format="PNG", optimize=False)
         return name

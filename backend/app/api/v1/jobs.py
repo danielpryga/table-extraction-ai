@@ -24,14 +24,18 @@ def _out(job: m.ProcessingJob, filename: str | None = None, n_tables: int | None
 @router.get("", response_model=dict, summary="List processing jobs (history)")
 def list_jobs(
     db: DB,
-    status: str | None = Query(None, description="Comma-separated: queued,running,succeeded,failed,cancelled"),
+    status: str | None = Query(
+        None, description="Comma-separated: queued,running,succeeded,failed,cancelled"
+    ),
     q: str | None = Query(None, max_length=100),
     sort: Literal["created_at", "duration_s", "status", "progress"] = "created_at",
     desc: bool = True,
     limit: int = Query(25, ge=1, le=200),
     offset: int = Query(0, ge=0),
 ):
-    rows, total = JobRepository(db).list(status=status, q=q, sort=sort, desc=desc, limit=limit, offset=offset)
+    rows, total = JobRepository(db).list(
+        status=status, q=q, sort=sort, desc=desc, limit=limit, offset=offset
+    )
     return {"items": [_out(j, fn, n).model_dump(mode="json") for j, fn, n in rows], "total": total}
 
 
@@ -61,13 +65,17 @@ def cancel_job(job_id: str, db: DB):
     return _out(job, job.document.filename)
 
 
-@router.post("/{job_id}/reprocess", response_model=JobOut, status_code=201, summary="Run the document again")
+@router.post(
+    "/{job_id}/reprocess", response_model=JobOut, status_code=201, summary="Run the document again"
+)
 def reprocess(job_id: str, db: DB, options: Annotated[ProcessingOptions | None, Body()] = None):
     old = job_or_404(db, job_id)
     if old.document.jobs and any(j.status in ("queued", "running") for j in old.document.jobs):
         raise AppError(409, "job_active", "Another job for this document is still active")
     cfg = options.model_dump() if options else dict(old.config)
-    job = m.ProcessingJob(document_id=old.document_id, config=cfg, reprocess_of=old.id, message="Queued")
+    job = m.ProcessingJob(
+        document_id=old.document_id, config=cfg, reprocess_of=old.id, message="Queued"
+    )
     db.add(job)
     db.commit()
     submit_job(job.id)

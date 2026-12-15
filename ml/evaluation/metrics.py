@@ -113,7 +113,9 @@ def detection_scores(
                            float(np.mean(ious)) if ious else 0.0)  # fmt: skip
 
 
-def average_precision(per_image: list[tuple[list[tuple[BBox, float]], list[BBox]]], iou_thr: float) -> float:
+def average_precision(
+    per_image: list[tuple[list[tuple[BBox, float]], list[BBox]]], iou_thr: float
+) -> float:
     """All-point interpolated AP (area under the monotone precision envelope)."""
     records: list[tuple[float, bool]] = []
     n_gt = 0
@@ -214,7 +216,11 @@ def _tree_edit_distance(t1: _Node, t2: _Node) -> float:
                 for y in range(1, n):
                     ii, jj = l1[i] + x - 1, l2[j] + y - 1
                     if l1[ii] == l1[i] and l2[jj] == l2[j]:
-                        fd[x, y] = min(fd[x - 1, y] + 1, fd[x, y - 1] + 1, fd[x - 1, y - 1] + _rename_cost(n1[ii], n2[jj]))
+                        fd[x, y] = min(
+                            fd[x - 1, y] + 1,
+                            fd[x, y - 1] + 1,
+                            fd[x - 1, y - 1] + _rename_cost(n1[ii], n2[jj]),
+                        )
                         td[ii, jj] = fd[x, y]
                     else:
                         p, q = l1[ii] - l1[i], l2[jj] - l2[j]
@@ -261,15 +267,24 @@ def grits(
     (columns fixed) and columns (rows fixed), as in the factored heuristic of the original paper.
     """
     if not pred or not gt or not pred[0] or not gt[0]:
-        return (1.0, 1.0, 1.0) if (not pred or not pred[0]) and (not gt or not gt[0]) else (0.0, 0.0, 0.0)
+        return (
+            (1.0, 1.0, 1.0)
+            if (not pred or not pred[0]) and (not gt or not gt[0])
+            else (0.0, 0.0, 0.0)
+        )
     m, n, p, q = len(pred), len(pred[0]), len(gt), len(gt[0])
-    cell = np.array([[[[sim(pred[i][j], gt[k][l]) for l in range(q)] for k in range(p)] for j in range(n)] for i in range(m)])
+    cell = np.array(
+        [
+            [[[sim(pred[i][j], gt[k][c]) for c in range(q)] for k in range(p)] for j in range(n)]
+            for i in range(m)
+        ]
+    )
     col_pairs = [(j, j) for j in range(min(n, q))]
     best = 0.0
     for _ in range(iters):
         row_sim = np.zeros((m, p))
-        for j, l in col_pairs:
-            row_sim += cell[:, j, :, l]
+        for j, c in col_pairs:
+            row_sim += cell[:, j, :, c]
         _, row_pairs = _align_1d(row_sim)
         col_sim = np.zeros((n, q))
         for i, k in row_pairs:
@@ -283,7 +298,9 @@ def grits(
     return prec, rec, (2 * best / (m * n + p * q))
 
 
-def _dense(cells: list[dict], n_rows: int, n_cols: int, field: Callable[[dict], object]) -> list[list]:
+def _dense(
+    cells: list[dict], n_rows: int, n_cols: int, field: Callable[[dict], object]
+) -> list[list]:
     """Dense grid where every covered position holds the anchor cell's attribute (GriTS convention)."""
     g: list[list] = [[None] * n_cols for _ in range(n_rows)]
     for c in cells:
@@ -297,27 +314,29 @@ def grits_top(pred_cells, pred_shape, gt_cells, gt_shape) -> float:
     """Topology: each position holds (row_span, col_span, offset inside the span)."""
 
     def topo(cells, shape):
-        g = [[None] * shape[1] for _ in range(shape[0])]
+        g: list[list] = [[None] * shape[1] for _ in range(shape[0])]
         for c in cells:
             for r in range(c["row"], min(c["row"] + c["row_span"], shape[0])):
                 for k in range(c["col"], min(c["col"] + c["col_span"], shape[1])):
                     g[r][k] = (c["row_span"], c["col_span"], r - c["row"], k - c["col"])
         return g
 
-    return grits(topo(pred_cells, pred_shape), topo(gt_cells, gt_shape), lambda a, b: float(a == b))[2]
+    return grits(
+        topo(pred_cells, pred_shape), topo(gt_cells, gt_shape), lambda a, b: float(a == b)
+    )[2]
 
 
 def grits_con(pred_cells, pred_shape, gt_cells, gt_shape) -> float:
     """Content: text similarity (normalised edit distance) at aligned positions."""
-    a = _dense(pred_cells, *pred_shape, lambda c: c["text"])
-    b = _dense(gt_cells, *gt_shape, lambda c: c["text"])
-    return grits(a, b, lambda x, y: text_similarity(x or "", y or ""))[2]
+    a = _dense(pred_cells, pred_shape[0], pred_shape[1], lambda c: c["text"])
+    b = _dense(gt_cells, gt_shape[0], gt_shape[1], lambda c: c["text"])
+    return grits(a, b, lambda x, y: text_similarity(str(x or ""), str(y or "")))[2]
 
 
 def grits_loc(pred_cells, pred_shape, gt_cells, gt_shape) -> float:
     """Location: IoU of cell bounding boxes at aligned positions."""
-    a = _dense(pred_cells, *pred_shape, lambda c: c["bbox"])
-    b = _dense(gt_cells, *gt_shape, lambda c: c["bbox"])
+    a = _dense(pred_cells, pred_shape[0], pred_shape[1], lambda c: c["bbox"])
+    b = _dense(gt_cells, gt_shape[0], gt_shape[1], lambda c: c["bbox"])
 
     def iou(x, y):
         return 0.0 if x is None or y is None else BBox.from_any(x).iou(BBox.from_any(y))
@@ -345,4 +364,8 @@ def cell_accuracy(pred_cells: list[dict], gt_cells: list[dict], require_span: bo
 
 
 def exact_table_match(pred_cells, pred_shape, gt_cells, gt_shape) -> bool:
-    return pred_shape == gt_shape and len(pred_cells) == len(gt_cells) and cell_accuracy(pred_cells, gt_cells) == 1.0
+    return (
+        pred_shape == gt_shape
+        and len(pred_cells) == len(gt_cells)
+        and cell_accuracy(pred_cells, gt_cells) == 1.0
+    )

@@ -4,10 +4,10 @@ from __future__ import annotations
 
 from functools import lru_cache
 from pathlib import Path
-from typing import Literal
+from typing import Annotated, Literal
 
 from pydantic import Field, field_validator
-from pydantic_settings import BaseSettings, SettingsConfigDict
+from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
 
 class Settings(BaseSettings):
@@ -37,14 +37,17 @@ class Settings(BaseSettings):
     rate_limit_default: str = "300/minute"
     rate_limit_upload: str = "30/minute"
     rate_limit_storage: str = "memory://"  # use the redis URL when running several API workers
-    trust_proxy_headers: bool = False  # honour X-Forwarded-For (only behind a trusted reverse proxy)
+    trust_proxy_headers: bool = (
+        False  # honour X-Forwarded-For (only behind a trusted reverse proxy)
+    )
 
-    cors_origins: list[str] = ["http://localhost:5173", "http://localhost:8080"]
+    # NoDecode: accept comma-separated env values (TEA_CORS_ORIGINS=a,b) instead of requiring JSON.
+    cors_origins: Annotated[list[str], NoDecode] = ["http://localhost:5173", "http://localhost:8080"]
 
     # ML defaults
     inference_device: str = "cpu"  # cpu | cuda | auto
     default_ocr_engine: str = "auto"
-    default_languages: list[str] = ["en"]
+    default_languages: Annotated[list[str], NoDecode] = ["en"]
     render_dpi: float = 200.0
     detection_threshold: float = 0.7
     structure_threshold: float = 0.6

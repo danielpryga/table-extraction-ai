@@ -93,7 +93,9 @@ def fake_models(monkeypatch):
 def processed(client, fake_models, doc_pl):
     """A document uploaded and processed with the fake models. Returns (document_id, job_id)."""
     fake_models["doc"] = doc_pl
-    r = client.post("/api/v1/documents", files={"file": ("report.pdf", doc_pl.pdf_bytes, "application/pdf")})
+    r = client.post(
+        "/api/v1/documents", files={"file": ("report.pdf", doc_pl.pdf_bytes, "application/pdf")}
+    )
     assert r.status_code == 201, r.text
     body = r.json()
     return body["document"]["id"], body["job"]["id"]

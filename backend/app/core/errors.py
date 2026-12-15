@@ -21,7 +21,14 @@ class AppError(Exception):
 
 
 def _body(code: str, message: str, details: object | None = None) -> dict:
-    return {"error": {"code": code, "message": message, "details": details, "request_id": request_id_var.get()}}
+    return {
+        "error": {
+            "code": code,
+            "message": message,
+            "details": details,
+            "request_id": request_id_var.get(),
+        }
+    }
 
 
 def install_error_handlers(app: FastAPI) -> None:
@@ -31,12 +38,20 @@ def install_error_handlers(app: FastAPI) -> None:
 
     @app.exception_handler(RequestValidationError)
     async def _val(_: Request, exc: RequestValidationError):
-        details = [{"loc": list(e["loc"]), "msg": e["msg"], "type": e["type"]} for e in exc.errors()]
-        return JSONResponse(_body("validation_error", "Request validation failed", details), status_code=422)
+        details = [
+            {"loc": list(e["loc"]), "msg": e["msg"], "type": e["type"]} for e in exc.errors()
+        ]
+        return JSONResponse(
+            _body("validation_error", "Request validation failed", details), status_code=422
+        )
 
     @app.exception_handler(StarletteHTTPException)
     async def _http(_: Request, exc: StarletteHTTPException):
-        return JSONResponse(_body(f"http_{exc.status_code}", str(exc.detail)), status_code=exc.status_code, headers=exc.headers)
+        return JSONResponse(
+            _body(f"http_{exc.status_code}", str(exc.detail)),
+            status_code=exc.status_code,
+            headers=exc.headers,
+        )
 
     @app.exception_handler(Exception)
     async def _unhandled(_: Request, exc: Exception):

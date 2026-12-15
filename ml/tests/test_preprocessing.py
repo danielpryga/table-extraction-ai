@@ -21,7 +21,7 @@ def text_page(n_lines=14, size=(700, 500)) -> Image.Image:
 
 
 def rotate(img: Image.Image, deg: float) -> Image.Image:
-    return img.rotate(deg, expand=False, fillcolor="white", resample=Image.BICUBIC)
+    return img.rotate(deg, expand=False, fillcolor="white", resample=Image.Resampling.BICUBIC)
 
 
 @pytest.mark.parametrize("applied", [-4.0, -1.5, 2.0, 5.0])

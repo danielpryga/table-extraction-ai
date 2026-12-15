@@ -17,14 +17,19 @@ def _post(client, name, data, ctype="application/octet-stream", **kw):
     return client.post(f"{API}/documents", files={"file": (name, data, ctype)}, **kw)
 
 
-@pytest.mark.parametrize("name", ["../../etc/passwd", "..\\..\\windows\\system32\\x.pdf", "a/b/c.pdf", "CON.pdf", "", "....pdf"])
+@pytest.mark.parametrize(
+    "name",
+    ["../../etc/passwd", "..\\..\\windows\\system32\\x.pdf", "a/b/c.pdf", "CON.pdf", "", "....pdf"],
+)
 def test_safe_filename_strips_paths_and_reserved_names(name):
     out = safe_filename(name)
     assert "/" not in out and "\\" not in out and ".." not in out and out not in {"CON", "CON.pdf"}
 
 
 def test_safe_filename_unicode_and_length():
-    assert safe_filename("Rapórt żółć.pdf") == "Raport z.pdf" or safe_filename("Rapórt żółć.pdf").endswith(".pdf")
+    assert safe_filename("Rapórt żółć.pdf") == "Raport z.pdf" or safe_filename(
+        "Rapórt żółć.pdf"
+    ).endswith(".pdf")
     assert len(safe_filename("a" * 500 + ".pdf")) <= 120
 
 
@@ -64,10 +69,16 @@ def test_zip_bomb_container_is_not_accepted(client):
     assert _post(client, "bomb.pdf", buf.getvalue(), "application/pdf").status_code == 415
 
 
-@pytest.mark.parametrize("data", [b"%PDF-1.7\n%%EOF", b"%PDF-1.4\n1 0 obj\n<<>>\nendobj\ntrailer<<>>", b"%PDF-" + b"A" * 2000])
+@pytest.mark.parametrize(
+    "data",
+    [b"%PDF-1.7\n%%EOF", b"%PDF-1.4\n1 0 obj\n<<>>\nendobj\ntrailer<<>>", b"%PDF-" + b"A" * 2000],
+)
 def test_malformed_pdf_returns_422_not_500(client, data):
     r = _post(client, "bad.pdf", data, "application/pdf")
-    assert r.status_code in (415, 422) and r.json()["error"]["code"] in ("invalid_document", "unsupported_media_type")
+    assert r.status_code in (415, 422) and r.json()["error"]["code"] in (
+        "invalid_document",
+        "unsupported_media_type",
+    )
 
 
 def test_empty_file_rejected(client):
@@ -112,8 +123,9 @@ def test_errors_never_leak_stack_traces(client, monkeypatch):
     from app.services import stats
 
     monkeypatch.setattr(stats, "overview", lambda *a, **k: 1 / 0)
-    from app.main import create_app
     from fastapi.testclient import TestClient
+
+    from app.main import create_app
 
     with TestClient(create_app(), raise_server_exceptions=False) as c:
         r = c.get(f"{API}/stats/overview")
@@ -123,7 +135,9 @@ def test_errors_never_leak_stack_traces(client, monkeypatch):
 
 def test_security_headers_and_request_id(client):
     r = client.get(f"{API}/health", headers={"X-Request-ID": "abc123"})
-    assert r.headers["x-request-id"] == "abc123" and r.headers["x-content-type-options"] == "nosniff"
+    assert (
+        r.headers["x-request-id"] == "abc123" and r.headers["x-content-type-options"] == "nosniff"
+    )
     assert "x-request-id" in client.get(f"{API}/health").headers
 
 
@@ -157,7 +171,10 @@ def test_upload_has_stricter_budget_than_default(monkeypatch, doc_en):
 
     monkeypatch.setattr(get_settings(), "rate_limit_upload", "2/minute")
     with TestClient(create_app()) as c:
-        codes = [c.post(f"{API}/documents", files={"file": ("x.txt", b"hi", "text/plain")}).status_code for _ in range(4)]
+        codes = [
+            c.post(f"{API}/documents", files={"file": ("x.txt", b"hi", "text/plain")}).status_code
+            for _ in range(4)
+        ]
         assert c.get(f"{API}/models").status_code == 200
     assert codes == [415, 415, 429, 429]
 
@@ -170,9 +187,26 @@ def test_forwarded_for_ignored_unless_proxy_trusted(monkeypatch):
 
     monkeypatch.setattr(get_settings(), "rate_limit_default", "2/minute")
     with TestClient(create_app()) as c:  # spoofing a new IP per request must not bypass the limit
-        codes = [c.get(f"{API}/models", headers={"X-Forwarded-For": f"10.0.0.{i}"}).status_code for i in range(4)]
+        codes = [
+            c.get(f"{API}/models", headers={"X-Forwarded-For": f"10.0.0.{i}"}).status_code
+            for i in range(4)
+        ]
     assert codes == [200, 200, 429, 429]
     monkeypatch.setattr(get_settings(), "trust_proxy_headers", True)
     with TestClient(create_app()) as c:
-        codes = [c.get(f"{API}/models", headers={"X-Forwarded-For": f"10.0.1.{i}"}).status_code for i in range(4)]
+        codes = [
+            c.get(f"{API}/models", headers={"X-Forwarded-For": f"10.0.1.{i}"}).status_code
+            for i in range(4)
+        ]
     assert codes == [200] * 4
+
+
+def test_list_settings_accept_comma_separated_env(monkeypatch):
+    """Docker/compose pass lists as plain comma-separated strings, not JSON."""
+    from app.core.config import Settings
+
+    monkeypatch.setenv("TEA_CORS_ORIGINS", "http://a.example, http://b.example")
+    monkeypatch.setenv("TEA_DEFAULT_LANGUAGES", "en,pl")
+    s = Settings()
+    assert s.cors_origins == ["http://a.example", "http://b.example"]
+    assert s.default_languages == ["en", "pl"]

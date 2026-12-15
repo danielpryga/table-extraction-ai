@@ -25,7 +25,11 @@ def test_retries_exhausted_marks_failed_with_code(client, fake_models, doc_en):
     fake_models.update(doc=doc_en, fail_times=99)
     _, job_id = _upload(client, doc_en.pdf_bytes)
     job = client.get(f"{API}/jobs/{job_id}").json()
-    assert job["status"] == "failed" and job["error_code"] == "processing_error" and job["attempts"] == 2
+    assert (
+        job["status"] == "failed"
+        and job["error_code"] == "processing_error"
+        and job["attempts"] == 2
+    )
     assert "transient failure" in job["error"]
 
 
@@ -56,7 +60,9 @@ def test_cancel_queued_job_never_runs(client, monkeypatch, doc_en, db):
     monkeypatch.setattr(get_settings(), "job_execution", "thread")  # make submit a no-op below
     from app.services import dispatch
 
-    monkeypatch.setattr(dispatch, "_get_pool", lambda: type("P", (), {"submit": lambda *a, **k: None})())
+    monkeypatch.setattr(
+        dispatch, "_get_pool", lambda: type("P", (), {"submit": lambda *a, **k: None})()
+    )
     _, job_id = _upload(client, doc_en.pdf_bytes)
     assert client.get(f"{API}/jobs/{job_id}").json()["status"] == "queued"
     r = client.post(f"{API}/jobs/{job_id}/cancel")
@@ -80,8 +86,13 @@ def test_cancel_running_job_is_honoured_between_tables(client, fake_models, doc_
                 s.commit()
             return super().detect(image)
 
-    monkeypatch.setattr(pipeline_factory, "build_pipeline", lambda o, n=None: TableExtractionPipeline(
-        PipelineConfig(), CancellingDetector(doc_en), GTRecognizer(doc_en)))
+    monkeypatch.setattr(
+        pipeline_factory,
+        "build_pipeline",
+        lambda o, n=None: TableExtractionPipeline(
+            PipelineConfig(), CancellingDetector(doc_en), GTRecognizer(doc_en)
+        ),
+    )
     _, job_id = _upload(client, doc_en.pdf_bytes)
     job = client.get(f"{API}/jobs/{job_id}").json()
     assert job["status"] == "cancelled"
@@ -99,10 +110,16 @@ def test_reprocess_creates_new_job_linked_to_old(client, processed):
     r = client.post(f"{API}/jobs/{job_id}/reprocess", json={"languages": ["pl"], "dpi": 150})
     assert r.status_code == 201
     new = r.json()
-    assert new["reprocess_of"] == job_id and new["config"]["dpi"] == 150 and new["status"] == "succeeded"
+    assert (
+        new["reprocess_of"] == job_id
+        and new["config"]["dpi"] == 150
+        and new["status"] == "succeeded"
+    )
     assert len(client.get(f"{API}/documents/{doc_id}").json()["jobs"]) == 2
     tables = client.get(f"{API}/documents/{doc_id}/tables").json()
-    assert len(tables) == 1 and tables[0]["job_id"] == new["id"], "tables come from the latest successful job"
+    assert len(tables) == 1 and tables[0]["job_id"] == new["id"], (
+        "tables come from the latest successful job"
+    )
 
 
 def test_run_job_is_idempotent(client, processed, db):
@@ -110,7 +127,9 @@ def test_run_job_is_idempotent(client, processed, db):
     before = db.scalar(select(func.count(m.TableCell.id)))
     assert run_job(job_id) == "succeeded"
     db.expire_all()
-    assert db.scalar(select(func.count(m.TableCell.id))) == before, "re-running must replace, not duplicate"
+    assert db.scalar(select(func.count(m.TableCell.id))) == before, (
+        "re-running must replace, not duplicate"
+    )
 
 
 def test_error_classification():

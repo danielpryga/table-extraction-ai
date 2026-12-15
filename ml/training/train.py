@@ -79,7 +79,7 @@ def load_config(path: Path | None, overrides: dict | None = None) -> TrainConfig
 
 def seed_everything(seed: int) -> None:
     random.seed(seed)
-    np.random.seed(seed)  # noqa: NPY002
+    np.random.seed(seed)
     torch.manual_seed(seed)
 
 
@@ -92,7 +92,9 @@ def resolve_label2id(model_config, task: str) -> dict[str, int]:
     return label2id
 
 
-def _run_epoch(model, loader, device, optimizer=None, grad_accum=1, grad_clip=0.0, max_steps=None) -> float:
+def _run_epoch(
+    model, loader, device, optimizer=None, grad_accum=1, grad_clip=0.0, max_steps=None
+) -> float:
     train = optimizer is not None
     model.train(train)
     total, n, step = 0.0, 0, 0
@@ -101,7 +103,11 @@ def _run_epoch(model, loader, device, optimizer=None, grad_accum=1, grad_clip=0.
     with torch.set_grad_enabled(train):
         for i, batch in enumerate(loader):
             labels = [{k: v.to(device) for k, v in lab.items()} for lab in batch["labels"]]
-            out = model(pixel_values=batch["pixel_values"].to(device), pixel_mask=batch["pixel_mask"].to(device), labels=labels)
+            out = model(
+                pixel_values=batch["pixel_values"].to(device),
+                pixel_mask=batch["pixel_mask"].to(device),
+                labels=labels,
+            )
             loss = out.loss
             if not torch.isfinite(loss):
                 raise FloatingPointError(f"non-finite loss at batch {i}: {loss.item()}")
@@ -129,11 +135,15 @@ def train(cfg: TrainConfig) -> dict:
     out.mkdir(parents=True, exist_ok=True)
 
     splits = synthetic_seed_splits(cfg.n_train, cfg.n_val, cfg.n_test, cfg.split_base_seed)
-    assert_no_leakage(splits)
+    assert_no_leakage(dict(splits))
 
-    model = TableTransformerForObjectDetection.from_pretrained(cfg.base_model).to(cfg.device)
+    model = TableTransformerForObjectDetection.from_pretrained(cfg.base_model)
+    model.to(cfg.device)  # type: ignore[arg-type]  # transformers wraps .to() with a mistyped decorator
     label2id = resolve_label2id(model.config, cfg.task)
-    ds = {k: SyntheticTATRDataset(splits[k], cfg.task, label2id, cfg.max_side) for k in ("train", "val")}
+    ds = {
+        k: SyntheticTATRDataset(splits[k], cfg.task, label2id, cfg.max_side)
+        for k in ("train", "val")
+    }
     assert_no_leakage({k: v.doc_ids for k, v in ds.items()})
 
     if cfg.freeze_backbone:
@@ -142,13 +152,28 @@ def train(cfg: TrainConfig) -> dict:
                 p.requires_grad_(False)
     backbone = [p for n_, p in model.named_parameters() if "backbone" in n_ and p.requires_grad]
     rest = [p for n_, p in model.named_parameters() if "backbone" not in n_ and p.requires_grad]
-    groups = [{"params": rest, "lr": cfg.lr}] + ([{"params": backbone, "lr": cfg.lr_backbone}] if backbone else [])
+    groups = [{"params": rest, "lr": cfg.lr}] + (
+        [{"params": backbone, "lr": cfg.lr_backbone}] if backbone else []
+    )
     opt = torch.optim.AdamW(groups, weight_decay=cfg.weight_decay)
 
     gen = torch.Generator().manual_seed(cfg.seed)
     loaders = {
-        "train": torch.utils.data.DataLoader(ds["train"], cfg.batch_size, shuffle=True, collate_fn=collate, generator=gen, num_workers=cfg.num_workers),
-        "val": torch.utils.data.DataLoader(ds["val"], cfg.batch_size, shuffle=False, collate_fn=collate, num_workers=cfg.num_workers),
+        "train": torch.utils.data.DataLoader(
+            ds["train"],
+            cfg.batch_size,
+            shuffle=True,
+            collate_fn=collate,
+            generator=gen,
+            num_workers=cfg.num_workers,
+        ),
+        "val": torch.utils.data.DataLoader(
+            ds["val"],
+            cfg.batch_size,
+            shuffle=False,
+            collate_fn=collate,
+            num_workers=cfg.num_workers,
+        ),
     }
     import transformers
 
@@ -171,9 +196,16 @@ def train(cfg: TrainConfig) -> dict:
     best, bad, history = float("inf"), 0, []
     for epoch in range(1, cfg.epochs + 1):
         t0 = time.perf_counter()
-        tr = _run_epoch(model, loaders["train"], cfg.device, opt, cfg.grad_accum, cfg.grad_clip, cfg.max_steps)
+        tr = _run_epoch(
+            model, loaders["train"], cfg.device, opt, cfg.grad_accum, cfg.grad_clip, cfg.max_steps
+        )
         va = _run_epoch(model, loaders["val"], cfg.device)
-        row = {"epoch": epoch, "train_loss": tr, "val_loss": va, "seconds": round(time.perf_counter() - t0, 1)}
+        row = {
+            "epoch": epoch,
+            "train_loss": tr,
+            "val_loss": va,
+            "seconds": round(time.perf_counter() - t0, 1),
+        }
         history.append(row)
         with metrics_path.open("a", encoding="utf-8") as fh:
             fh.write(json.dumps(row) + "\n")
@@ -187,17 +219,32 @@ def train(cfg: TrainConfig) -> dict:
         else:
             bad += 1
             if bad >= cfg.patience:
-                log.info("early stopping at epoch %d (no val improvement for %d epochs)", epoch, bad)
+                log.info(
+                    "early stopping at epoch %d (no val improvement for %d epochs)", epoch, bad
+                )
                 break
     if writer:
         writer.close()
-    return {"best_val_loss": best, "epochs_run": len(history), "history": history, "output_dir": str(out)}
+    return {
+        "best_val_loss": best,
+        "epochs_run": len(history),
+        "history": history,
+        "output_dir": str(out),
+    }
 
 
 def main(argv: list[str] | None = None) -> None:
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
     ap.add_argument("--config", type=Path, help="YAML config (see ml/configs)")
-    ap.add_argument("--set", nargs="*", default=[], metavar="KEY=VALUE", help="override config values (YAML syntax)")
+    ap.add_argument(
+        "--set",
+        nargs="*",
+        default=[],
+        metavar="KEY=VALUE",
+        help="override config values (YAML syntax)",
+    )
     a = ap.parse_args(argv)
     overrides = {k: yaml.safe_load(v) for k, v in (s.split("=", 1) for s in a.set)}
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")

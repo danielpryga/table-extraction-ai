@@ -104,8 +104,8 @@ def tables_to_xlsx(tables: list[ExtractedTable], language: str | None = None) ->
                 t.review_count,
             ]
         )
-    for col, w in zip("ABCDEF", (12, 8, 8, 10, 16, 20), strict=True):
-        index.column_dimensions[col].width = w
+    for letter, width in zip("ABCDEF", (12, 8, 8, 10, 16, 20), strict=True):
+        index.column_dimensions[letter].width = width
     buf = io.BytesIO()
     wb.save(buf)
     return buf.getvalue()

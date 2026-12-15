@@ -167,6 +167,7 @@ class TableExtractionPipeline:
         t = time.perf_counter()
         engine_name, engine = self._ocr_for(page)
 
+        geo: dict[str, object]
         if page.has_text_layer:
             # Native text lives in the rendered image's coordinate space: geometry must not change.
             work, dpi, geo = page.image, page.dpi, {"skipped": "native text layer"}
@@ -233,7 +234,7 @@ class TableExtractionPipeline:
             cb = table.cells[i].bbox.clip(*image.size)
             if cb.width < 4 or cb.height < 4:
                 continue
-            sub = image.crop(tuple(int(v) for v in cb.to_list()))
+            sub = image.crop(tuple(float(int(v)) for v in cb.to_list()))  # type: ignore[arg-type]
             keep.extend(
                 crop_words_to_page(
                     engine.recognize(sub, self.config.languages), (int(cb.x0), int(cb.y0))
