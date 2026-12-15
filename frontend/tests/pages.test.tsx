@@ -275,3 +275,54 @@ describe("Viewer", () => {
     expect(await screen.findByText("No tables detected on this page")).toBeInTheDocument();
   });
 });
+
+describe("Viewer export preview", () => {
+  const route = { route: "/documents/d1", path: "/documents/:docId" };
+  const base = () => [
+    http.get("/api/v1/documents/d1", () => HttpResponse.json(docDetail())),
+    http.get("/api/v1/documents/d1/tables", () => HttpResponse.json([summary(table())])),
+    http.get("/api/v1/tables/t1", () => HttpResponse.json(table())),
+    http.get("/api/v1/documents/d1/pages/0/words", () => HttpResponse.json([])),
+  ];
+
+  it("previews text formats without downloading", async () => {
+    server.use(
+      ...base(),
+      http.post(
+        "/api/v1/documents/d1/exports",
+        () =>
+          new HttpResponse("Item,Price\nBolt,1.20", {
+            headers: { "Content-Disposition": "attachment; filename*=UTF-8''invoice.csv" },
+          }),
+      ),
+    );
+    const user = userEvent.setup();
+    renderWithProviders(<Viewer />, route);
+    await screen.findByText("Bolt");
+    await user.selectOptions(screen.getByLabelText("Export format"), "csv");
+    await user.click(screen.getByRole("button", { name: /Preview/ }));
+    const panel = await screen.findByTestId("export-preview");
+    expect(panel).toHaveTextContent("Item,Price");
+    expect(panel).toHaveTextContent("invoice.csv");
+    await user.click(within(panel).getByRole("button", { name: "Close" }));
+    expect(screen.queryByTestId("export-preview")).toBeNull();
+  });
+
+  it("explains that binary formats cannot be previewed as text", async () => {
+    server.use(
+      ...base(),
+      http.post(
+        "/api/v1/documents/d1/exports",
+        () =>
+          new HttpResponse(new Uint8Array([80, 75, 3, 4]), {
+            headers: { "Content-Disposition": "attachment; filename*=UTF-8''invoice.xlsx" },
+          }),
+      ),
+    );
+    const user = userEvent.setup();
+    renderWithProviders(<Viewer />, route);
+    await screen.findByText("Bolt");
+    await user.click(screen.getByRole("button", { name: /Preview/ }));
+    expect(await screen.findByText(/Binary format/)).toBeInTheDocument();
+  });
+});

@@ -1,5 +1,5 @@
 import { useQueries, useQuery } from "@tanstack/react-query";
-import { ChevronLeft, ChevronRight, Download } from "lucide-react";
+import { ChevronLeft, ChevronRight, Download, Eye } from "lucide-react";
 import { useCallback, useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { PageViewer, type Layers, type OverlayCell } from "@/components/PageViewer";
@@ -15,7 +15,9 @@ import {
 } from "@/components/ui/primitives";
 import { api, download } from "@/lib/api";
 import type { ExportFormat } from "@/lib/types";
-import { pct } from "@/lib/utils";
+import { bytes, pct } from "@/lib/utils";
+
+const PREVIEW_CHARS = 6000;
 
 const FORMATS: { value: ExportFormat; label: string; single?: boolean }[] = [
   { value: "xlsx", label: "Excel (.xlsx)" },
@@ -58,6 +60,12 @@ export default function Viewer() {
   const [cellsByTable, setCellsByTable] = useState<Record<string, OverlayCell[]>>({});
   const [format, setFormat] = useState<ExportFormat>("xlsx");
   const [exportErr, setExportErr] = useState<string | null>(null);
+  const [preview, setPreview] = useState<{
+    filename: string;
+    size: number;
+    text: string | null;
+    truncated: boolean;
+  } | null>(null);
 
   const latest = doc.data?.jobs.find((j) => j.status === "succeeded");
   const page = doc.data?.pages.find((p) => p.page_index === pageIndex) ?? doc.data?.pages[0];
@@ -103,18 +111,37 @@ export default function Viewer() {
   }));
   const fmt = FORMATS.find((f) => f.value === format)!;
 
+  const fetchExport = () =>
+    api.exportDocument(
+      docId,
+      format,
+      fmt.single ? (active ? [active] : undefined) : undefined,
+      latest?.config.languages?.[0],
+    );
+
   const doExport = async () => {
     setExportErr(null);
     try {
-      const { blob, filename } = await api.exportDocument(
-        docId,
-        format,
-        fmt.single ? (active ? [active] : undefined) : undefined,
-        latest?.config.languages?.[0],
-      );
+      const { blob, filename } = await fetchExport();
       download(blob, filename);
     } catch (e) {
       setExportErr(e instanceof Error ? e.message : "Export failed");
+    }
+  };
+
+  const doPreview = async () => {
+    setExportErr(null);
+    try {
+      const { blob, filename } = await fetchExport();
+      const textual = ["csv", "json", "html", "md"].includes(format);
+      setPreview({
+        filename,
+        size: blob.size,
+        text: textual ? (await blob.text()).slice(0, PREVIEW_CHARS) : null,
+        truncated: textual && blob.size > PREVIEW_CHARS,
+      });
+    } catch (e) {
+      setExportErr(e instanceof Error ? e.message : "Preview failed");
     }
   };
 
@@ -146,6 +173,9 @@ export default function Viewer() {
               </option>
             ))}
           </Select>
+          <Button onClick={doPreview} disabled={!summaries.data?.length}>
+            <Eye /> Preview
+          </Button>
           <Button variant="primary" onClick={doExport} disabled={!summaries.data?.length}>
             <Download /> Export
           </Button>
@@ -155,6 +185,34 @@ export default function Viewer() {
         <p role="alert" className="text-[13px] text-bad">
           {exportErr}
         </p>
+      )}
+      {preview && (
+        <section
+          aria-label="Export preview"
+          className="rounded-lg border border-border bg-surface"
+          data-testid="export-preview"
+        >
+          <div className="flex items-center justify-between border-b border-border px-3 py-1.5">
+            <h2 className="text-[13px] font-semibold">
+              Preview: {preview.filename}{" "}
+              <span className="num font-normal text-muted-foreground">{bytes(preview.size)}</span>
+            </h2>
+            <Button size="sm" variant="ghost" onClick={() => setPreview(null)}>
+              Close
+            </Button>
+          </div>
+          {preview.text !== null ? (
+            <pre className="num max-h-64 overflow-auto p-3 text-[12px] leading-relaxed whitespace-pre-wrap">
+              {preview.text}
+              {preview.truncated ? "\n…" : ""}
+            </pre>
+          ) : (
+            <p className="p-3 text-[13px] text-muted-foreground">
+              Binary format: nothing to show as text. Choose CSV, JSON, HTML or Markdown to preview
+              the content, or export to open it in a spreadsheet.
+            </p>
+          )}
+        </section>
       )}
       {fmt.single && (summaries.data?.length ?? 0) > 1 && (
         <p className="text-[12px] text-muted-foreground">

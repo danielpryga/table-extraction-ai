@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Table Extraction AI"
+type: software
+version: 0.1.0
+date-released: "2026-12-15"
+license: MIT
+authors:
+  - alias: "danielpryga"
+abstract: >-
+  Open-source document-intelligence platform that detects, recognises and extracts tables from
+  PDFs, scans and images into structured, editable data, with a reproducible evaluation framework.
+keywords:
+  - table extraction
+  - table structure recognition
+  - document intelligence
+  - Table Transformer
+  - OCR
