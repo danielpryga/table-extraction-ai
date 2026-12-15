@@ -41,11 +41,12 @@ differences are listed in [docs/development/METRICS.md](docs/development/METRICS
 
 ## Limitations and failure modes (observed)
 
-- **Synthetic data is easier than the real world.** Real scans, stamps, multi-page tables, merged
+- **Synthetic scores do not predict real-world scores** (in either direction). Real scans, stamps, multi-page tables, merged
   cells in the wild, and unusual layouts are not represented in the measurements. Detection scoring 1.0
   here says little about real documents.
-- **Borderless tables are the weak spot**: only 40% of borderless tables had the right shape and 50% the right
-  number of header rows.
+- **Borderless tables were the weak spot on synthetic data** (40% right shape, 50% right header rows), but this did not
+  reproduce on the 300-table PubTables-1M subset (TEDS 0.981 for tables without ruling lines). The model was trained on that corpus,
+  so the real-data scores are in-distribution; see `benchmarks/RESULTS.md`.
 - **Diacritics can be dropped with high confidence**: in a manual run PaddleOCR read `Wrocław` as `Wroclaw` at confidence 0.94-0.97, so
   confidence alone cannot be trusted to find every error. In the benchmark, mean confidence of wrong cells was still 0.968.
 - Page orientation: 90-degree rotations are detected; 180-degree flips are not. Tables that are rotated

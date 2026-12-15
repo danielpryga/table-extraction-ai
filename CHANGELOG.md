@@ -5,6 +5,16 @@ All notable changes to this project are documented here. The format follows
 
 ## [0.1.0] - 2026-12-15
 
+Early-stage release. Every figure is in `benchmarks/RESULTS.md`; real-data results are in-distribution for the pretrained model.
+
+### Validation and hardening in this release
+- TEDS aligned with PubTabNet; GriTS replaced by a port of the reference factored algorithm; regression fixtures computed by the reference code.
+- Real-data benchmark (300 PubTables-1M validation tables), per-language OCR comparison, structure experiments against a preserved baseline (no model change justified).
+- Tesseract: sparse-text page segmentation (mode 6 failed on ruled tables) and the Polish model for Polish text (the joined `eng+pol` model dropped `ł`).
+- Docker: fixed project name, localhost-only published port, restart policies, resource limits, log rotation, Redis persistence, Alpine/Debian security upgrades.
+- Frontend: lazy-loaded routes and PDF.js (entry bundle 1,377 kB to 329 kB), ESLint warnings fixed, 80% statement coverage gate.
+- Real Tesseract/PaddleOCR integration tests, XLSX validation script, demo recording, API/deployment/development docs.
+
 ### Added
 - End-to-end extraction pipeline: document analysis, preprocessing (deskew, orientation, perspective,
   denoise), Table Transformer detection and structure recognition, native-text / Tesseract / PaddleOCR

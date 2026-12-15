@@ -6,8 +6,9 @@ native text or OCR for content, a React review workspace, six export formats, an
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-> **Status:** version 0.1.0, built and verified on one machine (Windows 11, CPU only). CI workflows are written but **have not run yet**
-> (the repository has not been pushed), so there are no CI badges. All measurements are on **synthetic** documents; see [Limitations](#limitations).
+> **Status:** early-stage open-source ML engineering project (v0.1.0). Built and verified on one machine (Windows 11, CPU only, Docker Desktop).
+> Not production-hardened: there is no authentication. Synthetic and real-data results are reported separately; the real-data
+> subset is **in-distribution for the pretrained model** (see [Results](#results-measured-cpu)).
 
 ![Split-screen viewer with synchronised overlay and editable table](docs/screenshots/05-structure-recognition.png)
 
@@ -15,7 +16,9 @@ native text or OCR for content, a React review workspace, six export formats, an
 |---|---|
 | ![Review queue on a noisy scan](docs/screenshots/07-ocr-confidence.png) | ![Benchmark results in the model lab](docs/screenshots/09-benchmark-results.png) |
 
-More: [screenshot gallery](docs/screenshots/README.md) (13 real captures, light/dark/mobile).
+![Demo: upload, extraction, edit, Excel export](docs/demo/demo.gif)
+
+The GIF is a real screen recording of the running app (`make demo`). More: [screenshot gallery](docs/screenshots/README.md) (13 real captures, light/dark/mobile).
 
 ## What it does
 
@@ -39,12 +42,19 @@ More diagrams: [pipeline](docs/diagrams/pipeline.md), [data model](docs/diagrams
 
 ```bash
 cp .env.example .env            # set POSTGRES_PASSWORD
-docker compose up --build       # model weights are downloaded from Hugging Face on first use
+docker compose up -d --build    # restarts automatically; model weights are downloaded on first use
 ```
 
-Open <http://localhost:8080> (API docs at `/api/docs`). Services: PostgreSQL, Redis, API, Celery worker, nginx + SPA.
-This exact stack was started and exercised end to end (upload through nginx, Celery job, PostgreSQL, XLSX export) on the author's machine.
-`TEA_BUILD_EXTRAS=paddle` bakes PaddleOCR into the image (large; see limitations). GPU: `docker-compose.gpu.yml` is provided but **untested**.
+Open <http://localhost:8080> (API docs at `/api/docs`). Compose project `table-extraction-ai`: PostgreSQL, Redis, API, Celery worker,
+nginx + SPA, with named volumes for the database, uploads, Redis and the model cache. The port is bound to `127.0.0.1` (no
+authentication). The image ships Tesseract 5 with English and Polish data; PaddleOCR is an opt-in build (`TEA_BUILD_EXTRAS=paddle`).
+Details, persistence checks and troubleshooting: [docs/deployment/DOCKER.md](docs/deployment/DOCKER.md).
+
+### Hardware
+
+CPU only is the verified configuration (Ryzen 7 5700G, 16 threads, 32 GB RAM). Table detection and structure take about 0.2-0.4 s per
+table crop; a full page takes a few seconds; PaddleOCR on scans takes 13-23 s per document. The backend container is limited to
+6 GB RAM and 4 CPUs by default (`.env`). The weights are about 0.5 GB. CUDA, ROCm and DirectML are **not tested** (the development GPU is AMD).
 
 ## Local development
 
@@ -58,36 +68,67 @@ cd frontend && npm ci && npm run dev                                   # http://
 
 Try it with the generated [`examples/`](examples/README.md) (nine documents with ground truth).
 
-## Results (measured, synthetic data, CPU)
+## Results (measured, CPU)
 
-From [`benchmarks/RESULTS.md`](benchmarks/RESULTS.md) (generated from `benchmarks/results/synthetic-benchmark.json`;
-Ryzen 7 5700G, 2026-12-15, 30 test documents for detection/structure, 8 for OCR/preprocessing). Reproduce with `make benchmark`.
+Everything below comes from `benchmarks/results/*.json` and `benchmarks/reports/*.json`; the full tables, slices, error analysis images
+and caveats are in [`benchmarks/RESULTS.md`](benchmarks/RESULTS.md). Reproduce with `make benchmark` and
+[docs/development/TESTING.md](docs/development/TESTING.md).
+
+### Synthetic documents (generator in this repo; 30 test documents, 8 for OCR/preprocessing)
 
 | Experiment | Result |
 |---|---|
 | Detection, Table Transformer | P 1.00, R 1.00, mAP@.5:.95 0.856, 0.37 s/page |
 | Detection, classical OpenCV | P 1.00, **R 0.33** (only fully ruled tables), 0.05 s/page |
 | Structure (native text) | TEDS 0.863, GriTS-Top 0.917, GriTS-Con 0.905, cell accuracy 0.711 |
-| Structure by borders (TEDS) | full 0.930, horizontal 0.841, none 0.817 (cell accuracy 0.874 / 0.756 / 0.503) |
-| OCR, PaddleOCR (scans) | CER 0.010, cell exact match 0.923, ~13 s/document |
-| OCR, Tesseract | **not measured**: binary not installed on the benchmark machine |
-| Preprocessing (rotated noisy scans) | cell exact match 0.559 raw to 0.739 with deskew |
+| Structure by borders (TEDS) | full 0.930, horizontal 0.841, none 0.817 (right table shape: 80% / 70% / 40%) |
+| Preprocessing (rotated noisy scans, PaddleOCR) | cell exact match 0.559 raw to 0.739 with deskew |
 
-TEDS and GriTS match the original reference implementations on 29 reference-computed cases (see [metric verification](docs/development/METRICS.md)); the numbers above were produced after that port.
-Details, caveats and failure modes: [MODEL_CARD.md](MODEL_CARD.md), [DATASET_CARD.md](DATASET_CARD.md).
+### Real tables: 300-table PubTables-1M validation subset (CDLA-Permissive-2.0, seed 20261215)
 
-## Quality checks (what was actually run)
+> **Not independent generalisation.** Table Transformer was trained on PubTables-1M and the validation split comes from the same corpus;
+> whether any of these tables were seen in training cannot be verified. Ground truth cells are derived from the dataset's boxes and words with this
+> project's reconstruction code, not the official canonical cell list. FinTabNet.c was not evaluated.
 
-| Check | Result (2026-12-15, local) |
+| Experiment | Result |
 |---|---|
-| Backend + ML tests | 252 passed including 5 real-model tests; 247 fast tests run in CI mode |
-| Backend + ML coverage (branch) | **89%** all tests, **86%** fast tests (CI gate: 85%). Weakest: Tesseract/PaddleOCR engines (~35%, binaries/extras absent), `ml/training/train.py` loop (37% without the real-model smoke test) |
-| Frontend tests | 59 Vitest + Testing Library + MSW tests; coverage 83.8% statements, 74.0% branches (shadcn-style `ui/` primitives, `main.tsx` and the PDF.js wrapper are excluded) |
-| End-to-end | 4 Playwright tests passed against the Docker stack (real models) |
-| Static analysis | ruff, mypy (84 files), ESLint (0 errors, 5 warnings), Prettier, tsc: clean |
-| Security | Bandit 0 issues; pip-audit and Trivy findings were fixed, one Trivy item remains: see [docs/SECURITY_SCANS.md](docs/SECURITY_SCANS.md) |
+| Structure, oracle detection, dataset words | TEDS 0.974, GriTS-Top 0.983, GriTS-Con 0.984, cell accuracy 0.936, exact table 0.823, 0.28 s/table (median) |
+| Slices (TEDS) | no ruling lines 0.981, horizontal rules 0.972, full grid 0.955 (n=16); merged cells 0.961, no merged cells 0.989; multi-level header 0.966; >= 80 cells 0.960 |
+| Detection on table crops (easy setting) | TATR P 0.97 / R 1.00, mAP@.5:.95 0.981; classical OpenCV R 0.29 (R 0.24-0.28 on tables without full grids) |
+| OCR on the real images (30 tables, oracle structure) | PaddleOCR CER 0.048, cell exact 0.887, 22.8 s/table; Tesseract CER 0.493, cell exact 0.206 (low-resolution crops) |
+
+On real tables the borderless weakness seen in the synthetic benchmark did **not** reproduce, so the synthetic generator should not be read as a
+proxy for real-world difficulty. Controlled experiments (thresholds, per-class thresholds, span assignment, word-aware boundary snapping,
+alternative checkpoints) did not justify changing the baseline: see RESULTS.md.
+
+### OCR: native text vs Tesseract vs PaddleOCR (synthetic scans, 12 documents per language)
+
+| Engine | English CER / cell exact | Polish CER / cell exact | Polish diacritic accuracy |
+|---|---|---|---|
+| native PDF text | 0.000 / 1.000 | 0.000 / 1.000 | 1.000 |
+| Tesseract (`pol` model, default when Polish is requested) | 0.044 / 0.782 | 0.037 / 0.835 | 0.990 |
+| Tesseract `eng` on Polish text | 0.050 / 0.767 | 0.102 / 0.481 | 0.000 (`ł` read as `t`) |
+| PaddleOCR | 0.000 / 1.000 | 0.005 / 0.975 | 0.935 |
+
+The comparison exposed two bugs that are now fixed: Tesseract page-segmentation mode 6 returned almost nothing on ruled tables (CER 0.87 vs 0.05 with
+mode 11), and the joined `eng+pol` model degraded Polish. Confidence is informative but not calibrated (see RESULTS.md for ECE).
+
+### Metric verification
+
+TEDS and GriTS match the original reference implementations to 1e-9 on 29 reference-computed cases ([details and remaining differences](docs/development/METRICS.md)).
+An earlier own GriTS heuristic and a TEDS denominator that counted the table root were replaced; the structure numbers above were re-measured afterwards.
+
+## Quality checks (what was actually run, 2026-12-15, local)
+
+| Check | Result |
+|---|---|
+| Backend + ML tests | 298 passed, 5 skipped locally (the skipped ones need the Tesseract binary; they pass in the Docker test image together with the PaddleOCR tests) |
+| Backend + ML coverage | **90.3% branch** (gate 85%); `ml/ocr/paddle.py` and `tesseract.py` 100% in the test image |
+| Frontend | 59 Vitest tests, 83.65% statements (gate 80%); ESLint 0 problems, Prettier, tsc clean. Entry bundle 1,377 kB to 329 kB (gzip 408 to 105 kB) by lazy-loading routes and PDF.js |
+| End to end | 4 Playwright tests against the Docker stack with the real models, including edit and XLSX export; the XLSX is validated with openpyxl |
+| Static analysis | ruff, mypy (86 files), Bandit (0 medium/high), npm audit 0, pip-audit clean, Trivy and Gitleaks: see [docs/SECURITY_SCANS.md](docs/SECURITY_SCANS.md) |
 | PostgreSQL | Alembic migration and the full flow verified on PostgreSQL 16 in Compose |
-| GitHub Actions | written, **not yet executed** |
+| GitHub Actions | see the badges and the Actions tab once the repository is public |
 
 ## Project layout
 
@@ -95,9 +136,11 @@ Details, caveats and failure modes: [MODEL_CARD.md](MODEL_CARD.md), [DATASET_CAR
 backend/    FastAPI app, SQLAlchemy models, Alembic, Celery tasks, API tests
 ml/         Pipeline library: documents, preprocessing, TATR, OCR, reconstruction, export, evaluation, training
 frontend/   React + TypeScript + Vite + Tailwind SPA, Vitest tests, Playwright e2e and screenshot script
-benchmarks/ Benchmark CLI, report generator, committed measured results
-scripts/    Dataset downloader, example generator, link checker
+benchmarks/ Benchmark CLIs, report generator, measured results (results/ = Model Lab data, reports/ = OCR, real-data and experiment reports)
+scripts/    Dataset download and subset preparation, metric fixtures, XLSX validator, demo GIF, link checker
 examples/   Nine synthetic documents with ground truth
+docs/       Architecture, API guide, deployment, development, screenshots, demo
+tests/      Index of the test suites (they live next to the code)
 docker/ nginx/ .github/   Images, proxy config, CI
 ```
 
@@ -106,10 +149,32 @@ Common tasks: `make help`.
 ## Training and data
 
 `python -m ml.training.train --config ml/configs/structure.yaml` fine-tunes the structure or detection model on the synthetic data
-(seeded, document-level splits with leakage assertions, early stopping, `metrics.jsonl` per epoch, best checkpoint). Only a 2-epoch smoke run was
-executed; **no model has been trained to convergence and no training curves are claimed**. The Model Lab shows curves only from real `runs/*/metrics.jsonl`.
-`python scripts/download_datasets.py list` shows the supported public datasets (PubTables-1M, FinTabNet.c); none was downloaded for the reported results.
-Optional ONNX export with a numerical parity check: `python -m ml.inference.onnx_export`.
+(seeded, document-level splits with leakage assertions, early stopping, `metrics.jsonl` per epoch, best checkpoint). Only a 2-epoch smoke run has been
+executed; **no model has been trained to convergence, no real-data fine-tune was run, and no training curves are claimed**. The Model Lab shows curves only from real `runs/*/metrics.jsonl`.
+Public datasets: `python scripts/download_datasets.py list` (PubTables-1M and FinTabNet.c, both CDLA-Permissive-2.0); only the PubTables-1M structure validation
+split was downloaded for the real-data results. Optional ONNX export with a numerical parity check: `python -m ml.inference.onnx_export`.
+
+## API usage
+
+```bash
+curl -F file=@examples/01_bordered_simple.pdf http://localhost:8080/api/v1/documents       # upload, returns document and job
+curl http://localhost:8080/api/v1/documents/$DOC_ID/tables                                  # extracted tables
+curl -X POST -H 'Content-Type: application/json' -d '{"format":"xlsx"}' \
+     http://localhost:8080/api/v1/documents/$DOC_ID/exports -o tables.xlsx                  # export
+```
+
+Full guide with options, polling and Python examples: [docs/api/README.md](docs/api/README.md). Example input and expected output:
+[`examples/`](examples/README.md) (PDF with `.expected.csv` ground truth).
+
+## Models
+
+| Model | Use | Licence | Revision (pinned) |
+|---|---|---|---|
+| `microsoft/table-transformer-detection` | table detection | MIT | `2357cbe` |
+| `microsoft/table-transformer-structure-recognition-v1.1-all` | rows, columns, headers, spans | MIT | `7587a7e` |
+| Tesseract 5 (`eng`, `pol`), PaddleOCR (PP-OCRv6) | OCR | Apache-2.0 | system package / pip |
+
+Model and data cards: [MODEL_CARD.md](MODEL_CARD.md), [DATASET_CARD.md](DATASET_CARD.md).
 
 ## Security
 
@@ -119,13 +184,35 @@ See [SECURITY.md](SECURITY.md).
 
 ## Limitations
 
-- Everything above was measured on **synthetic** documents; real-world accuracy will be lower and is unmeasured.
-- Borderless tables are the weakest case (only 40% of borderless tables got the right shape in the benchmark).
-- OCR confidence does not catch every error (a dropped diacritic was read with 0.94+ confidence).
+- The real-data benchmark is in-distribution for the pretrained structure model, covers one dataset (a 300-table subset), evaluates structure on
+  table crops and text from the dataset's words; page-level detection on real pages and FinTabNet.c were not evaluated.
+- Synthetic results are limited to one generator; the borderless weakness it shows did not appear on real tables.
+- OCR confidence is not calibrated and does not catch every error (a dropped diacritic can have 0.94+ confidence).
 - 180-degree page flips and individually rotated tables are not handled; multi-page tables are not merged.
-- Only CPU was tested. The AMD GPU on the development machine was not used; ROCm/DirectML are not claimed.
-- PaddleOCR is slow on CPU and its dependencies can conflict with other OpenCV builds, so it is optional.
-- Single-user: no authentication or tenancy. The production JS bundle is large (PDF.js) and not yet code-split.
+- Only CPU was tested; no CUDA, ROCm or DirectML result exists. No real-data fine-tune was run.
+- PaddleOCR is slow on CPU (13-23 s per document) and optional in the Docker image.
+- Single-user, **no authentication**; unfixed OS-level CVEs in the base image are listed in [docs/SECURITY_SCANS.md](docs/SECURITY_SCANS.md).
 
 Roadmap: [ROADMAP.md](ROADMAP.md). Contributing: [CONTRIBUTING.md](CONTRIBUTING.md). Licence: [MIT](LICENSE);
 third-party components and model licences: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Cite: [CITATION.cff](CITATION.cff).
+
+## References
+
+- B. Smock, R. Pesala, R. Abraham. *PubTables-1M: Towards comprehensive table extraction from unstructured documents.* CVPR 2022.
+- B. Smock, R. Pesala, R. Abraham. *Aligning benchmark datasets for table structure recognition (GriTS, FinTabNet.c).* ICDAR 2023.
+- X. Zhong, E. ShafieiBavani, A. Jimeno Yepes. *Image-based table recognition: data, model, and evaluation (PubTabNet, TEDS).* ECCV 2020.
+- N. Carion et al. *End-to-end object detection with transformers (DETR).* ECCV 2020.
+
+## Citation
+
+```bibtex
+@software{table_extraction_ai,
+  title   = {Table Extraction AI},
+  author  = {danielpryga},
+  year    = {2026},
+  version = {0.1.0},
+  url     = {https://github.com/danielpryga/table-extraction-ai}
+}
+```
+
+See also [CITATION.cff](CITATION.cff).
