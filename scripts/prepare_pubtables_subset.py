@@ -54,7 +54,9 @@ def main() -> int:
     ap.add_argument("--n", type=int, default=300)
     ap.add_argument("--seed", type=int, default=20261215)
     ap.add_argument("--src", type=Path, default=SRC)
-    ap.add_argument("--out", type=Path, default=ROOT / "data" / "benchmarks" / "pubtables1m-val-subset")
+    ap.add_argument(
+        "--out", type=Path, default=ROOT / "data" / "benchmarks" / "pubtables1m-val-subset"
+    )
     a = ap.parse_args()
 
     with tarfile.open(a.src / ANN, "r|gz") as tf:
@@ -63,9 +65,13 @@ def main() -> int:
     print(f"{len(ids)} validation tables, sampled {len(chosen)} (seed {a.seed})")
     a.out.mkdir(parents=True, exist_ok=True)
     counts = {
-        "annotations": stream(a.src / ANN, {f"{i}.xml": f"annotations/{i}.xml" for i in chosen}, a.out),
+        "annotations": stream(
+            a.src / ANN, {f"{i}.xml": f"annotations/{i}.xml" for i in chosen}, a.out
+        ),
         "images": stream(a.src / IMG, {f"{i}.jpg": f"images/{i}.jpg" for i in chosen}, a.out),
-        "words": stream(a.src / WORDS, {f"{i}_words.json": f"words/{i}_words.json" for i in chosen}, a.out),
+        "words": stream(
+            a.src / WORDS, {f"{i}_words.json": f"words/{i}_words.json" for i in chosen}, a.out
+        ),
     }
     print(counts)
     if set(counts.values()) != {len(chosen)}:

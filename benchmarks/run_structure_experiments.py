@@ -14,7 +14,6 @@ from __future__ import annotations
 import argparse
 import itertools
 import json
-import pickle
 import random
 import sys
 import time
@@ -49,9 +48,12 @@ def predict(
     ids: list[str], model_id: str, revision: str, tag: str, log
 ) -> dict[str, list[StructureElement]]:
     CACHE.mkdir(parents=True, exist_ok=True)
-    f = CACHE / f"{tag}.pkl"
+    f = CACHE / f"{tag}.json"
     if f.exists():
-        cached = pickle.loads(f.read_bytes())  # noqa: S301 - our own cache file
+        cached = {
+            k: [StructureElement(lbl, BBox(*box), sc) for lbl, box, sc in v]
+            for k, v in json.loads(f.read_text(encoding="utf-8")).items()
+        }
         if set(ids) <= set(cached):
             return cached
     from ml.models import TableStructureRecognizer
@@ -63,7 +65,10 @@ def predict(
         out[sid] = rec.recognize(Image.open(s["image_path"]).convert("RGB"), s["table_box"])
         if k % 50 == 0:
             log(f"  predict {tag} {k + 1}/{len(ids)}")
-    f.write_bytes(pickle.dumps(out))
+    f.write_text(
+        json.dumps({k: [[e.label, e.bbox.to_list(), e.score] for e in v] for k, v in out.items()}),
+        encoding="utf-8",
+    )
     return out
 
 

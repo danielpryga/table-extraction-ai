@@ -1,6 +1,6 @@
 """Validate an exported workbook: opens with openpyxl, has data, contains expected text, no live formulas.
 
-    python scripts/validate_xlsx.py frontend/test-results/export.xlsx --expect E2E-EDIT
+python scripts/validate_xlsx.py frontend/test-results/export.xlsx --expect E2E-EDIT
 """
 
 from __future__ import annotations

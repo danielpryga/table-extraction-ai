@@ -57,7 +57,7 @@ STRUCT_LABELS = {
 
 
 def load_sample(sid: str) -> dict:
-    root = ET.parse(DATA / "annotations" / f"{sid}.xml").getroot()  # noqa: S314 - pinned, licensed dataset
+    root = ET.parse(DATA / "annotations" / f"{sid}.xml").getroot()  # noqa: S314  # nosec B314 - local, pinned, licensed dataset
     objs = []
     for o in root.iter("object"):
         bb = o.find("bndbox")

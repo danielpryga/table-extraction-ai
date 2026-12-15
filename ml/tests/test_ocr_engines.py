@@ -103,9 +103,14 @@ def test_paddle_engine_parses_lines_and_filters(monkeypatch):
 
 
 def test_paddle_selects_polish_model_when_requested(monkeypatch):
-    seen = []
+    seen: list[str] = []
+
+    def fake_get(lang):
+        seen.append(lang)
+        return _FakePaddle([])
+
     monkeypatch.setattr(paddle_mod, "is_available", lambda: True)
-    monkeypatch.setattr(paddle_mod, "_get", lambda lang: seen.append(lang) or _FakePaddle([]))
+    monkeypatch.setattr(paddle_mod, "_get", fake_get)
     eng = paddle_mod.PaddleOCREngine()
     eng.recognize(Image.new("RGB", (40, 40)), ["en"])
     eng.recognize(Image.new("RGB", (40, 40)), ["en", "pl"])
@@ -162,7 +167,9 @@ def test_tesseract_parses_words_and_builds_language_string(monkeypatch):
     assert [w.text for w in words] == ["Wrocław"]
     assert words[0].confidence == pytest.approx(0.91) and words[0].bbox.to_list() == [10, 5, 70, 17]
     assert fake.calls == [("pol", "--psm 11")]
-    tess_mod.TesseractEngine(combine_languages=True).recognize(Image.new("RGB", (200, 40)), ["en", "pl"])
+    tess_mod.TesseractEngine(combine_languages=True).recognize(
+        Image.new("RGB", (200, 40)), ["en", "pl"]
+    )
     tess_mod.TesseractEngine().recognize(Image.new("RGB", (200, 40)), ["en"])
     assert [c[0] for c in fake.calls] == ["pol", "eng+pol", "eng"]
 
