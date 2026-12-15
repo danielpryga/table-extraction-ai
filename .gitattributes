@@ -1,0 +1,13 @@
+* text=auto eol=lf
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.tif binary
+*.tiff binary
+*.xlsx binary
+*.parquet binary
+*.woff binary
+*.woff2 binary
+*.gif binary
+*.ico binary
