@@ -5,6 +5,13 @@ measure how well it works. An open-source document-intelligence platform: Table 
 native text or OCR for content, a React review workspace, six export formats, and a reproducible evaluation harness.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Backend](https://github.com/danielpryga/table-extraction-ai/actions/workflows/backend.yml/badge.svg)](https://github.com/danielpryga/table-extraction-ai/actions/workflows/backend.yml)
+[![Frontend](https://github.com/danielpryga/table-extraction-ai/actions/workflows/frontend.yml/badge.svg)](https://github.com/danielpryga/table-extraction-ai/actions/workflows/frontend.yml)
+[![E2E](https://github.com/danielpryga/table-extraction-ai/actions/workflows/e2e.yml/badge.svg)](https://github.com/danielpryga/table-extraction-ai/actions/workflows/e2e.yml)
+[![ML](https://github.com/danielpryga/table-extraction-ai/actions/workflows/ml.yml/badge.svg)](https://github.com/danielpryga/table-extraction-ai/actions/workflows/ml.yml)
+[![Docker](https://github.com/danielpryga/table-extraction-ai/actions/workflows/docker.yml/badge.svg)](https://github.com/danielpryga/table-extraction-ai/actions/workflows/docker.yml)
+[![Security](https://github.com/danielpryga/table-extraction-ai/actions/workflows/security.yml/badge.svg)](https://github.com/danielpryga/table-extraction-ai/actions/workflows/security.yml)
+[![Docs](https://github.com/danielpryga/table-extraction-ai/actions/workflows/docs.yml/badge.svg)](https://github.com/danielpryga/table-extraction-ai/actions/workflows/docs.yml)
 
 > **Status:** early-stage open-source ML engineering project (v0.1.0). Built and verified on one machine (Windows 11, CPU only, Docker Desktop).
 > Not production-hardened: there is no authentication. Synthetic and real-data results are reported separately; the real-data
@@ -128,7 +135,7 @@ An earlier own GriTS heuristic and a TEDS denominator that counted the table roo
 | End to end | 4 Playwright tests against the Docker stack with the real models, including edit and XLSX export; the XLSX is validated with openpyxl |
 | Static analysis | ruff, mypy (86 files), Bandit (0 medium/high), npm audit 0, pip-audit clean, Trivy and Gitleaks: see [docs/SECURITY_SCANS.md](docs/SECURITY_SCANS.md) |
 | PostgreSQL | Alembic migration and the full flow verified on PostgreSQL 16 in Compose |
-| GitHub Actions | see the badges and the Actions tab once the repository is public |
+| GitHub Actions | see the badges above and the Actions tab |
 
 ## Project layout
 
