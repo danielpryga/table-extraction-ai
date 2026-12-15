@@ -1,0 +1,110 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "table-extraction-ai"
+version = "0.1.0"
+description = "Detect, recognize and extract tables from PDFs, scans and images into structured data."
+readme = "../README.md"
+requires-python = ">=3.12,<3.13"
+license = { text = "MIT" }
+dependencies = [
+  # Web / API
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.32",
+  "pydantic>=2.9",
+  "pydantic-settings>=2.6",
+  "python-multipart>=0.0.12",
+  "slowapi>=0.1.9",
+  # Persistence / queue
+  "sqlalchemy>=2.0.36",
+  "alembic>=1.14",
+  "psycopg[binary]>=3.2",
+  "redis>=5.2",
+  "celery>=5.4",
+  # Documents / vision
+  "pypdfium2>=4.30",
+  "opencv-python-headless>=4.10",
+  "pillow>=11.0",
+  "numpy>=1.26,<3",
+  "scipy>=1.14",
+  # Data / export
+  "pandas>=2.2",
+  "openpyxl>=3.1",
+  "pyarrow>=18",
+  # ML
+  "torch>=2.5",
+  "torchvision>=0.20",
+  "transformers>=4.46",
+  "timm>=1.0",
+  "pytesseract>=0.3.13",
+  "filetype>=1.2",
+  "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+paddle = ["paddlepaddle>=3.0", "paddleocr>=3.0"]
+onnx = ["onnxruntime>=1.20", "onnx>=1.17"]
+synthetic = ["reportlab>=4.2"]
+train = ["datasets>=3.0", "tensorboard>=2.18", "accelerate>=1.0"]
+dev = [
+  "pytest>=8.3",
+  "pytest-cov>=6.0",
+  "pytest-asyncio>=0.24",
+  "httpx>=0.27",
+  "ruff>=0.8",
+  "mypy>=1.13",
+  "bandit>=1.8",
+  "pip-audit>=2.7",
+  "types-PyYAML",
+  "pandas-stubs",
+  "reportlab>=4.2",
+]
+
+[tool.setuptools.packages.find]
+where = [".."]
+include = ["backend.app*", "ml*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "../ml/tests"]
+pythonpath = [".", ".."]
+addopts = "-ra --strict-markers"
+markers = [
+  "slow: tests that are slow but need no model weights",
+  "model: real-model integration tests (downloads weights, CPU heavy)",
+  "paddle: requires PaddleOCR",
+  "tesseract: requires the Tesseract binary",
+]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.coverage.run]
+source = ["app", "../ml"]
+omit = ["*/tests/*", "../ml/training/*", "app/workers/celery_app.py"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+exclude_lines = ["pragma: no cover", "if TYPE_CHECKING:", "raise NotImplementedError", "\\.\\.\\."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = [".", ".."]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "C4", "SIM", "RUF"]
+ignore = ["S101", "E501", "RUF001", "RUF015", "RUF046", "C408"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S", "B"]
+"../ml/tests/*" = ["S", "B"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = false
+warn_unused_ignores = true
+ignore_missing_imports = true
+check_untyped_defs = true
+plugins = ["pydantic.mypy"]

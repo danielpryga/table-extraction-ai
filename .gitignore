@@ -1,0 +1,54 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Node
+node_modules/
+frontend/dist/
+frontend/coverage/
+frontend/playwright-report/
+frontend/test-results/
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Runtime data (never commit documents or weights)
+data/
+storage/
+uploads/
+*.db
+*.sqlite3
+
+# Models, datasets, caches
+*.pt
+*.pth
+*.onnx
+*.safetensors
+*.ckpt
+*.bin
+.cache/
+ml/datasets/raw/
+ml/datasets/processed/
+runs/
+checkpoints/
+wandb/
+mlruns/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
